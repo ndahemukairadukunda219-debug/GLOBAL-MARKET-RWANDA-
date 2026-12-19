@@ -287,21 +287,67 @@ async function addProduct() {
   alert("Umusaruro n'ifoto byashyizwe ku isoko!");
   await dashboard();
 }
-
 function listProducts() {
   const container = document.getElementById("products");
   if (!container) return;
 
   container.innerHTML = products.map(item => `
-    <article style="background:white;padding:15px;margin:12px 0;border-radius:10px">
+    <article style="
+      background:white;
+      padding:15px;
+      margin:12px 0;
+      border-radius:12px;
+      box-shadow:0 2px 8px rgba(0,0,0,0.12);
+    ">
+
+      ${
+        item.image_urls && item.image_urls.length > 0
+        ? `
+          <img
+            src="${safe(item.image_urls[0])}"
+            alt="${safe(item.name)}"
+            style="
+              width:100%;
+              height:220px;
+              object-fit:cover;
+              border-radius:10px;
+            "
+          >
+        `
+        : `
+          <div style="
+            background:#eeeeee;
+            height:150px;
+            display:flex;
+            align-items:center;
+            justify-content:center;
+            border-radius:10px;
+          ">
+            Nta foto ihari
+          </div>
+        `
+      }
+
       <h3>${safe(item.name)}</h3>
+
       <p>Ingano: ${safe(item.quantity)} ${safe(item.unit)}</p>
+
       <p>Igiciro: ${safe(item.price)} RWF</p>
+
       <p>Aho giherereye: ${safe(item.location)}</p>
+
       <p>${safe(item.description || "")}</p>
+
       ${currentUser.role !== "farmer" ?
-        `<input type="number" id="qty-${safe(item.id)}" placeholder="Ingano ushaka">
-        <button onclick="order('${safe(item.id)}')">Tumiza</button>` : ""}
+        `<input
+          type="number"
+          id="qty-${safe(item.id)}"
+          placeholder="Ingano ushaka"
+        >
+        <button onclick="order('${safe(item.id)}')">
+          Tumiza
+        </button>` : ""}
+
     </article>
   `).join("") || "<p>Nta musaruro urashyirwaho.</p>";
 }
