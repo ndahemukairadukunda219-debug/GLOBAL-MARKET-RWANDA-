@@ -146,7 +146,7 @@ document.getElementById("account").innerHTML = `
 
   const { data, error } = await db
     .from("products")
-    .select("id, farmer_id, name, quantity, unit, price, location, description, created_at")
+    .select("id, farmer_id, name, quantity, unit, price, location, description, image_urls, created_at")
     .order("created_at", { ascending: false });
 
   if (error) return alert("Ntibishobotse kubona imyaka: " + error.message);
