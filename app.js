@@ -1,13 +1,31 @@
-const KEY = "global_market_rwanda_data";
 
-let data = JSON.parse(localStorage.getItem(KEY) || '{"users":[],"products":[],"orders":[],"seeds":[]}');
-let currentUser = JSON.parse(sessionStorage.getItem("gmr_user") || "null");
+const SUPABASE_URL = "https://qdcwqngzjsthykvqhzvf.supabase.co";
+const SUPABASE_KEY = "sb_publishable_4-AtXVLFryTjT6rAn1X4tw_F8jocL4w";
 
-function save() {
-  localStorage.setItem(KEY, JSON.stringify(data));
+let db;
+let currentUser = null;
+let products = [];
+
+function loadSupabase() {
+  const script = document.createElement("script");
+  script.src = "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2";
+  script.onload = async () => {
+    db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+    const { data } = await db.auth.getSession();
+    if (data.session) await loadUser();
+    else showLogin();
+  };
+  script.onerror = () => alert("Supabase ntishoboye gufunguka. Reba internet.");
+  document.head.appendChild(script);
 }
 
-function show() {
+function safe(value) {
+  return String(value ?? "").replace(/[&<>"']/g, c => ({
+    "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;"
+  })[c]);
+}
+
+function layout() {
   document.body.innerHTML = `
   <div style="font-family:Arial;background:#f4f7f5;min-height:100vh;color:#18352b">
     <header style="background:#087b50;color:white;padding:22px;text-align:center">
@@ -19,137 +37,241 @@ function show() {
       <section id="content"></section>
     </main>
   </div>`;
-  if (!currentUser) login();
-  else dashboard();
 }
 
-function login() {
+function showLogin() {
+  layout();
   document.getElementById("account").innerHTML = `
-  <h2>Iyandikishe cyangwa winjire</h2>
-  <input id="name" placeholder="Amazina yawe">
-  <input id="email" placeholder="Email">
-  <input id="password" type="password" placeholder="Ijambo ry'ibanga">
-  <select id="role">
-    <option value="farmer">Umuhinzi</option>
-    <option value="trader">Umucuruzi</option>
-    <option value="factory">Uruganda</option>
-    <option value="admin">Admin</option>
-  </select>
-  <button onclick="register()">Iyandikishe</button>
-  <button onclick="signin()">Injira</button>`;
+    <h2>Iyandikishe cyangwa winjire</h2>
+    <input id="name" placeholder="Amazina yawe">
+    <input id="email" type="email" placeholder="Email">
+    <input id="password" type="password" placeholder="Ijambo ry'ibanga">
+    <select id="role">
+      <option value="farmer">Umuhinzi</option>
+      <option value="trader">Umucuruzi</option>
+      <option value="factory">Uruganda</option>
+    </select>
+    <button onclick="register()">Iyandikishe</button>
+    <button onclick="signin()">Injira</button>`;
 }
 
-function register() {
+async function register() {
   const name = document.getElementById("name").value.trim();
   const email = document.getElementById("email").value.trim().toLowerCase();
   const password = document.getElementById("password").value;
   const role = document.getElementById("role").value;
 
-  if (!name || !email || !password) return alert("Uzuza imyanya yose.");
-  if (data.users.some(u => u.email === email)) return alert("Iyi email isanzwe ikoreshwa.");
+  if (!name || !email || !password)
+    return alert("Uzuza imyanya yose.");
+  if (password.length < 6)
+    return alert("Ijambo ry'ibanga rigomba kugira inyuguti nibura 6.");
 
-  data.users.push({name,email,password,role});
-  save();
-  alert("Kwiyandikisha byagenze neza. Injira.");
+  const { data, error } = await db.auth.signUp({
+    email,
+    password
+  });
+
+  if (error) return alert(error.message);
+
+  if (data.user) {
+    const { error: profileError } = await db
+      .from("profiles")
+      .upsert({
+        id: data.user.id,
+        full_name: name,
+        role: role
+      }, { onConflict: "id" });
+
+    if (profileError) return alert("Konti yakozwe ariko profile yanze: " + profileError.message);
+  }
+
+  alert("Kwiyandikisha byagenze neza. Niba usabwe kwemeza email, banza uyemeze hanyuma winjire.");
+  showLogin();
 }
 
-function signin() {
+async function signin() {
   const email = document.getElementById("email").value.trim().toLowerCase();
   const password = document.getElementById("password").value;
-  const user = data.users.find(u => u.email === email && u.password === password);
 
-  if (!user) return alert("Email cyangwa ijambo ry'ibanga si byo.");
-  currentUser = user;
-  sessionStorage.setItem("gmr_user", JSON.stringify(user));
-  dashboard();
+  const { error } = await db.auth.signInWithPassword({ email, password });
+  if (error) return alert(error.message);
+
+  await loadUser();
 }
 
-function dashboard() {
-  const c = document.getElementById("content");
-  document.getElementById("account").innerHTML = `
-    <h2>Murakaza neza, ${currentUser.name}</h2>
-    <button onclick="logout()">Sohoka</button>`;
+async function loadUser() {
+  const { data: authData } = await db.auth.getUser();
+  if (!authData.user) return showLogin();
 
-  if (currentUser.role === "admin") {
-    c.innerHTML = `
-      <h2>Admin Dashboard</h2>
-      <p>Abiyandikishije: ${data.users.length}</p>
-      <p>Abahinzi: ${data.users.filter(u=>u.role==="farmer").length}</p>
-      <p>Abacuruzi: ${data.users.filter(u=>u.role==="trader").length}</p>
-      <p>Inganda: ${data.users.filter(u=>u.role==="factory").length}</p>
-      <p>Ibicuruzwa: ${data.products.length}</p>
-      <p>Orders: ${data.orders.length}</p>
-      <p>Gusaba imbuto: ${data.seeds.length}</p>
-      <h3>Abanyamuryango</h3>
-      ${data.users.map(u=>`<p>${u.name} — ${u.email} — ${u.role}</p>`).join("")}`;
+  const { data, error } = await db
+    .from("profiles")
+    .select("id, full_name, role")
+    .eq("id", authData.user.id)
+    .single();
+
+  if (error || !data) {
+    alert("Umwirondoro wawe ntubonetse. Reba profiles muri Supabase.");
     return;
   }
 
-  c.innerHTML = `<h2>Ibikorwa</h2>
-    ${currentUser.role==="farmer" ? `
+  currentUser = data;
+  await dashboard();
+}
+
+async function dashboard() {
+  layout();
+
+  document.getElementById("account").innerHTML = `
+    <h2>Murakaza neza, ${safe(currentUser.full_name)}</h2>
+    <button onclick="logout()">Sohoka</button>`;
+
+  const { data, error } = await db
+    .from("products")
+    .select("id, farmer_id, name, quantity, unit, price, location, description, created_at")
+    .order("created_at", { ascending: false });
+
+  if (error) return alert("Ntibishobotse kubona imyaka: " + error.message);
+  products = data || [];
+
+  if (currentUser.role === "admin") {
+    await adminDashboard();
+    return;
+  }
+
+  let html = `<h2>Ibikorwa</h2>`;
+
+  if (currentUser.role === "farmer") {
+    html += `
       <h3>Shyiraho umusaruro wawe</h3>
       <input id="crop" placeholder="Izina ry'igihingwa">
-      <input id="quantity" placeholder="Ingano (kg)">
-      <input id="price" placeholder="Igiciro (RWF)">
+      <input id="quantity" type="number" placeholder="Ingano">
+      <input id="unit" placeholder="Urugero: kg, toni">
+      <input id="price" type="number" placeholder="Igiciro (RWF)">
       <input id="location" placeholder="Aho uherereye">
+      <textarea id="description" placeholder="Andika ibisobanuro"></textarea>
       <button onclick="addProduct()">Shyiraho umusaruro</button>
+
       <h3>Saba imbuto</h3>
       <input id="seed" placeholder="Imbuto ukeneye">
-      <button onclick="requestSeed()">Saba imbuto</button>` : ""}
-    <h3>Ibihingwa biri ku isoko</h3>
-    <div id="products"></div>
-    <h3>Amabwiriza y'amasoko</h3>
-    <p>Reba umusaruro, igiciro n'aho uherereye mbere yo gutumiza.</p>`;
+      <input id="seedquantity" placeholder="Ingano ukeneye">
+      <input id="seedlocation" placeholder="Aho uherereye">
+      <button onclick="requestSeed()">Saba imbuto</button>`;
+  }
 
+  html += `
+    <h3>Ibihingwa biri ku isoko</h3>
+    <div id="products"></div>`;
+
+  document.getElementById("content").innerHTML = html;
   listProducts();
 }
 
-function addProduct() {
-  const crop = document.getElementById("crop").value.trim();
-  const quantity = document.getElementById("quantity").value;
-  const price = document.getElementById("price").value;
+async function addProduct() {
+  const name = document.getElementById("crop").value.trim();
+  const quantity = Number(document.getElementById("quantity").value);
+  const unit = document.getElementById("unit").value.trim();
+  const price = Number(document.getElementById("price").value);
   const location = document.getElementById("location").value.trim();
+  const description = document.getElementById("description").value.trim();
 
-  if (!crop || !quantity || !price || !location) return alert("Uzuza imyanya yose.");
+  if (!name || !quantity || !unit || !price || !location)
+    return alert("Uzuza imyanya yose.");
 
-  data.products.push({crop,quantity,price,location,farmer:currentUser.name});
-  save();
-  alert("Umusaruro washyizwe ku isoko.");
-  dashboard();
+  const { error } = await db.from("products").insert({
+    farmer_id: currentUser.id,
+    name, quantity, unit, price, location, description
+  });
+
+  if (error) return alert("Ntibyakoze: " + error.message);
+
+  alert("Umusaruro washyizwe ku isoko!");
+  await dashboard();
 }
 
 function listProducts() {
-  const p = document.getElementById("products");
-  if (!p) return;
-  p.innerHTML = data.products.map((item,i)=>`
+  const container = document.getElementById("products");
+  if (!container) return;
+
+  container.innerHTML = products.map(item => `
     <article style="background:white;padding:15px;margin:12px 0;border-radius:10px">
-      <h3>${item.crop}</h3>
-      <p>Ingano: ${item.quantity} kg</p>
-      <p>Igiciro: ${item.price} RWF</p>
-      <p>Aho giherereye: ${item.location}</p>
-      <p>Umuhinzi: ${item.farmer}</p>
-      ${currentUser.role!=="farmer" ? `<button onclick="order(${i})">Tumiza</button>` : ""}
-    </article>`).join("") || "<p>Nta musaruro urashyirwaho.</p>";
+      <h3>${safe(item.name)}</h3>
+      <p>Ingano: ${safe(item.quantity)} ${safe(item.unit)}</p>
+      <p>Igiciro: ${safe(item.price)} RWF</p>
+      <p>Aho giherereye: ${safe(item.location)}</p>
+      <p>${safe(item.description || "")}</p>
+      ${currentUser.role !== "farmer" ?
+        `<input type="number" id="qty-${safe(item.id)}" placeholder="Ingano ushaka">
+        <button onclick="order('${safe(item.id)}')">Tumiza</button>` : ""}
+    </article>
+  `).join("") || "<p>Nta musaruro urashyirwaho.</p>";
 }
 
-function order(i) {
-  data.orders.push({product:data.products[i].crop,buyer:currentUser.name});
-  save();
-  alert("Ubusabe bwo gutumiza bwakiriwe.");
+async function order(productId) {
+  const quantity = Number(document.getElementById("qty-" + productId).value);
+  if (!quantity || quantity <= 0) return alert("Andika ingano ushaka.");
+
+  const { error } = await db.from("orders").insert({
+    product_id: productId,
+    buyer_id: currentUser.id,
+    quantity: quantity,
+    status: "pending"
+  });
+
+  if (error) return alert("Gutumiza byanze: " + error.message);
+  alert("Ubusabe bwo gutumiza bwakiriwe!");
 }
 
-function requestSeed() {
-  const seed = document.getElementById("seed").value.trim();
-  if (!seed) return alert("Andika imbuto ukeneye.");
-  data.seeds.push({seed,farmer:currentUser.name});
-  save();
-  alert("Ubusabe bw'imbuto bwakiriwe.");
+async function requestSeed() {
+  const seed_name = document.getElementById("seed").value.trim();
+  const quantity = document.getElementById("seedquantity").value.trim();
+  const location = document.getElementById("seedlocation").value.trim();
+
+  if (!seed_name || !quantity || !location)
+    return alert("Uzuza imyanya yose.");
+
+  const { error } = await db.from("seed_requests").insert({
+    farmer_id: currentUser.id,
+    seed_name,
+    quantity,
+    location,
+    status: "pending"
+  });
+
+  if (error) return alert("Gusaba imbuto byanze: " + error.message);
+  alert("Ubusabe bw'imbuto bwakiriwe!");
 }
 
-function logout() {
-  sessionStorage.removeItem("gmr_user");
+async function adminDashboard() {
+  const c = document.getElementById("content");
+
+  const [users, orders, seeds] = await Promise.all([
+    db.from("profiles").select("id, role"),
+    db.from("orders").select("id"),
+    db.from("seed_requests").select("id")
+  ]);
+
+  if (users.error || orders.error || seeds.error) {
+    c.innerHTML = "<h2>Admin Dashboard</h2><p>Reba uburenganzira bwa Admin muri Supabase RLS.</p>";
+    return;
+  }
+
+  const allUsers = users.data || [];
+
+  c.innerHTML = `
+    <h2>Admin Dashboard</h2>
+    <p>Abiyandikishije: ${allUsers.length}</p>
+    <p>Abahinzi: ${allUsers.filter(u => u.role === "farmer").length}</p>
+    <p>Abacuruzi: ${allUsers.filter(u => u.role === "trader").length}</p>
+    <p>Inganda: ${allUsers.filter(u => u.role === "factory").length}</p>
+    <p>Ibicuruzwa: ${products.length}</p>
+    <p>Orders: ${orders.data.length}</p>
+    <p>Gusaba imbuto: ${seeds.data.length}</p>`;
+}
+
+async function logout() {
+  await db.auth.signOut();
   currentUser = null;
-  show();
+  showLogin();
 }
 
-show();
+loadSupabase();
