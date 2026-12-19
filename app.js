@@ -173,18 +173,49 @@ async function addProduct() {
   const price = Number(document.getElementById("price").value);
   const location = document.getElementById("location").value.trim();
   const description = document.getElementById("description").value.trim();
+  const file = document.getElementById("productImage").files[0];
 
   if (!name || !quantity || !unit || !price || !location)
     return alert("Uzuza imyanya yose.");
 
+  if (!file) return alert("Hitamo ifoto y'igicuruzwa.");
+
+  if (!file.type.startsWith("image/"))
+    return alert("Hitamo ifoto gusa.");
+
+  if (file.size > 5 * 1024 * 1024)
+    return alert("Ifoto ntigomba kurenza 5MB.");
+
+  const path = `${currentUser.id}/${Date.now()}-${file.name}`;
+
+  const { error: uploadError } = await db.storage
+    .from("product-images")
+    .upload(path, file);
+
+  if (uploadError)
+    return alert("Ifoto yanze kujyaho: " + uploadError.message);
+
+  const { data: imageData } = db.storage
+    .from("product-images")
+    .getPublicUrl(path);
+
   const { error } = await db.from("products").insert({
     farmer_id: currentUser.id,
-    name, quantity, unit, price, location, description
+    name,
+    quantity,
+    unit,
+    price,
+    location,
+    description,
+    image_urls: [imageData.publicUrl]
   });
 
-  if (error) return alert("Ntibyakoze: " + error.message);
+  if (error) {
+    await db.storage.from("product-images").remove([path]);
+    return alert("Ntibyakoze: " + error.message);
+  }
 
-  alert("Umusaruro washyizwe ku isoko!");
+  alert("Umusaruro n'ifoto byashyizwe ku isoko!");
   await dashboard();
 }
 
