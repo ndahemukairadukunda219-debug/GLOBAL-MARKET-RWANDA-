@@ -144,12 +144,22 @@ async function dashboard() {
     html += `
       <h3>Shyiraho umusaruro wawe</h3>
       <input id="crop" placeholder="Izina ry'igihingwa">
-      <input id="quantity" type="number" placeholder="Ingano">
-      <input id="unit" placeholder="Urugero: kg, toni">
-      <input id="price" type="number" placeholder="Igiciro (RWF)">
-      <input id="location" placeholder="Aho uherereye">
-      <textarea id="description" placeholder="Andika ibisobanuro"></textarea>
-      <button onclick="addProduct()">Shyiraho umusaruro</button>
+
+<input id="quantity" type="number" placeholder="Ingano">
+
+<input id="unit" placeholder="Urugero: kg, toni">
+
+<input id="price" type="number" placeholder="Igiciro (RWF)">
+
+<input id="location" placeholder="Aho uherereye">
+
+<textarea id="description" placeholder="Andika ibisobanuro"></textarea>
+
+<label>Hitamo ifoto y'igicuruzwa:</label>
+
+<input id="productImage" type="file" accept="image/*">
+
+<button onclick="addProduct()">Shyiraho umusaruro</button>
 
       <h3>Saba imbuto</h3>
       <input id="seed" placeholder="Imbuto ukeneye">
