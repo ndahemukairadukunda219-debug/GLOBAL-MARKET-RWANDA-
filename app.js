@@ -121,9 +121,28 @@ async function loadUser() {
 async function dashboard() {
   layout();
 
-  document.getElementById("account").innerHTML = `
-    <h2>Murakaza neza, ${safe(currentUser.full_name)}</h2>
-    <button onclick="logout()">Sohoka</button>`;
+document.getElementById("account").innerHTML = `
+    <div style="text-align:center;padding:15px;">
+      <img
+        src="${safe(currentUser.avatar_url || 'https://placehold.co/120x120?text=Profile')}"
+        alt="Profile picture"
+        style="width:120px;height:120px;border-radius:50%;object-fit:cover;"
+      >
+
+      <h2>Murakaza neza, ${safe(currentUser.full_name)}</h2>
+
+      <input
+        type="file"
+        id="profileImage"
+        accept="image/*"
+      >
+
+      <button onclick="uploadProfilePicture()">
+        Hindura ifoto ya Profile
+      </button>
+
+      <button onclick="logout()">Sohoka</button>
+    </div>`;
 
   const { data, error } = await db
     .from("products")
