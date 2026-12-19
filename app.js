@@ -137,7 +137,47 @@ async function dashboard() {
     await adminDashboard();
     return;
   }
+async function uploadProfilePicture() {
+  const file = document.getElementById("profileImage").files[0];
 
+  if (!file) {
+    return alert("Hitamo ifoto yawe.");
+  }
+
+  if (!file.type.startsWith("image/")) {
+    return alert("Hitamo ifoto gusa.");
+  }
+
+  if (file.size > 5 * 1024 * 1024) {
+    return alert("Ifoto ntigomba kurenza 5MB.");
+  }
+
+  const path = `${currentUser.id}/${Date.now()}-${file.name}`;
+
+  const { error: uploadError } = await db.storage
+    .from("profile-pictures")
+    .upload(path, file);
+
+  if (uploadError) {
+    return alert("Ifoto yanze kujyaho: " + uploadError.message);
+  }
+
+  const { data } = db.storage
+    .from("profile-pictures")
+    .getPublicUrl(path);
+
+  const { error } = await db
+    .from("profiles")
+    .update({ avatar_url: data.publicUrl })
+    .eq("id", currentUser.id);
+
+  if (error) {
+    return alert("Ntibyashobotse kubika ifoto: " + error.message);
+  }
+
+  alert("Ifoto ya profile yabitswe neza!");
+  await dashboard();
+}
   let html = `<h2>Ibikorwa</h2>`;
 
   if (currentUser.role === "farmer") {
