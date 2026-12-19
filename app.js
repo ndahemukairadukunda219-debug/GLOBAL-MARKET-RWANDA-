@@ -105,7 +105,7 @@ async function loadUser() {
 
   const { data, error } = await db
     .from("profiles")
-    .select("id, full_name, role")
+    .select("id, full_name, role, avatar_url")
     .eq("id", authData.user.id)
     .single();
 
