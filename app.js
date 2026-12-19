@@ -76,11 +76,11 @@ async function register() {
   if (data.user) {
     const { error: profileError } = await db
       .from("profiles")
-      .upsert({
-        id: data.user.id,
-        full_name: name,
-        role: role
-      }, { onConflict: "id" });
+      .insert({
+  id: data.user.id,
+  full_name: name,
+  role: role
+});
 
     if (profileError) return alert("Konti yakozwe ariko profile yanze: " + profileError.message);
   }
