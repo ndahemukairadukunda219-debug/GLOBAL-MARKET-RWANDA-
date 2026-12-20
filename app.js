@@ -90,13 +90,35 @@ async function register() {
 }
 
 async function signin() {
-  const email = document.getElementById("email").value.trim().toLowerCase();
-  const password = document.getElementById("password").value;
+  try {
+    if (!db) {
+      alert("Supabase ntirafunguka. Ongera ufungure urubuga.");
+      return;
+    }
 
-  const { error } = await db.auth.signInWithPassword({ email, password });
-  if (error) return alert(error.message);
+    const email = document.getElementById("email").value.trim().toLowerCase();
+    const password = document.getElementById("password").value;
 
-  await loadUser();
+    if (!email || !password) {
+      alert("Shyiramo email n'ijambo ry'ibanga.");
+      return;
+    }
+
+    const { error } = await db.auth.signInWithPassword({
+      email,
+      password
+    });
+
+    if (error) {
+      alert("Login error: " + error.message);
+      return;
+    }
+
+    await loadUser();
+
+  } catch (err) {
+    alert("Ikibazo: " + err.message);
+  }
 }
 
 async function loadUser() {
