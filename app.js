@@ -159,7 +159,7 @@ document.getElementById("account").innerHTML = `
 async function uploadProfilePicture() {
   alert("Button ya Profile irakora!");
   const file = document.getElementById("profileImage").files[0];
-
+alert("Ifoto yatoranyijwe: " + (file ? file.name : "Nta foto wahisemo"));
   if (!file) {
     return alert("Hitamo ifoto yawe.");
   }
