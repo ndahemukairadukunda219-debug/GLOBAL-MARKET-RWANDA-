@@ -144,7 +144,7 @@ async function signin() {
 }
 
 async function loadPublicProducts() {
-  const container = document.getElementById("dashboardProducts");
+  const container = document.getElementById("products");
   if (!container || !db) return;
 
   container.innerHTML = "<p>Turimo gushaka umusaruro uri ku isoko...</p>";
@@ -335,7 +335,7 @@ async function addProduct() {
 }
 
 function listProducts() {
-  const container = document.getElementById("products");
+  const container = document.getElementById("dashboardProducts");
   if (!container) return;
 
   container.innerHTML = products.map(item => `
