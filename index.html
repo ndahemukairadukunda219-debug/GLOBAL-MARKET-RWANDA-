@@ -243,7 +243,18 @@
 <!-- MARKET -->
 <section id="market">
   <h2>Umusaruro uri ku isoko</h2>
-  <p class="muted">Reba ibyo abahinzi bashyize ku rubuga.</p>
+  <p class="muted">Shakisha umusaruro, hitamo aho uherereye cyangwa utegure ibicuruzwa hakurikijwe igiciro.</p>
+  <div class="market-filters">
+    <input id="marketSearch" type="search" placeholder="Shakisha: ibirayi, ibigori, ibishyimbo..." aria-label="Shakisha umusaruro">
+    <input id="marketLocation" type="search" placeholder="Akarere cyangwa aho giherereye" aria-label="Shakisha aho umusaruro uherereye">
+    <select id="marketSort" aria-label="Tondeka ibicuruzwa">
+      <option value="newest">Ibishya mbere</option>
+      <option value="low">Igiciro: gito ujya hejuru</option>
+      <option value="high">Igiciro: kinini ujya hasi</option>
+    </select>
+    <button type="button" id="clearMarketFilters">Siba ibyo wahisemo</button>
+  </div>
+  <p id="marketResultCount" class="muted" aria-live="polite"></p>
   <div id="products" class="cards"></div>
 </section>
 
