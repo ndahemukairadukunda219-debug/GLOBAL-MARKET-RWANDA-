@@ -614,7 +614,7 @@ async function userSupport() {
       <div style="padding:10px;margin:8px 0;background:#f1f5f2;border-radius:8px">
         <strong>${m.sender_id === currentUser.id ? "Wowe" : "Admin"}</strong>
         <p>${safe(m.message)}</p>
-        <small>${new Date(m.created_at).toLocaleString()}</small>
+        <small>${new Date(m.created_at).toLocaleString()}</small><br><button onclick="deleteSupportMessage('${safe(m.id)}')">Siba ubu butumwa</button>
       </div>
     `).join("") || "<p>Nta butumwa burimo.</p>";
 }
@@ -703,7 +703,7 @@ async function adminDashboard() {
             <td>${safe(u.phone || "-")}</td>
             <td>${safe(u.email || "-")}</td>
             <td>${safe(u.role)}</td>
-            <td><button onclick="editUser('${safe(u.id)}')">Edit</button></td>
+            <td><button onclick="editUser('${safe(u.id)}')">Edit</button> <button onclick="deleteAccount('${safe(u.id)}')">Siba konti</button></td>
           </tr>`).join("")}
       </table>
     </div>
@@ -787,6 +787,24 @@ ${O.map(o => `
   `;
 }
 
+async function deleteAccount(id) {
+  if (currentUser?.role !== "admin") return alert("Admin gusa ni we wemerewe gusiba konti.");
+  if (id === currentUser.id) return alert("Ntushobora gusiba konti ya Admin uri gukoresha.");
+  if (!confirm("Ugiye gusiba konti n'amakuru yayo ajyanye na orders, ibicuruzwa, imbuto n'ubutumwa. Urabyemeza?")) return;
+  const { error } = await db.rpc("admin_delete_user", { target_user_id: id });
+  if (error) return alert("Gusiba konti byanze: " + error.message);
+  alert("Konti n'amakuru yayo byasibwe neza.");
+  await adminDashboard();
+}
+
+async function deleteSupportMessage(id) {
+  if (currentUser?.role !== "admin") return alert("Admin gusa ni we wemerewe gusiba ubutumwa.");
+  if (!confirm("Urashaka gusiba ubu butumwa burundu?")) return;
+  const { error } = await db.from("support_messages").delete().eq("id", id);
+  if (error) return alert("Gusiba ubutumwa byanze: " + error.message);
+  alert("Ubutumwa busibwe neza.");
+  await adminDashboard();
+}
 async function editUser(id) {
   if (id === currentUser.id) {
     return alert("Ntuhindure role ya Admin uri gukoresha.");
