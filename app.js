@@ -402,26 +402,48 @@ function listProducts() {
       <p>Aho giherereye: ${safe(item.location)}</p>
       <p>${safe(item.description || "")}</p>
       ${currentUser.role !== "farmer" ? `
-        <input type="number" id="qty-${safe(item.id)}" placeholder="Ingano ushaka">
-        <button onclick="order('${safe(item.id)}')">Tumiza</button>` : ""}
+        <div style="margin-top:12px;display:grid;gap:8px">
+          <label for="qty-${safe(item.id)}">Ingano ukeneye</label>
+          <input type="number" min="0.01" step="any" id="qty-${safe(item.id)}" placeholder="Urugero: 500">
+          <label for="unit-${safe(item.id)}">Igipimo</label>
+          <select id="unit-${safe(item.id)}">
+            <option value="kg">Ibiro (kg)</option>
+            <option value="toni">Toni</option>
+            <option value="litiro">Litiro</option>
+            <option value="garama">Garama</option>
+            <option value="umufuka">Imifuka</option>
+            <option value="igitebo">Ibitebo</option>
+            <option value="ibindi">Ibindi</option>
+          </select>
+          <textarea id="details-${safe(item.id)}" placeholder="Sobanura ibyo ukeneye: ubwiza, aho bigomba kugezwa, igihe, n'ibindi..."></textarea>
+          <button onclick="order('${safe(item.id)}')">Ohereza ubusabe</button>
+        </div>` : ""}
     </article>
   `).join("") || "<p>Nta musaruro urashyirwaho.</p>";
 }
 
 async function order(productId) {
   const quantity = Number(document.getElementById("qty-" + productId).value);
+  const unit = document.getElementById("unit-" + productId).value;
+  const buyer_details = document.getElementById("details-" + productId).value.trim();
 
-  if (quantity <= 0) return alert("Andika ingano ushaka.");
+  if (!Number.isFinite(quantity) || quantity <= 0) return alert("Andika ingano irenze zeru.");
+  if (!unit) return alert("Hitamo igipimo cy'ingano.");
+  if (!buyer_details) return alert("Sobanura ibyo ukeneye mbere yo kohereza ubusabe.");
 
   const { error } = await db.from("orders").insert({
     product_id: productId,
     buyer_id: currentUser.id,
     quantity,
+    unit,
+    buyer_details,
+    service_fee: 500,
     status: "pending"
   });
 
   if (error) return alert("Gutumiza byanze: " + error.message);
-  alert("Order yawe yakiriwe.");
+  alert("Ubusabe bwawe bwoherejwe neza.");
+  await dashboard();
 }
 
 async function requestSeed() {
@@ -586,7 +608,9 @@ ${O.map(o => `
   <div style="background:white;padding:12px;margin:8px 0;border-radius:8px">
     <p><b>Product:</b> ${safe(productName(o.product_id))}</p>
     <p><b>Buyer:</b> ${safe(userName(o.buyer_id))}</p>
-    <p><b>Quantity:</b> ${safe(o.quantity)}</p>
+    <p><b>Ingano:</b> ${safe(o.quantity)} ${safe(o.unit || "kg")}</p>
+    <p><b>Ibisobanuro by'ibyo akeneye:</b> ${safe(o.buyer_details || "Nta bisobanuro yatanze.")}</p>
+    <p><b>Amafaranga ya serivisi:</b> ${safe(o.service_fee ?? 500)} RWF (ntarishyurwa hano)</p>
     <p><b>Status:</b> ${safe(o.status)}</p>
     <button onclick="editOrder('${safe(o.id)}')">Edit Order</button>
     <button onclick="deleteOrder('${safe(o.id)}')">Delete Order</button>
