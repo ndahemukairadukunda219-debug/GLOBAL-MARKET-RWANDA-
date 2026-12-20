@@ -145,7 +145,8 @@ async function loadUser() {
 }
 
 async function dashboard() {
-  layout();
+  document.getElementById("account").innerHTML = "";
+  document.getElementById("content").innerHTML = "";
 
   document.getElementById("account").innerHTML = `
     <div style="text-align:center;background:white;padding:15px;border-radius:12px">
