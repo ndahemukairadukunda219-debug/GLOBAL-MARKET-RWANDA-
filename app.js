@@ -59,6 +59,8 @@ function layout() {
 }
 
 function showLogin() {
+  layout();
+
   document.getElementById("account").innerHTML = "";
   document.getElementById("content").innerHTML = "";
 
