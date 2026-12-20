@@ -13,8 +13,8 @@
 <text x="72" y="220" fill="#fff" font-family="Arial,sans-serif" font-size="82" font-weight="900">GLOBAL MARKET</text>
 <text x="72" y="310" fill="#fff" font-family="Arial,sans-serif" font-size="94" font-weight="900">RWANDA</text>
 <text x="80" y="372" fill="#e5f6ff" font-family="Arial,sans-serif" font-size="29" font-weight="700">Your Trusted Online Marketplace</text>
-<rect x="80" y="410" width="420" height="72" rx="36" fill="#ffd42a" filter="url(#sh)"/>
-<text x="115" y="457" fill="#083a7b" font-family="Arial,sans-serif" font-size="27" font-weight="900">BUY SMART • GROW TOGETHER</text>
+<rect x="80" y="410" width="790" height="72" rx="36" fill="#ffd42a" filter="url(#sh)"/>
+<text x="112" y="457" fill="#083a7b" font-family="Arial,sans-serif" font-size="27" font-weight="900">Reba ku isoko  ›</text><path d="M410 426V466" stroke="#083a7b" stroke-width="3" opacity=".55"/><text x="450" y="457" fill="#083a7b" font-family="Arial,sans-serif" font-size="25" font-weight="900">BUY SMART • GROW TOGETHER</text>
 <text x="82" y="535" fill="#d8f1ff" font-family="Arial,sans-serif" font-size="21">Agriculture • Products • Services • Opportunities</text>
 <!-- farmer illustration -->
 <g filter="url(#sh)">
