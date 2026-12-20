@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="120" viewBox="0 0 520 120">
+<defs><linearGradient id="b" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#0877dc"/><stop offset="1" stop-color="#062e78"/></linearGradient><linearGradient id="g"><stop stop-color="#8bd43d"/><stop offset="1" stop-color="#15964d"/></linearGradient></defs>
+<circle cx="60" cy="60" r="53" fill="white" stroke="url(#b)" stroke-width="8"/>
+<path d="M25 39h14l9 39h42l13-29H44" fill="none" stroke="url(#b)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="56" cy="91" r="5" fill="#0a438e"/><circle cx="87" cy="91" r="5" fill="#0a438e"/>
+<path d="M67 34C68 18 82 11 99 14 97 31 85 40 67 34Z" fill="url(#g)"/><path d="M66 36 87 18" stroke="#fff" stroke-width="3"/>
+<text x="132" y="54" font-family="Arial,sans-serif" font-size="34" font-weight="900" fill="#082f72" letter-spacing="-.8">GLOBAL MARKET</text>
+<text x="132" y="91" font-family="Arial,sans-serif" font-size="35" font-weight="900" fill="#0877dc" letter-spacing="1">RWANDA</text>
+<text x="134" y="109" font-family="Arial,sans-serif" font-size="10" font-weight="700" fill="#526b86" letter-spacing="2">BUY SMART • GROW TOGETHER</text>
+</svg>
