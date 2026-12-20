@@ -551,14 +551,16 @@ async function editUser(id) {
   await adminDashboard();
 }
 
+
 async function editProduct(id) {
-  const p = products.find(x => x.id === id) ||
-    (await db.from("products").select("*").eq("id", id).single()).data;
+  const { data: p, error } = await db.from("products")
+    .select("*").eq("id", id).single();
 
-  if (!p) return alert("Igicuruzwa nticyabonetse.");
+  if (error || !p) return alert("Igicuruzwa nticyabonetse.");
 
-  const name = prompt("Izina ry'igicuruzwa:", p.name);
+  const name = prompt("Izina:", p.name);
   if (name === null) return;
+
   const quantity = Number(prompt("Ingano:", p.quantity));
   const unit = prompt("Unit:", p.unit);
   const price = Number(prompt("Igiciro RWF:", p.price));
@@ -566,5 +568,119 @@ async function editProduct(id) {
   const description = prompt("Ibisobanuro:", p.description || "");
 
   if (!name.trim() || quantity <= 0 || !unit || price < 0 || !location) {
-    return alert("Amakuru winjije ntiyuzuye cyangwa si yo.");
+    return alert("Amakuru winjije si yo.");
   }
+
+  const { error: updateError } = await db.from("products")
+    .update({ name, quantity, unit, price, location, description })
+    .eq("id", id);
+
+  if (updateError) return alert(updateError.message);
+
+  alert("Igicuruzwa cyahinduwe neza.");
+  await adminDashboard();
+}
+
+async function deleteProduct(id) {
+  if (!confirm("Urashaka gusiba iki gicuruzwa?")) return;
+
+  const { error } = await db.from("products").delete().eq("id", id);
+
+  if (error) return alert(error.message);
+
+  alert("Igicuruzwa cyasibwe.");
+  await adminDashboard();
+}
+
+async function editOrder(id) {
+  const { data: o, error } = await db.from("orders")
+    .select("*").eq("id", id).single();
+
+  if (error || !o) return alert("Order ntibonetse.");
+
+  const quantity = Number(prompt("Ingano:", o.quantity));
+  if (quantity <= 0) return alert("Ingano si yo.");
+
+  const status = prompt("Status: pending, approved, rejected, completed", o.status);
+  if (status === null) return;
+
+  const { error: updateError } = await db.from("orders")
+    .update({ quantity, status }).eq("id", id);
+
+  if (updateError) return alert(updateError.message);
+
+  alert("Order yahinduwe neza.");
+  await adminDashboard();
+}
+
+async function deleteOrder(id) {
+  if (!confirm("Urashaka gusiba iyi Order?")) return;
+
+  const { error } = await db.from("orders").delete().eq("id", id);
+
+  if (error) return alert(error.message);
+
+  alert("Order yasibwe.");
+  await adminDashboard();
+}
+
+async function editSeed(id) {
+  const { data: s, error } = await db.from("seed_requests")
+    .select("*").eq("id", id).single();
+
+  if (error || !s) return alert("Ubusabe ntibubonetse.");
+
+  const seed_name = prompt("Izina ry'imbuto:", s.seed_name);
+  if (seed_name === null) return;
+
+  const quantity = prompt("Ingano:", s.quantity);
+  if (quantity === null) return;
+
+  const location = prompt("Aho giherereye:", s.location);
+  if (location === null) return;
+
+  const { error: updateError } = await db.from("seed_requests")
+    .update({ seed_name, quantity, location }).eq("id", id);
+
+  if (updateError) return alert(updateError.message);
+
+  alert("Ubusabe bwahinduwe neza.");
+  await adminDashboard();
+}
+
+async function updateSeedStatus(id, status) {
+  const { error } = await db.from("seed_requests")
+    .update({ status }).eq("id", id);
+
+  if (error) return alert(error.message);
+
+  alert("Status yahinduwe neza.");
+  await adminDashboard();
+}
+
+async function replySupport(userId) {
+  const input = document.getElementById("reply-" + userId);
+  const message = input.value.trim();
+
+  if (!message) return alert("Andika igisubizo.");
+
+  const { error } = await db.from("support_messages").insert({
+    user_id: userId,
+    sender_id: currentUser.id,
+    message
+  });
+
+  if (error) return alert(error.message);
+
+  alert("Igisubizo cyoherejwe.");
+  await adminDashboard();
+}
+
+async function logout() {
+  await db.auth.signOut();
+  currentUser = null;
+  showLogin();
+}
+
+loadSupabase();
+
