@@ -174,7 +174,7 @@ alert("Ifoto yatoranyijwe: " + (file ? file.name : "Nta foto wahisemo"));
   }
 
   const path = `${currentUser.id}/${Date.now()}-${file.name}`;
-
+alert("Tugiye kohereza ifoto muri Supabase.");
   const { error: uploadError } = await db.storage
     .from("profile-pictures")
     .upload(path, file);
