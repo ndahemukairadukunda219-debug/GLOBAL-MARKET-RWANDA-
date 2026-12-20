@@ -73,7 +73,7 @@ footer{text-align:center;padding:30px 7%;background:var(--navy);color:white;font
  align-items:center;
  gap:10px;
  left:4%;
- bottom:5%;
+  bottom:2.5%;
  z-index:2;
  padding:13px 22px;
  border-radius:30px;
@@ -89,5 +89,5 @@ footer{text-align:center;padding:30px 7%;background:var(--navy);color:white;font
 @media(max-width:650px){
  .site-header .brand img{width:min(310px,82vw);max-height:65px}
  .brand-banner{width:94%;margin:14px auto 22px;border-radius:12px}
- .banner-shop{left:4%;bottom:4%;font-size:11px;padding:8px 13px;gap:5px}
+ .banner-shop{left:4%;bottom:2%;font-size:11px;padding:8px 13px;gap:5px}
 }
