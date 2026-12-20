@@ -35,11 +35,26 @@ function loadSupabase() {
 }
 
 function layout() {
-  const account = document.getElementById("account");
-  const content = document.getElementById("content");
+  let account = document.getElementById("account");
+  let content = document.getElementById("content");
 
   if (!account || !content) {
-    console.error("Account cyangwa content ntibibonetse muri index.html");
+    let main = document.createElement("main");
+    main.style.cssText = "max-width:1000px;margin:20px auto;padding:15px";
+
+    if (!account) {
+      account = document.createElement("section");
+      account.id = "account";
+      main.appendChild(account);
+    }
+
+    if (!content) {
+      content = document.createElement("section");
+      content.id = "content";
+      main.appendChild(content);
+    }
+
+    document.body.appendChild(main);
   }
 }
 
