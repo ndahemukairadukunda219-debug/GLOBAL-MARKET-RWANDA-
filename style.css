@@ -5,7 +5,7 @@ body{margin:0;font-family:Inter,Arial,sans-serif;color:var(--ink);background:var
 a{color:var(--blue);text-decoration:none;font-weight:700}
 .topbar{display:flex;justify-content:space-between;gap:15px;padding:8px 7%;background:var(--navy);color:#eaf2f8;font-size:12px;letter-spacing:.2px}
 .topbar a{color:#fff}.topbar span{opacity:.5}
-.site-header{display:flex;justify-content:space-between;align-items:center;gap:25px;padding:14px 7%;background:#fff;position:sticky;top:0;z-index:10;box-shadow:0 5px 24px #102b4610;border-bottom:1px solid var(--line)}
+.site-header{display:flex;justify-content:space-between;align-items:center;gap:25px;padding:14px 7%;background:#eaf3fa;position:sticky;top:0;z-index:10;box-shadow:0 5px 24px #102b4610;border-bottom:1px solid var(--line)}
 .brand{display:flex;align-items:center;gap:11px;color:var(--navy);min-width:max-content}
 .brand-mark{display:grid;place-items:center;width:48px;height:48px;border-radius:14px;background:linear-gradient(145deg,var(--green),#0d5c3a);color:#fff;font-size:22px;font-weight:900;letter-spacing:-3px;box-shadow:0 5px 13px #16834a30}
 .brand-mark span{color:var(--gold)}
