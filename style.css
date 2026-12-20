@@ -82,3 +82,17 @@ footer{text-align:center;padding:30px 7%;background:var(--navy);color:white;font
  .brand-banner{width:94%;margin:14px auto 22px;border-radius:12px}
  .banner-shop{left:6%;top:66%;font-size:clamp(10px,2.3vw,14px);padding:6px 12px;min-height:32px;gap:6px;border-width:2px}
 }
+
+
+/* ADDITIONAL HAMBURGER MENU — existing navigation links are preserved */
+.menu-toggle{display:none;flex-direction:column;justify-content:center;align-items:center;gap:5px;width:44px;height:42px;padding:8px;background:#145b91;border:0;border-radius:8px;box-shadow:none}
+.menu-toggle span{display:block;width:23px;height:3px;border-radius:3px;background:#fff}
+@media(max-width:650px){
+ .site-header{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap}
+ .menu-toggle{display:flex;margin-left:auto}
+ .site-header nav#mainNavigation{display:none;flex:0 0 100%;width:100%;margin-top:12px;padding:12px;background:#f5f8fb;border:1px solid #e3eaf0;border-radius:12px;overflow:visible;white-space:normal;flex-direction:column;align-items:stretch;gap:5px}
+ .site-header nav#mainNavigation.menu-open{display:flex}
+ .site-header nav#mainNavigation a{display:block;padding:10px 12px;border-radius:7px}
+ .site-header nav#mainNavigation a:hover{background:#e8f1f8}
+ .site-header nav#mainNavigation .nav-cta{text-align:center;margin-top:4px}
+}
