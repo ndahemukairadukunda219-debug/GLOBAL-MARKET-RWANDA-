@@ -193,7 +193,7 @@ async function uploadProfilePicture() {
   if (error) {
     return alert("Ntibyashobotse kubika ifoto: " + error.message);
   }
-
+currentUser.avatar_url = data.publicUrl;
   alert("Ifoto ya profile yabitswe neza!");
   await dashboard();
 }
