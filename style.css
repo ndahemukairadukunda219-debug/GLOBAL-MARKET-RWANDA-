@@ -96,3 +96,10 @@ footer{text-align:center;padding:30px 7%;background:var(--navy);color:white;font
  .site-header nav#mainNavigation a:hover{background:#e8f1f8}
  .site-header nav#mainNavigation .nav-cta{text-align:center;margin-top:4px}
 }
+
+
+/* MARKET SEARCH AND FILTERS */
+.market-filters{display:grid;grid-template-columns:2fr 1.4fr 1.4fr auto;gap:10px;align-items:center;margin:20px 0 10px;padding:16px;background:#eaf3fa;border:1px solid #d5e4ef;border-radius:14px}
+.market-filters button{white-space:nowrap;padding:13px 16px}
+@media(max-width:850px){.market-filters{grid-template-columns:1fr 1fr}.market-filters button{width:100%}}
+@media(max-width:520px){.market-filters{grid-template-columns:1fr}.market-filters button{width:100%}}
