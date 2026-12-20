@@ -66,7 +66,7 @@ footer{text-align:center;padding:30px 7%;background:var(--navy);color:white;font
 /* BRAND LOGO AND BLUE HOMEPAGE BANNER */
 .site-header .brand img{display:block;width:min(360px,38vw);height:auto;max-height:78px;object-fit:contain}
 .brand-banner{position:relative;margin:24px auto 32px;width:86%;max-width:1440px;overflow:hidden;border-radius:22px;box-shadow:0 18px 48px #082f7224}
-.brand-banner>img{display:block;width:100%;height:auto;aspect-ratio:1440/560;object-fit:cover}
+.brand-banner>img{display:block;width:100%;height:auto;aspect-ratio:1600/620;object-fit:contain;object-position:center}
 .banner-shop{
  position:absolute;
  display:inline-flex;
