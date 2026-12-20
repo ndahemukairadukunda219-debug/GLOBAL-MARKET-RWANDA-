@@ -21,14 +21,10 @@ function loadSupabase() {
     try {
       db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
       const { data, error } = await db.auth.getSession();
-
       if (error) throw error;
 
-      if (data.session) {
-        await loadUser();
-      } else {
-        showLogin();
-      }
+      if (data.session) await loadUser();
+      else showLogin();
     } catch (err) {
       alert("Ikosa rya Supabase: " + err.message);
     }
@@ -45,7 +41,7 @@ function layout() {
         <h1>GLOBAL MARKET RWANDA</h1>
         <p>Isoko rihuza abahinzi, abacuruzi n'inganda</p>
       </header>
-      <main style="max-width:950px;margin:20px auto;padding:15px">
+      <main style="max-width:1000px;margin:20px auto;padding:15px">
         <section id="account"></section>
         <section id="content"></section>
       </main>
@@ -56,35 +52,39 @@ function showLogin() {
   layout();
 
   document.getElementById("account").innerHTML = `
-    <h2>Iyandikishe cyangwa winjire</h2>
-    <input id="name" placeholder="Amazina yawe">
-    <input id="email" type="email" placeholder="Email">
-    <input id="password" type="password" placeholder="Ijambo ry'ibanga">
-    <select id="role">
-      <option value="farmer">Umuhinzi</option>
-      <option value="trader">Umucuruzi</option>
-      <option value="factory">Uruganda</option>
-    </select>
-    <button onclick="register()">Iyandikishe</button>
-    <button onclick="signin()">Injira</button>`;
+    <div style="background:white;padding:20px;border-radius:12px">
+      <h2>Iyandikishe cyangwa winjire</h2>
+      <input id="name" placeholder="Amazina yawe">
+      <input id="phone" type="tel" placeholder="Nimero ya telefone">
+      <input id="email" type="email" placeholder="Email">
+      <input id="password" type="password" placeholder="Ijambo ry'ibanga">
+      <select id="role">
+        <option value="farmer">Umuhinzi</option>
+        <option value="trader">Umucuruzi</option>
+        <option value="factory">Uruganda</option>
+      </select>
+      <button onclick="register()">Iyandikishe</button>
+      <button onclick="signin()">Injira</button>
+    </div>`;
 }
 
 async function register() {
   const name = document.getElementById("name").value.trim();
+  const phone = document.getElementById("phone").value.trim();
   const email = document.getElementById("email").value.trim().toLowerCase();
   const password = document.getElementById("password").value;
   const role = document.getElementById("role").value;
 
-  if (!name || !email || !password) {
+  if (!name || !phone || !email || !password) {
     return alert("Uzuza imyanya yose.");
   }
 
   if (password.length < 6) {
-    return alert("Ijambo ry'ibanga rigomba kugira inyuguti nibura 6.");
+    return alert("Ijambo ry'ibanga rigomba kugira nibura inyuguti 6.");
   }
 
   if (!["farmer", "trader", "factory"].includes(role)) {
-    return alert("Uruhare wahisemo ntirwemewe.");
+    return alert("Role wahisemo ntiyemewe.");
   }
 
   const { data, error } = await db.auth.signUp({ email, password });
@@ -92,21 +92,23 @@ async function register() {
   if (error) return alert("Kwiyandikisha byanze: " + error.message);
 
   if (data.user && data.session) {
-    const { error: profileError } = await db.from("profiles").insert({
+    const { error: profileError } = await db.from("profiles").upsert({
       id: data.user.id,
       full_name: name,
+      phone,
+      email,
       role
     });
 
     if (profileError) {
-      return alert("Konti yakozwe ariko profile yanze: " + profileError.message);
+      return alert("Profile yanze kubikwa: " + profileError.message);
     }
 
-    alert("Kwiyandikisha byagenze neza. Injira muri konti yawe.");
+    alert("Konti yakozwe neza. Injira.");
     await db.auth.signOut();
     showLogin();
   } else {
-    alert("Konti yakozwe. Banza wemeze email yawe, hanyuma winjire.");
+    alert("Konti yakozwe. Banza wemeze email yawe. Nyuma yaho injira.");
     showLogin();
   }
 }
@@ -116,12 +118,9 @@ async function signin() {
     const email = document.getElementById("email").value.trim().toLowerCase();
     const password = document.getElementById("password").value;
 
-    if (!email || !password) {
-      return alert("Shyiramo email n'ijambo ry'ibanga.");
-    }
+    if (!email || !password) return alert("Shyiramo email na password.");
 
     const { error } = await db.auth.signInWithPassword({ email, password });
-
     if (error) return alert("Login error: " + error.message);
 
     await loadUser();
@@ -135,14 +134,13 @@ async function loadUser() {
 
   if (authError || !authData.user) return showLogin();
 
-  const { data, error } = await db
-    .from("profiles")
-    .select("id, full_name, role, avatar_url")
+  const { data, error } = await db.from("profiles")
+    .select("id,full_name,role,avatar_url,phone,email")
     .eq("id", authData.user.id)
     .single();
 
   if (error || !data) {
-    alert("Umwirondoro wawe ntubonetse: " + (error?.message || ""));
+    alert("Umwirondoro ntubonetse: " + (error?.message || ""));
     return;
   }
 
@@ -156,12 +154,13 @@ async function dashboard() {
   document.getElementById("account").innerHTML = `
     <div style="text-align:center;background:white;padding:15px;border-radius:12px">
       <img src="${safe(currentUser.avatar_url || "https://placehold.co/120x120?text=Profile")}"
-        alt="Profile"
-        style="width:120px;height:120px;border-radius:50%;object-fit:cover">
+        style="width:110px;height:110px;border-radius:50%;object-fit:cover">
       <h2>Murakaza neza, ${safe(currentUser.full_name)}</h2>
-      <p>Uruhare: ${safe(currentUser.role)}</p>
+      <p>Role: ${safe(currentUser.role)}</p>
+      <p>Telefone: ${safe(currentUser.phone || "Nta nimero irashyirwaho")}</p>
+      <p>Email: ${safe(currentUser.email || "")}</p>
       <input type="file" id="profileImage" accept="image/*">
-      <button onclick="uploadProfilePicture()">Hindura ifoto ya Profile</button>
+      <button onclick="uploadProfilePicture()">Hindura ifoto</button>
       <button onclick="logout()">Sohoka</button>
     </div>`;
 
@@ -170,59 +169,62 @@ async function dashboard() {
     return;
   }
 
-  const { data, error } = await db
-    .from("products")
-    .select("id, farmer_id, name, quantity, unit, price, location, description, image_urls, created_at")
+  const { data, error } = await db.from("products")
+    .select("id,farmer_id,name,quantity,unit,price,location,description,image_urls,created_at")
     .order("created_at", { ascending: false });
 
-  if (error) return alert("Ntibishobotse kubona imyaka: " + error.message);
+  if (error) return alert("Ntibishobotse kubona ibicuruzwa: " + error.message);
 
   products = data || [];
 
-  let html = "<h2>Ibikorwa</h2>";
+  let html = `<h2>Ibikorwa</h2>`;
 
   if (currentUser.role === "farmer") {
     html += `
-      <h3>Shyiraho umusaruro wawe</h3>
-      <input id="crop" placeholder="Izina ry'igihingwa">
-      <input id="quantity" type="number" placeholder="Ingano">
-      <input id="unit" placeholder="Urugero: kg, toni">
-      <input id="price" type="number" placeholder="Igiciro (RWF)">
-      <input id="location" placeholder="Aho uherereye">
-      <textarea id="description" placeholder="Andika ibisobanuro"></textarea>
-      <label>Hitamo ifoto y'igicuruzwa:</label>
-      <input id="productImage" type="file" accept="image/*">
-      <button onclick="addProduct()">Shyiraho umusaruro</button>
+      <div style="background:white;padding:15px;border-radius:12px">
+        <h3>Shyiraho umusaruro wawe</h3>
+        <input id="crop" placeholder="Izina ry'igihingwa">
+        <input id="quantity" type="number" placeholder="Ingano">
+        <input id="unit" placeholder="Urugero: kg, toni">
+        <input id="price" type="number" placeholder="Igiciro (RWF)">
+        <input id="location" placeholder="Aho uherereye">
+        <textarea id="description" placeholder="Ibisobanuro"></textarea>
+        <input id="productImage" type="file" accept="image/*">
+        <button onclick="addProduct()">Shyiraho umusaruro</button>
+      </div>
 
-      <h3>Saba imbuto</h3>
-      <input id="seed" placeholder="Imbuto ukeneye">
-      <input id="seedquantity" placeholder="Ingano ukeneye">
-      <input id="seedlocation" placeholder="Aho uherereye">
-      <button onclick="requestSeed()">Saba imbuto</button>`;
+      <div style="background:white;padding:15px;margin-top:15px;border-radius:12px">
+        <h3>Saba imbuto</h3>
+        <input id="seed" placeholder="Imbuto ukeneye">
+        <input id="seedquantity" placeholder="Ingano ukeneye">
+        <input id="seedlocation" placeholder="Aho uherereye">
+        <button onclick="requestSeed()">Saba imbuto</button>
+      </div>`;
   }
 
   html += `
     <h3>Ibihingwa biri ku isoko</h3>
-    <div id="products"></div>`;
+    <div id="products"></div>
+    <div id="support"></div>`;
 
   document.getElementById("content").innerHTML = html;
   listProducts();
+  await userSupport();
 }
 
 async function uploadProfilePicture() {
   const file = document.getElementById("profileImage").files[0];
 
-  if (!file) return alert("Hitamo ifoto yawe.");
+  if (!file) return alert("Hitamo ifoto.");
   if (!file.type.startsWith("image/")) return alert("Hitamo ifoto gusa.");
   if (file.size > 5 * 1024 * 1024) return alert("Ifoto ntigomba kurenza 5MB.");
 
   const path = `${currentUser.id}/${Date.now()}-${file.name}`;
 
   const { error: uploadError } = await db.storage
-    .from("profile-pictures")
-    .upload(path, file);
+    .from("profile-pictures").upload(path, file);
 
-  if (uploadError) return alert("Ifoto yanze kujyaho: " + uploadError.message);
+  if (uploadError) return alert(uploadError.message);
 
   const { data } = db.storage.from("profile-pictures").getPublicUrl(path);
 
@@ -233,7 +235,7 @@ async function uploadProfilePicture() {
   if (error) return alert("Kubika ifoto byanze: " + error.message);
 
   currentUser.avatar_url = data.publicUrl;
-  alert("Ifoto ya profile yabitswe neza!");
+  alert("Ifoto yabitswe neza.");
   await dashboard();
 }
 
@@ -246,21 +248,20 @@ async function addProduct() {
   const description = document.getElementById("description").value.trim();
   const file = document.getElementById("productImage").files[0];
 
-  if (!name || !quantity || !unit || !price || !location) {
-    return alert("Uzuza imyanya yose.");
+  if (!name || quantity <= 0 || !unit || price <= 0 || !location) {
+    return alert("Uzuza amakuru neza.");
   }
 
   if (!file) return alert("Hitamo ifoto y'igicuruzwa.");
   if (!file.type.startsWith("image/")) return alert("Hitamo ifoto gusa.");
-  if (file.size > 5 * 1024 * 1024) return alert("Ifoto ntigomba kurenza 5MB.");
+  if (file.size > 5 * 1024 * 1024) return alert("Ifoto irengeje 5MB.");
 
   const path = `${currentUser.id}/${Date.now()}-${file.name}`;
 
   const { error: uploadError } = await db.storage
-    .from("product-images")
-    .upload(path, file);
+    .from("product-images").upload(path, file);
 
-  if (uploadError) return alert("Ifoto yanze kujyaho: " + uploadError.message);
+  if (uploadError) return alert(uploadError.message);
 
   const { data: imageData } = db.storage.from("product-images").getPublicUrl(path);
 
@@ -275,7 +276,7 @@ async function addProduct() {
     return alert("Ntibyakoze: " + error.message);
   }
 
-  alert("Umusaruro n'ifoto byashyizwe ku isoko!");
+  alert("Umusaruro washyizwe ku isoko.");
   await dashboard();
 }
 
@@ -285,12 +286,9 @@ function listProducts() {
 
   container.innerHTML = products.map(item => `
     <article style="background:white;padding:15px;margin:12px 0;border-radius:12px">
-      ${
-        item.image_urls?.length
-          ? `<img src="${safe(item.image_urls[0])}" alt="${safe(item.name)}"
-              style="width:100%;height:220px;object-fit:cover;border-radius:10px">`
-          : "<p>Nta foto ihari</p>"
-      }
+      ${item.image_urls?.length
+        ? `<img src="${safe(item.image_urls[0])}" style="width:100%;height:200px;object-fit:cover">`
+        : "<p>Nta foto ihari</p>"}
       <h3>${safe(item.name)}</h3>
       <p>Ingano: ${safe(item.quantity)} ${safe(item.unit)}</p>
       <p>Igiciro: ${safe(item.price)} RWF</p>
@@ -298,8 +296,7 @@ function listProducts() {
       <p>${safe(item.description || "")}</p>
       ${currentUser.role !== "farmer" ? `
         <input type="number" id="qty-${safe(item.id)}" placeholder="Ingano ushaka">
-        <button onclick="order('${safe(item.id)}')">Tumiza</button>
-      ` : ""}
+        <button onclick="order('${safe(item.id)}')">Tumiza</button>` : ""}
     </article>
   `).join("") || "<p>Nta musaruro urashyirwaho.</p>";
 }
@@ -307,7 +304,7 @@ function listProducts() {
 async function order(productId) {
   const quantity = Number(document.getElementById("qty-" + productId).value);
 
-  if (!quantity || quantity <= 0) return alert("Andika ingano ushaka.");
+  if (quantity <= 0) return alert("Andika ingano ushaka.");
 
   const { error } = await db.from("orders").insert({
     product_id: productId,
@@ -317,8 +314,7 @@ async function order(productId) {
   });
 
   if (error) return alert("Gutumiza byanze: " + error.message);
-
-  alert("Ubusabe bwo gutumiza bwakiriwe!");
+  alert("Order yawe yakiriwe.");
 }
 
 async function requestSeed() {
@@ -326,133 +322,249 @@ async function requestSeed() {
   const quantity = document.getElementById("seedquantity").value.trim();
   const location = document.getElementById("seedlocation").value.trim();
 
-  if (!seed_name || !quantity || !location) {
-    return alert("Uzuza imyanya yose.");
-  }
+  if (!seed_name || !quantity || !location) return alert("Uzuza imyanya yose.");
 
   const { error } = await db.from("seed_requests").insert({
     farmer_id: currentUser.id,
-    seed_name,
-    quantity,
-    location,
-    status: "pending"
+    seed_name, quantity, location, status: "pending"
   });
 
-  if (error) return alert("Gusaba imbuto byanze: " + error.message);
+  if (error) return alert(error.message);
+  alert("Ubusabe bw'imbuto bwakiriwe.");
+}
 
-  alert("Ubusabe bw'imbuto bwakiriwe!");
+async function userSupport() {
+  const area = document.getElementById("support");
+  if (!area) return;
+
+  area.innerHTML = `
+    <div style="background:white;padding:15px;margin-top:20px;border-radius:12px">
+      <h3>Andikira Admin</h3>
+      <textarea id="supportMessage" placeholder="Andika ubutumwa bwawe..."></textarea>
+      <button onclick="sendSupport()">Ohereza ubutumwa</button>
+      <h3>Ibisubizo bya Admin</h3>
+      <div id="myMessages">Turimo gushaka ubutumwa...</div>
+    </div>`;
+
+  const { data, error } = await db.from("support_messages")
+    .select("*")
+    .eq("user_id", currentUser.id)
+    .order("created_at", { ascending: true });
+
+  if (error) {
+    document.getElementById("myMessages").innerText = error.message;
+    return;
+  }
+
+  document.getElementById("myMessages").innerHTML =
+    (data || []).map(m => `
+      <div style="padding:10px;margin:8px 0;background:#f1f5f2;border-radius:8px">
+        <strong>${m.sender_id === currentUser.id ? "Wowe" : "Admin"}</strong>
+        <p>${safe(m.message)}</p>
+        <small>${new Date(m.created_at).toLocaleString()}</small>
+      </div>
+    `).join("") || "<p>Nta butumwa burimo.</p>";
+}
+
+async function sendSupport() {
+  const input = document.getElementById("supportMessage");
+  const message = input.value.trim();
+
+  if (!message) return alert("Andika ubutumwa mbere.");
+
+  const { error } = await db.from("support_messages").insert({
+    user_id: currentUser.id,
+    sender_id: currentUser.id,
+    message
+  });
+
+  if (error) return alert("Ubutumwa ntibwoherejwe: " + error.message);
+
+  alert("Ubutumwa bwoherejwe kuri Admin.");
+  await userSupport();
 }
 
 async function adminDashboard() {
   const c = document.getElementById("content");
   c.innerHTML = "<p>Turimo gufungura Admin Dashboard...</p>";
 
-  const [users, orders, seeds, productList] = await Promise.all([
-    db.from("profiles").select("id, full_name, role, created_at"),
-    db.from("orders").select("id, product_id, buyer_id, quantity, status, created_at"),
-    db.from("seed_requests").select("id, farmer_id, seed_name, quantity, location, status, created_at"),
-    db.from("products").select("id, name, quantity, unit, price, location")
+  const [users, orders, seeds, productList, messages] = await Promise.all([
+    db.from("profiles").select("*").order("created_at", { ascending: false }),
+    db.from("orders").select("*").order("created_at", { ascending: false }),
+    db.from("seed_requests").select("*").order("created_at", { ascending: false }),
+    db.from("products").select("*").order("created_at", { ascending: false }),
+    db.from("support_messages").select("*").order("created_at", { ascending: true })
   ]);
 
-  if (users.error || orders.error || seeds.error || productList.error) {
-    c.innerHTML = "<h2>Admin Dashboard</h2><p>Ikosa: " +
-      safe(users.error?.message || orders.error?.message ||
-      seeds.error?.message || productList.error?.message) + "</p>";
+  const failed = [users, orders, seeds, productList, messages].find(x => x.error);
+
+  if (failed) {
+    c.innerHTML = "<h2>Admin Dashboard</h2><p>Ikosa: " + safe(failed.error.message) + "</p>";
     return;
   }
 
-  const allUsers = users.data || [];
-  const allOrders = orders.data || [];
-  const allSeeds = seeds.data || [];
-  const allProducts = productList.data || [];
+  const U = users.data || [];
+  const O = orders.data || [];
+  const S = seeds.data || [];
+  const P = productList.data || [];
+  const M = messages.data || [];
+
+  const userName = id => {
+    const u = U.find(x => x.id === id);
+    return u ? u.full_name : id;
+  };
+
+  const productName = id => {
+    const p = P.find(x => x.id === id);
+    return p ? p.name : id;
+  };
+
+  const conversations = [...new Set(M.map(m => m.user_id))];
 
   c.innerHTML = `
-    <h2>GLOBAL MARKET RWANDA - Admin Dashboard</h2>
+    <h2>GLOBAL MARKET RWANDA - ADMIN</h2>
 
-    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px">
-      <div style="background:white;padding:12px"><h3>${allUsers.length}</h3>Abakoresha</div>
-      <div style="background:white;padding:12px"><h3>${allUsers.filter(u => u.role === "farmer").length}</h3>Abahinzi</div>
-      <div style="background:white;padding:12px"><h3>${allUsers.filter(u => u.role === "trader").length}</h3>Abacuruzi</div>
-      <div style="background:white;padding:12px"><h3>${allUsers.filter(u => u.role === "factory").length}</h3>Inganda</div>
-      <div style="background:white;padding:12px"><h3>${allProducts.length}</h3>Ibicuruzwa</div>
-      <div style="background:white;padding:12px"><h3>${allOrders.length}</h3>Orders</div>
-      <div style="background:white;padding:12px"><h3>${allSeeds.length}</h3>Gusaba imbuto</div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:10px">
+      ${[
+        ["Abakoresha", U.length],
+        ["Abahinzi", U.filter(x => x.role === "farmer").length],
+        ["Abacuruzi", U.filter(x => x.role === "trader").length],
+        ["Inganda", U.filter(x => x.role === "factory").length],
+        ["Ibicuruzwa", P.length],
+        ["Orders", O.length],
+        ["Ubusabe bw'imbuto", S.length],
+        ["Ubutumwa", M.length]
+      ].map(([label, number]) => `
+        <div style="background:white;padding:12px;border-radius:10px;text-align:center">
+          <h2>${number}</h2>${label}
+        </div>`).join("")}
     </div>
 
-    <h3>Abakoresha biyandikishije</h3>
+    <h3>Abakoresha - Users</h3>
     <div style="overflow-x:auto;background:white;padding:10px">
       <table style="width:100%;border-collapse:collapse">
-        <tr><th>Izina</th><th>Role</th><th>Itariki</th></tr>
-        ${allUsers.map(u => `
+        <tr><th>Izina</th><th>Telefone</th><th>Email</th><th>Role</th><th>Guhindura</th></tr>
+        ${U.map(u => `
           <tr>
-            <td>${safe(u.full_name || "Nta zina")}</td>
+            <td>${safe(u.full_name)}</td>
+            <td>${safe(u.phone || "-")}</td>
+            <td>${safe(u.email || "-")}</td>
             <td>${safe(u.role)}</td>
-            <td>${u.created_at ? new Date(u.created_at).toLocaleDateString() : "-"}</td>
-          </tr>
-        `).join("")}
+            <td><button onclick="editUser('${safe(u.id)}')">Edit</button></td>
+          </tr>`).join("")}
       </table>
     </div>
 
-    <h3>Ibicuruzwa</h3>
-    ${allProducts.map(p => `
-      <div style="background:white;padding:12px;margin:8px 0">
+    <h3>Ibicuruzwa - Products</h3>
+    ${P.map(p => `
+      <div style="background:white;padding:12px;margin:8px 0;border-radius:8px">
         <strong>${safe(p.name)}</strong>
         <p>${safe(p.quantity)} ${safe(p.unit)} - ${safe(p.price)} RWF</p>
-        <p>${safe(p.location)}</p>
-      </div>
-    `).join("") || "<p>Nta bicuruzwa birimo.</p>"}
+        <p>Aho: ${safe(p.location)}</p>
+        <button onclick="editProduct('${safe(p.id)}')">Edit</button>
+        <button onclick="deleteProduct('${safe(p.id)}')">Delete</button>
+      </div>`).join("") || "<p>Nta bicuruzwa.</p>"}
 
     <h3>Orders</h3>
-    ${allOrders.map(o => `
-      <div style="background:white;padding:12px;margin:8px 0">
-        <p>Order: ${safe(o.id)}</p>
-        <p>Product: ${safe(o.product_id)}</p>
-        <p>Quantity: ${safe(o.quantity)}</p>
-        <p>Status: ${safe(o.status)}</p>
-      </div>
-    `).join("") || "<p>Nta orders zirimo.</p>"}
+    ${O.map(o => `
+      <div style="background:white;padding:12px;margin:8px 0;border-radius:8px">
+        <p><b>Product:</b> ${safe(productName(o.product_id))}</p>
+        <p><b>Buyer:</b> ${safe(userName(o.buyer_id))}</p>
+        <p><b>Quantity:</b> ${safe(o.quantity)}</p>
+        <p><b>Status:</b> ${safe(o.status)}</p>
+        <button onclick="editOrder('${safe(o.id)}')">Edit Order</button>
+        <button onclick="deleteOrder('${safe(o.id)}')">Delete Order</button>
+      </div>`).join("") || "<p>Nta Orders.</p>"}
 
     <h3>Ubusabe bw'imbuto</h3>
-    ${allSeeds.map(s => `
-      <div style="background:white;padding:12px;margin:8px 0">
-        <strong>${safe(s.seed_name)}</strong>
-        <p>Ingano: ${safe(s.quantity)}</p>
-        <p>Aho: ${safe(s.location)}</p>
+    ${S.map(s => `
+      <div style="background:white;padding:12px;margin:8px 0;border-radius:8px">
+        <b>${safe(s.seed_name)}</b>
+        <p>Umuhinzi: ${safe(userName(s.farmer_id))}</p>
+        <p>Ingano: ${safe(s.quantity)} | Aho: ${safe(s.location)}</p>
         <p>Status: ${safe(s.status)}</p>
+        <button onclick="editSeed('${safe(s.id)}')">Edit</button>
         <button onclick="updateSeedStatus('${safe(s.id)}','approved')">Emeza</button>
         <button onclick="updateSeedStatus('${safe(s.id)}','rejected')">Anga</button>
-      </div>
-    `).join("") || "<p>Nta busabe burimo.</p>"}
+      </div>`).join("") || "<p>Nta busabe.</p>"}
+
+    <h3>Ubutumwa bw'abakoresha - Messages</h3>
+    ${conversations.map(uid => {
+      const person = U.find(x => x.id === uid);
+      const conversation = M.filter(m => m.user_id === uid);
+
+      return `
+        <div style="background:white;padding:12px;margin:10px 0;border-radius:10px">
+          <h4>${safe(person?.full_name || uid)}</h4>
+          <p>Telefone: ${safe(person?.phone || "-")}</p>
+          <p>Email: ${safe(person?.email || "-")}</p>
+          ${conversation.map(m => `
+            <div style="background:#f1f5f2;padding:10px;margin:6px 0;border-radius:8px">
+              <b>${m.sender_id === uid ? "Umukoresha" : "Admin"}</b>
+              <p>${safe(m.message)}</p>
+              <small>${new Date(m.created_at).toLocaleString()}</small>
+            </div>`).join("")}
+          <textarea id="reply-${safe(uid)}" placeholder="Subiza uyu mukoresha"></textarea>
+          <button onclick="replySupport('${safe(uid)}')">Ohereza igisubizo</button>
+        </div>`;
+    }).join("") || "<p>Nta butumwa burimo.</p>"}
   `;
 }
 
-async function updateSeedStatus(id, status) {
-  const { error } = await db.from("seed_requests")
-    .update({ status })
+async function editUser(id) {
+  if (id === currentUser.id) {
+    return alert("Ntuhindure role ya Admin uri gukoresha.");
+  }
+
+  const { data: u, error } = await db.from("profiles")
+    .select("*").eq("id", id).single();
+
+  if (error) return alert(error.message);
+
+  const name = prompt("Amazina:", u.full_name || "");
+  if (name === null) return;
+
+  const phone = prompt("Telefone:", u.phone || "");
+  if (phone === null) return;
+
+  const email = prompt("Email:", u.email || "");
+  if (email === null) return;
+
+  const role = prompt("Role: farmer, trader, factory, admin", u.role);
+  if (role === null) return;
+
+  if (!["farmer", "trader", "factory", "admin"].includes(role)) {
+    return alert("Role ntiyemewe.");
+  }
+
+  if (role === "admin" && u.role !== "admin") {
+    return alert("Ntitwongeramo abandi Admin muri ubu buryo.");
+  }
+
+  const { error: updateError } = await db.from("profiles")
+    .update({ full_name: name, phone, email, role })
     .eq("id", id);
 
-  if (error) return alert("Guhindura status byanze: " + error.message);
+  if (updateError) return alert(updateError.message);
 
-  alert("Status yahinduwe: " + status);
+  alert("Umukoresha yahinduwe neza.");
   await adminDashboard();
 }
 
-async function logout() {
-  await db.auth.signOut();
-  currentUser = null;
-  products = [];
-  showLogin();
-}
+async function editProduct(id) {
+  const p = products.find(x => x.id === id) ||
+    (await db.from("products").select("*").eq("id", id).single()).data;
 
-// Shyira functions ku rwego rwa window kugira ngo buttons zizibone.
-window.register = register;
-window.signin = signin;
-window.showLogin = showLogin;
-window.logout = logout;
-window.uploadProfilePicture = uploadProfilePicture;
-window.addProduct = addProduct;
-window.order = order;
-window.requestSeed = requestSeed;
-window.updateSeedStatus = updateSeedStatus;
+  if (!p) return alert("Igicuruzwa nticyabonetse.");
 
-loadSupabase();
+  const name = prompt("Izina ry'igicuruzwa:", p.name);
+  if (name === null) return;
+  const quantity = Number(prompt("Ingano:", p.quantity));
+  const unit = prompt("Unit:", p.unit);
+  const price = Number(prompt("Igiciro RWF:", p.price));
+  const location = prompt("Aho giherereye:", p.location);
+  const description = prompt("Ibisobanuro:", p.description || "");
+
+  if (!name.trim() || quantity <= 0 || !unit || price < 0 || !location) {
+    return alert("Amakuru winjije ntiyuzuye cyangwa si yo.");
+  }
