@@ -310,9 +310,13 @@ async function dashboard() {
         <input id="productImage" type="file" accept="image/*">
         <button onclick="addProduct()">Shyiraho umusaruro</button>
       </div>
+`;
+  }
 
+  if (currentUser.role === "farmer") {
+    html += `
       <div style="background:white;padding:15px;margin-top:15px;border-radius:12px">
-        <h3>Saba imbuto</h3>
+        <h3>Saba imbuto (Abahinzi gusa)</h3>
         <input id="seed" placeholder="Imbuto ukeneye">
         <input id="seedquantity" placeholder="Ingano ukeneye">
         <input id="seedlocation" placeholder="Aho uherereye">
@@ -461,6 +465,10 @@ async function order(productId) {
 }
 
 async function requestSeed() {
+  if (!currentUser || currentUser.role !== "farmer") {
+    return alert("Gusaba imbuto byemerewe konti y'umuhinzi gusa.");
+  }
+
   const seed_name = document.getElementById("seed").value.trim();
   const quantity = document.getElementById("seedquantity").value.trim();
   const location = document.getElementById("seedlocation").value.trim();
