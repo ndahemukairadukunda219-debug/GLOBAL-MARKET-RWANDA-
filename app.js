@@ -162,6 +162,8 @@ async function loadUser() {
 }
 
 async function dashboard() {
+  layout();
+
   document.getElementById("account").innerHTML = "";
   document.getElementById("content").innerHTML = "";
 
