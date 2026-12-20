@@ -1,11 +1,440 @@
-<!doctype html><html lang="rw"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>GLOBAL MARKET RWANDA</title><link rel="stylesheet" href="/style.css"></head><body>
-<header><div class="brand">🌱 GLOBAL MARKET <span>RWANDA</span></div><nav><a href="#home">Ahabanza</a><a href="#market">Isoko</a><a href="#account">Konti</a><a href="#dashboard">Dashboard</a></nav></header>
-<main><section id="home" class="hero"><div><p class="eyebrow">HUZA UMUHINZI N'ISOKO</p><h1>Umusaruro w'u Rwanda,<br><em>isoko rirambye.</em></h1><p>Urubuga ruhuza abahinzi, abacuruzi n'inganda. Tangaza ibyo wahinze, tumiza umusaruro cyangwa usabe imbuto.</p><a class="btn" href="#account">Fungura konti</a></div><div class="hero-art">🌾<div>ABAHINZI · ABACURUZI · INGANDA</div></div></section>
-<section class="intro"><h2>Serivisi zacu</h2><div class="cards"><article>🌿<h3>Abahinzi</h3><p>Shyiraho ibyo wahinze, ingano, aho biherereye n'igiciro.</p></article><article>🧺<h3>Abacuruzi n'inganda</h3><p>Reba umusaruro uhari, utumize ibyo ukeneye.</p></article><article>🌱<h3>Gusaba imbuto</h3><p>Abahinzi basaba imbuto n'ibindi bikoresho by'ubuhinzi.</p></article></div></section>
-<section id="market"><h2>Umusaruro uri ku isoko</h2><p class="muted">Reba ibyo abahinzi bashyize ku rubuga.</p><div id="products" class="cards"></div></section>
-<section id="account"><h2>Konti yawe</h2><div class="split"><form id="register"><h3>Iyandikishe</h3><input name="name" placeholder="Amazina yose" required><input name="email" type="email" placeholder="Email" required><input name="phone" placeholder="Telefoni"><select name="role" required><option value="">Uri nde?</option><option value="umuhinzi">Umuhinzi</option><option value="umucuruzi">Umucuruzi</option><option value="uruganda">Uruganda</option></select><input name="district" placeholder="Akarere"><input name="password" type="password" minlength="6" placeholder="Ijambo ry'ibanga (inyuguti 6+)" required><button>Fungura konti</button><p id="regmsg" class="msg"></p></form>
-<form id="login"><h3>Injira muri konti</h3><input name="email" type="email" placeholder="Email" required><input name="password" type="password" placeholder="Ijambo ry'ibanga" required><button>Injira</button><p id="loginmsg" class="msg"></p></form></div></section>
-<section id="workspace" class="hidden"><h2>Imikorere ya konti</h2><p id="welcome"></p><button type="button" id="logout" class="secondary">Sohoka</button><div id="activity"></div><div class="split"><form id="cropform"><h3>Shyiraho umusaruro</h3><input name="crop" placeholder="Igihingwa (urugero: ibirayi)" required><input name="quantity" placeholder="Ingano (urugero: 2,000)" required><input name="unit" placeholder="Igipimo (kg, toni...)"><input name="price" placeholder="Igiciro (bidategetswe)"><input name="district" placeholder="Akarere"><textarea name="details" placeholder="Andi makuru"></textarea><button>Tangaza umusaruro</button><p class="msg"></p></form>
-<form id="seedform"><h3>Saba imbuto</h3><input name="seed" placeholder="Ubwoko bw'imbuto" required><input name="quantity" placeholder="Ingano ukeneye" required><input name="district" placeholder="Akarere"><textarea name="note" placeholder="Andi makuru"></textarea><button>Ohereza ubusabe</button><p class="msg"></p></form></div></section>
-<section id="dashboard"><h2>Dashboard y'imibare</h2><p class="muted">Injira muri konti kugira ngo urebe imibare y'urubuga.</p><div id="stats" class="stats"></div><div id="userlist"></div></section>
-</main><footer>© 2026 GLOBAL MARKET RWANDA · Duhuza abahinzi n'amasoko.</footer><script src="/app.js?v=20261220"></script> </body></html>
+
+<!doctype html>
+<html lang="rw">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GLOBAL MARKET RWANDA</title>
+<link rel="stylesheet" href="/style.css">
+
+<style>
+/* HOME PHOTO SLIDESHOW */
+.gmr-slider {
+  position: relative;
+  width: 100%;
+  min-height: 390px;
+  overflow: hidden;
+  border-radius: 18px;
+  background: #173c2b;
+  margin-top: 20px;
+}
+.gmr-slide {
+  display: none;
+  position: relative;
+  width: 100%;
+  height: 390px;
+}
+.gmr-slide.active {
+  display: block;
+}
+.gmr-slide img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.gmr-caption {
+  position: absolute;
+  inset: auto 0 0;
+  padding: 35px 22px 25px;
+  color: white;
+  background: linear-gradient(transparent,rgba(0,0,0,.85));
+}
+.gmr-caption h2 {
+  color: white;
+  margin-bottom: 8px;
+}
+.gmr-caption p {
+  color: white;
+}
+.gmr-arrow {
+  position: absolute;
+  top: 45%;
+  border: 0;
+  border-radius: 50%;
+  padding: 12px 17px;
+  color: white;
+  background: rgba(0,0,0,.55);
+  cursor: pointer;
+  font-size: 20px;
+}
+.gmr-prev { left: 12px; }
+.gmr-next { right: 12px; }
+.gmr-dots {
+  position: absolute;
+  bottom: 12px;
+  right: 20px;
+  display: flex;
+  gap: 7px;
+}
+.gmr-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #bbb;
+}
+.gmr-dot.active { background: white; }
+
+.gmr-info {
+  padding: 35px 18px;
+  margin: 25px 0;
+  border-radius: 14px;
+  background: #f3f8f3;
+}
+.gmr-contact {
+  padding: 30px 18px;
+  margin: 25px 0;
+  border-radius: 14px;
+  background: #f3f8f3;
+}
+.gmr-contact a {
+  color: #176b3a;
+  font-weight: bold;
+  text-decoration: none;
+}
+.gmr-contact-item {
+  margin: 15px 0;
+  padding: 14px;
+  background: white;
+  border-radius: 10px;
+}
+@media(max-width:600px) {
+  .gmr-slider, .gmr-slide { height: 300px; min-height: 300px; }
+  header { flex-wrap: wrap; }
+  nav { display: flex; flex-wrap: wrap; gap: 10px; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="brand">🌱 GLOBAL MARKET <span>RWANDA</span></div>
+  <nav>
+    <a href="#home">Ahabanza</a>
+    <a href="#about">About</a>
+    <a href="#market">Isoko</a>
+    <a href="#contact">Contact</a>
+    <a href="#account">Konti</a>
+    <a href="#dashboard">Dashboard</a>
+  </nav>
+</header>
+
+<main>
+
+<!-- HOME PAGE -->
+<section id="home" class="hero">
+  <div>
+    <p class="eyebrow">HUZA UMUHINZI N'ISOKO</p>
+    <h1>Umusaruro w'u Rwanda,<br><em>isoko rirambye.</em></h1>
+    <p>
+      Urubuga ruhuza abahinzi, abacuruzi n'inganda.
+      Tangaza ibyo wahinze, tumiza umusaruro cyangwa usabe imbuto.
+    </p>
+    <a class="btn" href="#account">Fungura konti</a>
+  </div>
+  <div class="hero-art">
+    🌾
+    <div>ABAHINZI · ABACURUZI · INGANDA</div>
+  </div>
+</section>
+
+<!-- PHOTO SLIDESHOW -->
+<section aria-label="Amafoto y'u Rwanda">
+  <div class="gmr-slider">
+
+    <div class="gmr-slide active">
+      <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Kigali%20Convention%20Centre.jpg"
+           alt="Kigali Convention Centre">
+      <div class="gmr-caption">
+        <h2>Kigali Convention Centre</h2>
+        <p>U Rwanda, iterambere n'amahirwe y'ubucuruzi.</p>
+      </div>
+    </div>
+
+    <div class="gmr-slide">
+      <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Cassava%20production%20around%20Kigali-Rwanda.jpg"
+           alt="Ubuhinzi bw'imyumbati mu Rwanda">
+      <div class="gmr-caption">
+        <h2>Ubuhinzi bw'u Rwanda</h2>
+        <p>Dushyigikire abahinzi n'umusaruro wabo.</p>
+      </div>
+    </div>
+
+    <div class="gmr-slide">
+      <img src="https://images.unsplash.com/photo-1500384308090-c894fdcc538d"
+           alt="Imirima n'ubuhinzi">
+      <div class="gmr-caption">
+        <h2>Ubuhinzi butanga amahirwe</h2>
+        <p>Guhuza abahinzi n'amasoko.</p>
+      </div>
+    </div>
+
+    <div class="gmr-slide">
+      <img src="https://images.unsplash.com/photo-1542838132-92c53300491e"
+           alt="Imboga n'imbuto ku isoko">
+      <div class="gmr-caption">
+        <h2>Umusaruro ku isoko</h2>
+        <p>Kwamamaza no kugurisha umusaruro byoroshye.</p>
+      </div>
+    </div>
+
+    <div class="gmr-slide">
+      <img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8"
+           alt="Ubucuruzi n'iterambere">
+      <div class="gmr-caption">
+        <h2>Ubucuruzi n'iterambere</h2>
+        <p>Duteze imbere ubukungu bw'u Rwanda.</p>
+      </div>
+    </div>
+
+    <div class="gmr-slide">
+      <img src="https://images.unsplash.com/photo-1516937941344-00b4e0337589"
+           alt="Inganda n'ibikorwa by'ubukungu">
+      <div class="gmr-caption">
+        <h2>Inganda n'ubukungu</h2>
+        <p>U Rwanda rwacu, amahirwe yacu.</p>
+      </div>
+    </div>
+
+    <button type="button" class="gmr-arrow gmr-prev" aria-label="Ifoto ibanza">&#10094;</button>
+    <button type="button" class="gmr-arrow gmr-next" aria-label="Ifoto ikurikira">&#10095;</button>
+    <div class="gmr-dots" id="gmrDots"></div>
+
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about" class="gmr-info">
+  <h2>About GLOBAL MARKET RWANDA</h2>
+
+  <p>
+    GLOBAL MARKET RWANDA ni urubuga rugamije guhuza abahinzi,
+    abacuruzi, inganda n'abaguzi mu Rwanda.
+  </p>
+
+  <h3>Intego zacu</h3>
+  <ul>
+    <li>Gufasha abahinzi kubona amasoko y'umusaruro wabo.</li>
+    <li>Guhuza abahinzi n'abaguzi.</li>
+    <li>Guteza imbere ubucuruzi bw'ibikomoka ku buhinzi.</li>
+    <li>Gushyigikira inganda n'ubukungu bw'u Rwanda.</li>
+    <li>Korohereza abahinzi kubona imbuto n'ibindi bikoresho.</li>
+  </ul>
+
+  <h3>Icyerekezo cyacu</h3>
+  <p>
+    Kubaka urubuga rwizewe kandi rworohereza abantu kugurisha,
+    kugura no guhanahana amakuru ku musaruro w'ubuhinzi.
+  </p>
+
+  <h3>Intego nyamukuru</h3>
+  <p><strong>Connecting Farmers to Markets. Growing Rwanda's Economy.</strong></p>
+</section>
+
+<!-- SERVICES -->
+<section class="intro">
+  <h2>Serivisi zacu</h2>
+  <div class="cards">
+    <article>
+      🌿
+      <h3>Abahinzi</h3>
+      <p>Shyiraho ibyo wahinze, ingano, aho biherereye n'igiciro.</p>
+    </article>
+    <article>
+      🧺
+      <h3>Abacuruzi n'inganda</h3>
+      <p>Reba umusaruro uhari, utumize ibyo ukeneye.</p>
+    </article>
+    <article>
+      🌱
+      <h3>Gusaba imbuto</h3>
+      <p>Abahinzi basaba imbuto n'ibindi bikoresho by'ubuhinzi.</p>
+    </article>
+  </div>
+</section>
+
+<!-- MARKET -->
+<section id="market">
+  <h2>Umusaruro uri ku isoko</h2>
+  <p class="muted">Reba ibyo abahinzi bashyize ku rubuga.</p>
+  <div id="products" class="cards"></div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="gmr-contact">
+  <h2>Twandikire - Contact Us</h2>
+  <p>
+    Ufite ikibazo, igitekerezo cyangwa ushaka gukorana na GLOBAL MARKET RWANDA?
+    Twandikire.
+  </p>
+
+  <div class="gmr-contact-item">
+    <strong>📞 Telefoni:</strong><br>
+    <a href="tel:0786046859">0786046859</a>
+  </div>
+
+  <div class="gmr-contact-item">
+    <strong>💬 WhatsApp:</strong><br>
+    <a href="https://wa.me/250786046859" target="_blank" rel="noopener">
+      Twandikire kuri WhatsApp
+    </a>
+  </div>
+
+  <div class="gmr-contact-item">
+    <strong>📧 Email:</strong><br>
+    <a href="mailto:ndahemukairadukunda219@gmail.com">
+      ndahemukairadukunda219@gmail.com
+    </a>
+  </div>
+
+  <div class="gmr-contact-item">
+    <strong>🌍 Aho dukorera:</strong><br>
+    Rwanda
+  </div>
+</section>
+
+<!-- ACCOUNT -->
+<section id="account">
+  <h2>Konti yawe</h2>
+
+  <div class="split">
+    <form id="register">
+      <h3>Iyandikishe</h3>
+      <input name="name" placeholder="Amazina yose" required>
+      <input name="email" type="email" placeholder="Email" required>
+      <input name="phone" placeholder="Telefoni">
+
+      <select name="role" required>
+        <option value="">Uri nde?</option>
+        <option value="umuhinzi">Umuhinzi</option>
+        <option value="umucuruzi">Umucuruzi</option>
+        <option value="uruganda">Uruganda</option>
+      </select>
+
+      <input name="district" placeholder="Akarere">
+      <input name="password" type="password" minlength="6"
+             placeholder="Ijambo ry'ibanga (inyuguti 6+)" required>
+      <button>Fungura konti</button>
+      <p id="regmsg" class="msg"></p>
+    </form>
+
+    <form id="login">
+      <h3>Injira muri konti</h3>
+      <input name="email" type="email" placeholder="Email" required>
+      <input name="password" type="password"
+             placeholder="Ijambo ry'ibanga" required>
+      <button>Injira</button>
+      <p id="loginmsg" class="msg"></p>
+    </form>
+  </div>
+</section>
+
+<!-- WORKSPACE -->
+<section id="workspace" class="hidden">
+  <h2>Imikorere ya konti</h2>
+  <p id="welcome"></p>
+  <button type="button" id="logout" class="secondary">Sohoka</button>
+
+  <div id="activity"></div>
+
+  <div class="split">
+    <form id="cropform">
+      <h3>Shyiraho umusaruro</h3>
+      <input name="crop" placeholder="Igihingwa (urugero: ibirayi)" required>
+      <input name="quantity" placeholder="Ingano (urugero: 2,000)" required>
+      <input name="unit" placeholder="Igipimo (kg, toni...)">
+      <input name="price" placeholder="Igiciro (bidategetswe)">
+      <input name="district" placeholder="Akarere">
+      <textarea name="details" placeholder="Andi makuru"></textarea>
+      <button>Tangaza umusaruro</button>
+      <p class="msg"></p>
+    </form>
+
+    <form id="seedform">
+      <h3>Saba imbuto</h3>
+      <input name="seed" placeholder="Ubwoko bw'imbuto" required>
+      <input name="quantity" placeholder="Ingano ukeneye" required>
+      <input name="district" placeholder="Akarere">
+      <textarea name="note" placeholder="Andi makuru"></textarea>
+      <button>Ohereza ubusabe</button>
+      <p class="msg"></p>
+    </form>
+  </div>
+</section>
+
+<!-- DASHBOARD -->
+<section id="dashboard">
+  <h2>Dashboard y'imibare</h2>
+  <p class="muted">Injira muri konti kugira ngo urebe imibare y'urubuga.</p>
+  <div id="stats" class="stats"></div>
+  <div id="userlist"></div>
+</section>
+
+</main>
+
+<footer>
+  © 2026 GLOBAL MARKET RWANDA · Duhuza abahinzi n'amasoko.
+  <p>Connecting Farmers to Markets. Growing Rwanda's Economy.</p>
+</footer>
+
+<!-- SLIDESHOW SCRIPT -->
+<script>
+(function () {
+  const slides = document.querySelectorAll(".gmr-slide");
+  const dotsBox = document.getElementById("gmrDots");
+  const previous = document.querySelector(".gmr-prev");
+  const next = document.querySelector(".gmr-next");
+
+  if (!slides.length || !dotsBox || !previous || !next) return;
+
+  let current = 0;
+  let timer;
+
+  slides.forEach(function (_, index) {
+    const dot = document.createElement("span");
+    dot.className = "gmr-dot";
+    dot.addEventListener("click", function () {
+      showSlide(index);
+      restartTimer();
+    });
+    dotsBox.appendChild(dot);
+  });
+
+  const dots = dotsBox.querySelectorAll(".gmr-dot");
+
+  function showSlide(index) {
+    slides[current].classList.remove("active");
+    dots[current].classList.remove("active");
+
+    current = (index + slides.length) % slides.length;
+
+    slides[current].classList.add("active");
+    dots[current].classList.add("active");
+  }
+
+  function restartTimer() {
+    clearInterval(timer);
+    timer = setInterval(function () {
+      showSlide(current + 1);
+    }, 5000);
+  }
+
+  previous.addEventListener("click", function () {
+    showSlide(current - 1);
+    restartTimer();
+  });
+
+  next.addEventListener("click", function () {
+    showSlide(current + 1);
+    restartTimer();
+  });
+
+  showSlide(0);
+  restartTimer();
+})();
+</script>
+
+<script src="/app.js?v=20261220"></script>
+
+</body>
+</html>
