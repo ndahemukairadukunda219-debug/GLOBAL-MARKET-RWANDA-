@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1600" height="620" viewBox="0 0 1600 620">
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="620" viewBox="0 0 1600 620">
 <defs>
  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#061b4b"/><stop offset=".55" stop-color="#075bb8"/><stop offset="1" stop-color="#13a1e6"/></linearGradient>
  <linearGradient id="panel" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#dcefff"/></linearGradient>
@@ -19,7 +19,7 @@
 <text x="84" y="505" fill="#d6f0ff" font-family="Arial,sans-serif" font-size="21">Connect • Discover • Trade • Grow</text>
 
 <rect x="1025" y="35" width="290" height="280" rx="28" fill="url(#panel)" filter="url(#shadow)"/>
-<image x="1035" y="45" width="270" height="260" preserveAspectRatio="xMidYMid meet" xlink:href="https://raw.githubusercontent.com/ndahemukairadukunda219-debug/GLOBAL-MARKET-RWANDA-/main/Rwanda%20map.png" clip-path="url(#mapclip)"/>
+<image x="1035" y="45" width="270" height="260" preserveAspectRatio="xMidYMid meet" href="Rwanda%20map.png" clip-path="url(#mapclip)"/>
 <rect x="1330" y="45" width="205" height="260" rx="22" fill="#ffffff" opacity=".96" filter="url(#shadow)"/>
 <text x="1432" y="83" text-anchor="middle" fill="#0754a6" font-family="Arial,sans-serif" font-size="20" font-weight="900">RWANDA</text>
 <path d="M1370 100h125" stroke="#15964b" stroke-width="5" stroke-linecap="round"/>
@@ -28,7 +28,7 @@
 <text x="1432" y="210" text-anchor="middle" fill="#0877dc" font-family="Arial,sans-serif" font-size="18" font-weight="900">RWANDA</text>
 <text x="1432" y="245" text-anchor="middle" fill="#15964b" font-family="Arial,sans-serif" font-size="16" font-weight="800">OUR HOME</text>
 <rect x="1025" y="320" width="520" height="250" rx="25" fill="#fff" filter="url(#shadow)"/>
-<image x="1035" y="330" width="500" height="230" preserveAspectRatio="xMidYMid slice" xlink:href="https://raw.githubusercontent.com/ndahemukairadukunda219-debug/GLOBAL-MARKET-RWANDA-/main/Rwanda%20money.jpeg" clip-path="url(#moneyclip)"/>
+<image x="1035" y="330" width="500" height="230" preserveAspectRatio="xMidYMid slice" href="Rwanda%20money.jpeg" clip-path="url(#moneyclip)"/>
 <rect x="1048" y="493" width="210" height="48" rx="24" fill="#062f6e" opacity=".92"/>
 <text x="1153" y="524" text-anchor="middle" fill="#fff" font-family="Arial,sans-serif" font-size="18" font-weight="900">RWANDAN FRANCS</text>
 </svg>
