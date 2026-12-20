@@ -17,7 +17,7 @@
 <rect x="82" y="390" width="550" height="62" rx="31" fill="#f5d02d"/>
 <text x="112" y="430" fill="#082d70" font-family="Arial,sans-serif" font-size="26" font-weight="900">BUY SMART • GROW TOGETHER</text>
 <text x="84" y="505" fill="#d6f0ff" font-family="Arial,sans-serif" font-size="21">Connect • Discover • Trade • Grow</text>
-<text x="84" y="555" fill="#bceaff" font-family="Arial,sans-serif" font-size="16" font-weight="700">RWANDAN PRODUCTS • RWANDAN MARKET • GLOBAL REACH</text>
+
 <rect x="1025" y="35" width="290" height="280" rx="28" fill="url(#panel)" filter="url(#shadow)"/>
 <image x="1035" y="45" width="270" height="260" preserveAspectRatio="xMidYMid meet" xlink:href="https://raw.githubusercontent.com/ndahemukairadukunda219-debug/GLOBAL-MARKET-RWANDA-/main/Rwanda%20map.png" clip-path="url(#mapclip)"/>
 <rect x="1330" y="45" width="205" height="260" rx="22" fill="#ffffff" opacity=".96" filter="url(#shadow)"/>
