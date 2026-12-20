@@ -20,6 +20,7 @@ function loadSupabase() {
   script.onload = async () => {
     try {
       db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+      await loadPublicProducts();
       const { data, error } = await db.auth.getSession();
       if (error) throw error;
 
@@ -142,6 +143,43 @@ async function signin() {
   }
 }
 
+async function loadPublicProducts() {
+  const container = document.getElementById("dashboardProducts");
+  if (!container || !db) return;
+
+  container.innerHTML = "<p>Turimo gushaka umusaruro uri ku isoko...</p>";
+
+  const { data, error } = await db.from("products")
+    .select("id,name,quantity,unit,price,location,description,image_urls,created_at")
+    .order("created_at", { ascending: false });
+
+  if (error) {
+    container.innerHTML = "<p>Umusaruro ntushoboye kugaragara ubu. Reba uburenganzira bwa public SELECT muri Supabase.</p>";
+    console.error("Public products:", error.message);
+    return;
+  }
+
+  const items = data || [];
+  container.innerHTML = items.length ? items.map(item => `
+    <article class="product-card" style="background:#fff;padding:14px;border-radius:14px;box-shadow:0 3px 14px #102b4a18">
+      ${item.image_urls?.length
+        ? `<img src="${safe(item.image_urls[0])}" alt="${safe(item.name)}" loading="lazy" style="width:100%;height:190px;object-fit:cover;border-radius:10px">`
+        : ""}
+      <h3>${safe(item.name)}</h3>
+      <p><strong>Ingano:</strong> ${safe(item.quantity)} ${safe(item.unit)}</p>
+      <p><strong>Igiciro:</strong> ${safe(item.price)} RWF</p>
+      <p><strong>Aho giherereye:</strong> ${safe(item.location)}</p>
+      <p>${safe(item.description || "")}</p>
+      <button type="button" onclick="goToAccount()">Injira kugira ngo utumize</button>
+    </article>
+  `).join("") : "<p>Nta musaruro urashyirwa ku isoko kugeza ubu.</p>";
+}
+
+function goToAccount() {
+  const account = document.getElementById("account");
+  if (account) account.scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
 async function loadUser() {
   const { data: authData, error: authError } = await db.auth.getUser();
 
@@ -220,7 +258,7 @@ async function dashboard() {
 
   html += `
     <h3>Ibihingwa biri ku isoko</h3>
-    <div id="products"></div>
+    <div id="dashboardProducts"></div>
     <div id="support"></div>`;
 
   document.getElementById("content").innerHTML = html;
