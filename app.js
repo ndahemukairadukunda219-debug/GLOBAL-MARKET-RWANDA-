@@ -143,6 +143,43 @@ async function signin() {
   }
 }
 
+let publicProducts = [];
+
+function renderPublicProducts() {
+  const container = document.getElementById("products");
+  if (!container) return;
+
+  const search = (document.getElementById("marketSearch")?.value || "").trim().toLowerCase();
+  const location = (document.getElementById("marketLocation")?.value || "").trim().toLowerCase();
+  const sort = document.getElementById("marketSort")?.value || "newest";
+
+  let items = publicProducts.filter(item => {
+    const searchable = [item.name, item.description, item.location].join(" ").toLowerCase();
+    return searchable.includes(search) && String(item.location || "").toLowerCase().includes(location);
+  });
+
+  if (sort === "low") items.sort((a, b) => Number(a.price || 0) - Number(b.price || 0));
+  else if (sort === "high") items.sort((a, b) => Number(b.price || 0) - Number(a.price || 0));
+  else items.sort((a, b) => new Date(b.created_at) - new Date(a.created_at));
+
+  const count = document.getElementById("marketResultCount");
+  if (count) count.textContent = `Habonetse ibicuruzwa ${items.length} muri ${publicProducts.length}.`;
+
+  container.innerHTML = items.length ? items.map(item => `
+    <article class="product-card" style="background:#fff;padding:14px;border-radius:14px;box-shadow:0 3px 14px #102b4a18">
+      ${item.image_urls?.length
+        ? `<img src="${safe(item.image_urls[0])}" alt="${safe(item.name)}" loading="lazy" style="width:100%;height:190px;object-fit:cover;border-radius:10px">`
+        : ""}
+      <h3>${safe(item.name)}</h3>
+      <p><strong>Ingano:</strong> ${safe(item.quantity)} ${safe(item.unit)}</p>
+      <p><strong>Igiciro:</strong> ${safe(item.price)} RWF</p>
+      <p><strong>Aho giherereye:</strong> ${safe(item.location)}</p>
+      <p>${safe(item.description || "")}</p>
+      <button type="button" onclick="goToAccount()">Injira kugira ngo utumize</button>
+    </article>
+  `).join("") : "<p>Nta musaruro uhuye n'ibyo washakishije.</p>";
+}
+
 async function loadPublicProducts() {
   const container = document.getElementById("products");
   if (!container || !db) return;
@@ -159,21 +196,24 @@ async function loadPublicProducts() {
     return;
   }
 
-  const items = data || [];
-  container.innerHTML = items.length ? items.map(item => `
-    <article class="product-card" style="background:#fff;padding:14px;border-radius:14px;box-shadow:0 3px 14px #102b4a18">
-      ${item.image_urls?.length
-        ? `<img src="${safe(item.image_urls[0])}" alt="${safe(item.name)}" loading="lazy" style="width:100%;height:190px;object-fit:cover;border-radius:10px">`
-        : ""}
-      <h3>${safe(item.name)}</h3>
-      <p><strong>Ingano:</strong> ${safe(item.quantity)} ${safe(item.unit)}</p>
-      <p><strong>Igiciro:</strong> ${safe(item.price)} RWF</p>
-      <p><strong>Aho giherereye:</strong> ${safe(item.location)}</p>
-      <p>${safe(item.description || "")}</p>
-      <button type="button" onclick="goToAccount()">Injira kugira ngo utumize</button>
-    </article>
-  `).join("") : "<p>Nta musaruro urashyirwa ku isoko kugeza ubu.</p>";
+  publicProducts = data || [];
+  renderPublicProducts();
 }
+
+document.addEventListener("DOMContentLoaded", () => {
+  ["marketSearch", "marketLocation", "marketSort"].forEach(id => {
+    const control = document.getElementById(id);
+    if (control) control.addEventListener("input", renderPublicProducts);
+    if (control && control.tagName === "SELECT") control.addEventListener("change", renderPublicProducts);
+  });
+  const clear = document.getElementById("clearMarketFilters");
+  if (clear) clear.addEventListener("click", () => {
+    document.getElementById("marketSearch").value = "";
+    document.getElementById("marketLocation").value = "";
+    document.getElementById("marketSort").value = "newest";
+    renderPublicProducts();
+  });
+});
 
 function goToAccount() {
   const account = document.getElementById("account");
