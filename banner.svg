@@ -1,15 +1,25 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="560" viewBox="0 0 1440 560">
-<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#06347e"/><stop offset=".55" stop-color="#0878d1"/><stop offset="1" stop-color="#0b2f72"/></linearGradient><linearGradient id="hill" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#78c7e9"/><stop offset="1" stop-color="#1b8c77"/></linearGradient><linearGradient id="leaf"><stop stop-color="#c3ef50"/><stop offset="1" stop-color="#23994d"/></linearGradient></defs>
-<rect width="1440" height="560" rx="28" fill="url(#bg)"/>
-<circle cx="1190" cy="80" r="190" fill="#fff" opacity=".06"/><circle cx="1320" cy="360" r="230" fill="#fff" opacity=".05"/>
-<path d="M680 390Q850 170 1030 320T1440 260V560H650Z" fill="#0b5a9e" opacity=".85"/><path d="M760 410Q950 220 1120 345T1440 300V560H720Z" fill="url(#hill)" opacity=".8"/>
-<g opacity=".95"><path d="M820 470q20-100 65-125q38 38 20 125Z" fill="#165d3e"/><path d="M900 480q12-125 75-150q45 50 20 150Z" fill="#2e9b54"/><path d="M1000 475q20-85 60-112q35 32 25 112Z" fill="#1a7548"/></g>
-<g transform="translate(1080 190)"><circle cx="0" cy="0" r="72" fill="#f4c58d"/><path d="M-82-12Q0-115 82-12Z" fill="#e8a83d"/><path d="M-57 0Q0-25 57 0" fill="none" stroke="#9c5b21" stroke-width="8"/><path d="M-48 85q48 22 96 0l50 185H-100Z" fill="#f7f9fc"/><path d="M-40 90h80l24 180h-128Z" fill="#0b4f9b"/></g>
-<g transform="translate(1260 370)"><rect x="-110" y="-12" width="230" height="115" rx="14" fill="#9b5729"/><path d="M-110 20h230M-110 62h230" stroke="#e8b56e" stroke-width="10"/><g fill="#f04e37"><circle cx="-65" cy="-40" r="28"/><circle cx="-5" cy="-54" r="27"/><circle cx="48" cy="-38" r="29"/></g><g fill="#6fc64c"><ellipse cx="-75" cy="-82" rx="31" ry="13" transform="rotate(-28 -75 -82)"/><ellipse cx="-5" cy="-91" rx="34" ry="13"/><ellipse cx="58" cy="-82" rx="31" ry="13" transform="rotate(25 58 -82)"/></g></g>
-<text x="78" y="115" fill="#bde8ff" font-family="Arial,sans-serif" font-size="19" font-weight="700" letter-spacing="4">WELCOME TO RWANDA'S ONLINE MARKETPLACE</text>
-<text x="76" y="215" fill="#fff" font-family="Arial,sans-serif" font-size="68" font-weight="900">GLOBAL MARKET</text><text x="76" y="290" fill="#fff" font-family="Arial,sans-serif" font-size="76" font-weight="900">RWANDA</text>
-<text x="82" y="350" fill="#eaf6ff" font-family="Arial,sans-serif" font-size="27" font-weight="600">Your Trusted Online Marketplace</text>
-<rect x="80" y="395" width="440" height="58" rx="29" fill="#f5b928"/><text x="112" y="433" fill="#092f70" font-family="Arial,sans-serif" font-size="24" font-weight="900">BUY LOCAL  •  GROW TOGETHER</text>
-<text x="82" y="500" fill="#d8efff" font-family="Arial,sans-serif" font-size="18">Agriculture  •  Products  •  Services  •  Opportunities</text>
-<path d="M0 530Q350 480 700 530T1440 520V560H0Z" fill="#05275f" opacity=".5"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="560" viewBox="0 0 1600 560">
+<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#041e55"/><stop offset=".5" stop-color="#0759b9"/><stop offset="1" stop-color="#079be8"/></linearGradient><linearGradient id="globe" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#8be2ff"/><stop offset=".45" stop-color="#147ddd"/><stop offset="1" stop-color="#05266d"/></linearGradient><linearGradient id="green" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#b8e83e"/><stop offset="1" stop-color="#14874d"/></linearGradient><clipPath id="world"><circle cx="1280" cy="245" r="175"/></clipPath></defs>
+<rect width="1600" height="560" rx="26" fill="url(#bg)"/>
+<circle cx="1280" cy="245" r="188" fill="none" stroke="#bcefff" stroke-width="3" opacity=".8"/>
+<circle cx="1280" cy="245" r="175" fill="url(#globe)"/>
+<g clip-path="url(#world)" fill="#e5f7ff" opacity=".94">
+<path d="M1132 125 1170 93 1205 100 1228 124 1212 150 1235 173 1216 199 1180 197 1162 226 1139 210 1120 173 1098 157Z"/>
+<path d="M1217 245 1251 225 1280 236 1298 266 1283 303 1271 345 1247 381 1229 350 1221 315 1197 286Z"/>
+<path d="M1300 112 1340 92 1370 106 1405 130 1391 159 1364 160 1347 185 1324 168 1290 147Z"/>
+<path d="M1390 226 1423 209 1455 226 1469 257 1443 282 1414 271Z"/>
+<path d="M1255 66 1293 50 1321 66 1304 88 1270 90Z"/>
+</g>
+<g fill="none" stroke="#9ceaff" opacity=".65"><ellipse cx="1280" cy="245" rx="78" ry="175" stroke-width="2"/><ellipse cx="1280" cy="245" rx="175" ry="62" stroke-width="2"/><path d="M1105 245h350M1280 70v350" stroke-width="2"/></g>
+<g fill="none" stroke="#a6ecff" stroke-width="2" opacity=".75"><path d="M1145 160Q1300 40 1430 180T1510 320"/><path d="M1080 330Q1260 190 1440 340"/></g>
+<g transform="translate(1040 350)"><path d="M0 0Q90-55 185-12T350-5V150H0Z" fill="#0a438e" opacity=".8"/><path d="M0 48Q100-4 190 40T350 25V150H0Z" fill="#1b7a78"/><path d="M0 86Q105 26 205 78T350 58V150H0Z" fill="#2e9b58"/></g>
+<g transform="translate(1400 340) scale(.78)"><path d="M-10-120 48-105 85-74 118-30 108 16 75 45 43 90 4 105-42 83-70 45-99 18-88-25-58-61Z" fill="#0875cf" stroke="#fff" stroke-width="7" stroke-linejoin="round"/><path d="M-85-12H112L100 34H-73Z" fill="#f6d22a"/><path d="M-70 48H72L43 89 4 105-42 83Z" fill="#138b4c"/><circle cx="50" cy="-57" r="18" fill="#f7d532"/><path d="M50-87v60M20-57h60M29-78l42 42M71-78 29-36" stroke="#f7d532" stroke-width="5"/></g>
+<text x="82" y="93" fill="#bceaff" font-family="Arial,sans-serif" font-size="19" font-weight="700" letter-spacing="4">A WORLD OF OPPORTUNITY, ROOTED IN RWANDA</text>
+<text x="78" y="205" fill="#fff" font-family="Arial,sans-serif" font-size="76" font-weight="900" letter-spacing="-2">GLOBAL MARKET</text>
+<text x="78" y="294" fill="#fff" font-family="Arial,sans-serif" font-size="91" font-weight="900" letter-spacing="1">RWANDA</text>
+<rect x="82" y="326" width="650" height="61" rx="30" fill="#fff"/>
+<text x="111" y="367" fill="#0752a6" font-family="Arial,sans-serif" font-size="29" font-weight="800">YOUR TRUSTED ONLINE MARKETPLACE</text>
+<text x="85" y="439" fill="#eaf8ff" font-family="Arial,sans-serif" font-size="27" font-weight="600">Connect • Discover • Trade • Grow</text>
+<path d="M80 477h610" stroke="#f6d22a" stroke-width="8" stroke-linecap="round"/>
+<text x="84" y="520" fill="#c8edff" font-family="Arial,sans-serif" font-size="19" letter-spacing="1">BUY SMART  •  SUPPORT RWANDA  •  GROW TOGETHER</text>
 </svg>
