@@ -132,10 +132,11 @@ document.getElementById("account").innerHTML = `
       <h2>Murakaza neza, ${safe(currentUser.full_name)}</h2>
 
       <input
-        type="file"
-        id="profileImage"
-        accept="image/*"
-      >
+  type="file"
+  id="profileImage"
+  accept="image/*"
+  onchange="alert(this.files.length ? 'Ifoto wahisemo: ' + this.files[0].name : 'Nta foto wahisemo')"
+>
 
       <button onclick="uploadProfilePicture()">
         Hindura ifoto ya Profile
