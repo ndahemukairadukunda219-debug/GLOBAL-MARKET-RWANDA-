@@ -327,10 +327,16 @@ async function dashboard() {
   html += `
     <h3>Ibihingwa biri ku isoko</h3>
     <div id="dashboardProducts"></div>
+    <section style="background:white;padding:15px;margin-top:18px;border-radius:12px">
+      <h3>Orders nakoze - Kurikirana ubusabe bwawe</h3>
+      <button onclick="loadMyOrders()">Vugurura status</button>
+      <div id="myOrders">Turimo gushaka orders zawe...</div>
+    </section>
     <div id="support"></div>`;
 
   document.getElementById("content").innerHTML = html;
   listProducts();
+  await loadMyOrders();
   await userSupport();
 }
 
@@ -462,6 +468,60 @@ async function order(productId) {
   if (error) return alert("Gutumiza byanze: " + error.message);
   alert("Ubusabe bwawe bwoherejwe neza.");
   await dashboard();
+}
+
+function orderStatusLabel(status) {
+  const labels = {
+    pending: "Pending - Irategereje kwemezwa",
+    confirmed: "Confirmed - Yemejwe",
+    processing: "Processing - Irimo gutegurwa",
+    completed: "Completed - Yarangijwe",
+    cancelled: "Cancelled - Yahagaritswe",
+    approved: "Confirmed - Yemejwe",
+    rejected: "Cancelled - Yanzwe"
+  };
+  return labels[status] || status || "Ntabwo izwi";
+}
+
+async function loadMyOrders() {
+  const area = document.getElementById("myOrders");
+  if (!area || !currentUser) return;
+  area.innerHTML = "<p>Turimo kuvugurura amakuru ya order...</p>";
+
+  const { data, error } = await db.from("orders")
+    .select("*")
+    .eq("buyer_id", currentUser.id)
+    .order("created_at", { ascending: false });
+
+  if (error) {
+    area.innerHTML = "<p>Ntibyashobotse kubona orders: " + safe(error.message) + "</p>";
+    return;
+  }
+
+  const rows = data || [];
+  area.innerHTML = rows.length ? rows.map(o => {
+    const product = products.find(p => p.id === o.product_id) ||
+      publicProducts.find(p => p.id === o.product_id);
+    return `
+      <article style="border:1px solid #d8e2ec;padding:12px;margin:10px 0;border-radius:10px">
+        <h4>${safe(product?.name || "Igicuruzwa")}</h4>
+        <p><b>Ingano watumije:</b> ${safe(o.quantity)} ${safe(o.unit || "kg")}</p>
+        <p><b>Status:</b> <strong>${safe(orderStatusLabel(o.status))}</strong></p>
+        <p><b>Itariki:</b> ${new Date(o.created_at).toLocaleString()}</p>
+        <p><b>Ibisobanuro:</b> ${safe(o.buyer_details || "Nta bisobanuro")}</p>
+      </article>`;
+  }).join("") : "<p>Nta order urakora.</p>";
+}
+
+async function setOrderStatus(id, status) {
+  if (currentUser?.role !== "admin") return alert("Admin wenyine ni we wemerewe guhindura status ya order.");
+  const allowed = ["pending", "confirmed", "processing", "completed", "cancelled"];
+  if (!allowed.includes(status)) return alert("Status wahisemo ntiyemewe.");
+
+  const { error } = await db.from("orders").update({ status }).eq("id", id);
+  if (error) return alert("Guhindura status byanze: " + error.message);
+  alert("Status ya order yahinduwe neza.");
+  await adminDashboard();
 }
 
 async function requestSeed() {
@@ -634,8 +694,17 @@ ${O.map(o => `
     <p><b>Ingano:</b> ${safe(o.quantity)} ${safe(o.unit || "kg")}</p>
     <p><b>Ibisobanuro by'ibyo akeneye:</b> ${safe(o.buyer_details || "Nta bisobanuro yatanze.")}</p>
     <p><b>Amafaranga ya serivisi:</b> ${safe(o.service_fee ?? 500)} RWF (ntarishyurwa hano)</p>
-    <p><b>Status:</b> ${safe(o.status)}</p>
-    <button onclick="editOrder('${safe(o.id)}')">Edit Order</button>
+    <p><b>Status:</b> ${safe(orderStatusLabel(o.status))}</p>
+    <label for="order-status-${safe(o.id)}"><b>Hindura status:</b></label>
+    <select id="order-status-${safe(o.id)}">
+      <option value="pending" ${o.status === "pending" ? "selected" : ""}>Pending</option>
+      <option value="confirmed" ${o.status === "confirmed" || o.status === "approved" ? "selected" : ""}>Confirmed</option>
+      <option value="processing" ${o.status === "processing" ? "selected" : ""}>Processing</option>
+      <option value="completed" ${o.status === "completed" ? "selected" : ""}>Completed</option>
+      <option value="cancelled" ${o.status === "cancelled" || o.status === "rejected" ? "selected" : ""}>Cancelled</option>
+    </select>
+    <button onclick="setOrderStatus('${safe(o.id)}',document.getElementById('order-status-${safe(o.id)}').value)">Bika status</button>
+    <button onclick="editOrder('${safe(o.id)}')">Hindura ingano</button>
     <button onclick="deleteOrder('${safe(o.id)}')">Delete Order</button>
   </div>
 `).join("") || "<p>Nta Orders.</p>"}
@@ -767,11 +836,8 @@ async function editOrder(id) {
   const quantity = Number(prompt("Ingano:", o.quantity));
   if (quantity <= 0) return alert("Ingano si yo.");
 
-  const status = prompt("Status: pending, approved, rejected, completed", o.status);
-  if (status === null) return;
-
   const { error: updateError } = await db.from("orders")
-    .update({ quantity, status }).eq("id", id);
+    .update({ quantity }).eq("id", id);
 
   if (updateError) return alert(updateError.message);
 
