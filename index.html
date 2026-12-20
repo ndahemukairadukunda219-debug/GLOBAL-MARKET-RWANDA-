@@ -110,7 +110,8 @@
 <div class="topbar"><div>🌍 Isoko ry'u Rwanda rihuza abahinzi n'abaguzi</div><div><a href="tel:0786046859">☎ 0786046859</a><span> | </span><a href="mailto:ndahemukairadukunda219@gmail.com">✉ Twandikire</a></div></div>
 <header class="site-header">
   <a class="brand" href="#home" aria-label="GLOBAL MARKET RWANDA Ahabanza"><img src="/logo.svg" alt="GLOBAL MARKET RWANDA logo"></a>
-  <nav aria-label="Main navigation">
+  <button type="button" class="menu-toggle" id="menuToggle" aria-label="Fungura menu" aria-controls="mainNavigation" aria-expanded="false"><span></span><span></span><span></span></button>
+  <nav id="mainNavigation" aria-label="Main navigation">
     <a href="#home">Ahabanza</a>
     <a href="#about">Ibyerekeye</a>
     <a href="#market">Isoko</a>
@@ -420,6 +421,25 @@
 })();
 </script>
 
+<script>
+(function () {
+  const toggle = document.getElementById("menuToggle");
+  const navigation = document.getElementById("mainNavigation");
+  if (!toggle || !navigation) return;
+  toggle.addEventListener("click", function () {
+    const isOpen = navigation.classList.toggle("menu-open");
+    toggle.setAttribute("aria-expanded", String(isOpen));
+    toggle.setAttribute("aria-label", isOpen ? "Funga menu" : "Fungura menu");
+  });
+  navigation.querySelectorAll("a").forEach(function (link) {
+    link.addEventListener("click", function () {
+      navigation.classList.remove("menu-open");
+      toggle.setAttribute("aria-expanded", "false");
+      toggle.setAttribute("aria-label", "Fungura menu");
+    });
+  });
+})();
+</script>
 <script src="/app.js?v=20261220"></script>
 
 </body>
