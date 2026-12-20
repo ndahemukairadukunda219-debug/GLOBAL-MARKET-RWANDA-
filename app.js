@@ -52,7 +52,7 @@ function showLogin() {
       <option value="factory">Uruganda</option>
     </select>
     <button onclick="register()">Iyandikishe</button>
-    <button onclick="this.innerText='YAKOZE NEZA'">Injira</button>
+    <button onclick="signin()">Injira</button>`;
 }
 window.signin = signin;
 window.register = register;
