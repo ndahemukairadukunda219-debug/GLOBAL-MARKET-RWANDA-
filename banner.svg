@@ -1,1 +1,75 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="620" viewBox="0 0 1600 620"><defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#061c4c"/><stop offset=".55" stop-color="#075bb8"/><stop offset="1" stop-color="#12a2e8"/></linearGradient><linearGradient id="sea" x2="1" y2="1"><stop stop-color="#8de6ff"/><stop offset="1" stop-color="#062b73"/></linearGradient></defs><rect width="1600" height="620" rx="28" fill="url(#bg)"/><circle cx="1120" cy="270" r="218" fill="url(#sea)" stroke="#e8faff" stroke-width="5"/><g fill="#eaf9ff" stroke="#b7e6f9" stroke-width="2"><path d="M950 115 980 83 1020 95 1048 125 1029 153 1051 180 1030 210 990 207 973 236 949 218 925 180 903 164Z"/><path d="M1030 250 1068 229 1100 242 1122 274 1108 318 1094 360 1066 401 1047 369 1039 327 1014 293Z"/><path d="M1124 104 1167 82 1202 98 1241 125 1224 158 1194 160 1175 186 1148 168 1114 145Z"/><path d="M1220 244 1256 226 1291 245 1304 278 1278 305 1246 291Z"/></g><g fill="none" stroke="#b8eaff" opacity=".6"><ellipse cx="1120" cy="270" rx="90" ry="218"/><ellipse cx="1120" cy="270" rx="218" ry="72"/><path d="M902 270h436M1120 52v436"/></g><path d="M1040 294 1060 277 1077 285 1089 300 1082 322 1067 335 1048 326 1037 310Z" fill="#f4d22e" stroke="#fff" stroke-width="4"/><path d="M1063 309Q1150 360 1215 410" fill="none" stroke="#fff" stroke-width="4" stroke-dasharray="9 9"/><g transform="translate(1360 195)"><path d="M0 35 25 4 84-8 140 18 153 58 137 92 101 110 92 151 53 164 21 139-6 99Z" fill="#0876d1" stroke="#fff" stroke-width="7"/><path d="M-2 52H148V88H-2Z" fill="#f6d52b"/><path d="M17 119H116L92 151 53 164 21 139Z" fill="#15964b"/><circle cx="109" cy="34" r="14" fill="#f6d52b"/><text x="77" y="193" text-anchor="middle" font-family="Arial" font-size="20" font-weight="800" fill="#fff">RWANDA</text></g><text x="75" y="91" fill="#bfeaff" font-family="Arial" font-size="20" font-weight="700" letter-spacing="3">ONE MARKET • MANY OPPORTUNITIES</text><text x="75" y="205" fill="#fff" font-family="Arial" font-size="75" font-weight="900">GLOBAL MARKET</text><text x="75" y="295" fill="#fff" font-family="Arial" font-size="92" font-weight="900">RWANDA</text><text x="82" y="352" fill="#dff4ff" font-family="Arial" font-size="28" font-weight="700">Your Trusted Online Marketplace</text><rect x="82" y="391" width="520" height="62" rx="31" fill="#f5cf27"/><text x="115" y="431" fill="#082d70" font-family="Arial" font-size="27" font-weight="900">BUY SMART • GROW TOGETHER</text><text x="84" y="498" fill="#d6f0ff" font-family="Arial" font-size="20">Connect • Discover • Trade • Grow</text><g transform="translate(680 390) rotate(-9)"><rect width="275" height="135" rx="10" fill="#fff0c9" stroke="#fff" stroke-width="4"/><rect x="12" y="12" width="251" height="111" rx="7" fill="none" stroke="#26877b" stroke-width="3" stroke-dasharray="5 4"/><circle cx="140" cy="67" r="38" fill="#d2e5d7" stroke="#4b8b82" stroke-width="3"/><text x="24" y="43" font-family="Arial" font-size="27" font-weight="900" fill="#14726b">5,000</text><text x="24" y="112" font-family="Arial" font-size="12" font-weight="700" fill="#1b6a63">RWANDA FRANCS</text></g><g transform="translate(830 445) rotate(7)"><rect width="270" height="130" rx="10" fill="#f7e6d0" stroke="#fff" stroke-width="4"/><rect x="12" y="12" width="246" height="106" rx="7" fill="none" stroke="#b47b43" stroke-width="3" stroke-dasharray="5 4"/><circle cx="137" cy="66" r="38" fill="#e9d1ae" stroke="#a77746" stroke-width="3"/><text x="24" y="42" font-family="Arial" font-size="27" font-weight="900" fill="#92542d">2,000</text><text x="24" y="109" font-family="Arial" font-size="12" font-weight="700" fill="#92542d">RWANDA FRANCS</text></g><g transform="translate(1020 475) rotate(-4)"><rect width="255" height="120" rx="10" fill="#d9eafa" stroke="#fff" stroke-width="4"/><rect x="12" y="12" width="231" height="96" rx="7" fill="none" stroke="#3379aa" stroke-width="3" stroke-dasharray="5 4"/><circle cx="130" cy="61" r="34" fill="#b5d0e4" stroke="#3379aa" stroke-width="3"/><text x="22" y="39" font-family="Arial" font-size="25" font-weight="900" fill="#15568a">1,000</text><text x="22" y="101" font-family="Arial" font-size="12" font-weight="700" fill="#15568a">RWANDA FRANCS</text></g><g transform="translate(1350 465)"><ellipse cy="95" rx="83" ry="21" fill="#9c6b12"/><path d="M-83 72v23c0 12 37 22 83 22s83-10 83-22V72Z" fill="#d99a22" stroke="#fff0a6" stroke-width="3"/><ellipse cy="72" rx="83" ry="21" fill="#f7cb4b" stroke="#fff0a6" stroke-width="4"/><ellipse cy="30" rx="75" ry="19" fill="#e8ad2e" stroke="#fff0a6" stroke-width="4"/><path d="M-75 30v20c0 11 34 19 75 19s75-8 75-19V30Z" fill="#c88716" stroke="#fff0a6" stroke-width="3"/><ellipse cy="-8" rx="63" ry="17" fill="#ffdc70" stroke="#fff0a6" stroke-width="4"/><text y="83" text-anchor="middle" font-family="Arial" font-size="21" font-weight="900" fill="#754a0b">FRW</text></g><path d="M0 586Q420 550 800 590T1600 575V620H0Z" fill="#05265f" opacity=".55"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="620" viewBox="0 0 1600 620">
+<defs>
+ <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#061b4b"/><stop offset=".52" stop-color="#075bb8"/><stop offset="1" stop-color="#12a2e8"/></linearGradient>
+ <linearGradient id="ocean" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#9ceaff"/><stop offset=".5" stop-color="#238bd8"/><stop offset="1" stop-color="#073477"/></linearGradient>
+ <linearGradient id="paper1" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f7f2c9"/><stop offset="1" stop-color="#a9d9b6"/></linearGradient>
+ <linearGradient id="paper2" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fbe6c5"/><stop offset="1" stop-color="#d3a16c"/></linearGradient>
+ <linearGradient id="paper3" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#e3f3ff"/><stop offset="1" stop-color="#8dbbdc"/></linearGradient>
+ <clipPath id="earth"><circle cx="1190" cy="225" r="158"/></clipPath>
+</defs>
+<rect width="1600" height="620" rx="28" fill="url(#bg)"/>
+<circle cx="1190" cy="225" r="169" fill="#d7f6ff" opacity=".13"/>
+<circle cx="1190" cy="225" r="158" fill="url(#ocean)" stroke="#e9fbff" stroke-width="5"/>
+<g clip-path="url(#earth)" fill="#f1fbff" stroke="#c9edff" stroke-width="2">
+ <path d="M1052 120 1080 91 1118 100 1140 126 1124 151 1144 174 1127 198 1090 196 1074 222 1053 207 1032 174 1013 159Z"/>
+ <path d="M1127 220 1155 204 1183 216 1200 243 1188 278 1177 316 1154 350 1138 323 1132 289 1110 260Z"/>
+ <path d="M1200 111 1237 92 1267 106 1300 129 1285 158 1260 160 1243 182 1220 166 1192 146Z"/>
+ <path d="M1280 222 1310 208 1338 225 1349 252 1327 275 1300 262Z"/>
+</g>
+<g fill="none" stroke="#bceeff" opacity=".7"><ellipse cx="1190" cy="225" rx="68" ry="158" stroke-width="2"/><ellipse cx="1190" cy="225" rx="158" ry="53" stroke-width="2"/><path d="M1032 225h316M1190 67v316" stroke-width="2"/></g>
+<!-- Rwanda highlighted on the globe and location route -->
+<path d="M1149 247 1161 236 1175 240 1183 251 1178 266 1166 274 1153 268 1147 257Z" fill="#f6d33b" stroke="#fff" stroke-width="3"/>
+<circle cx="1165" cy="254" r="8" fill="#f6d33b" stroke="#fff" stroke-width="3"/>
+<path d="M1174 260Q1245 304 1315 344" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="7 8"/>
+<!-- Rwanda map badge -->
+<g transform="translate(1395 145)">
+ <path d="M0 28 25 2 68-7 110 13 122 48 108 77 78 92 70 126 39 138 13 118-8 82Z" fill="#0876d1" stroke="#fff" stroke-width="5" stroke-linejoin="round"/>
+ <path d="M-3 43H118V72H-3Z" fill="#f6d52b"/><path d="M12 101H91L70 126 39 138 13 118Z" fill="#15964b"/>
+ <circle cx="87" cy="26" r="10" fill="#f6d52b"/>
+ <text x="58" y="165" text-anchor="middle" font-family="Arial" font-size="17" font-weight="800" fill="#fff">RWANDA</text>
+</g>
+<!-- Three clear Rwandan-franc banknotes -->
+<g transform="translate(770 402) rotate(-3)">
+ <rect width="205" height="116" rx="9" fill="url(#paper1)" stroke="#fff" stroke-width="4"/>
+ <rect x="9" y="9" width="187" height="98" rx="6" fill="none" stroke="#258b76" stroke-width="2.5" stroke-dasharray="5 4"/>
+ <circle cx="105" cy="57" r="34" fill="#d1e8d1" stroke="#428d75" stroke-width="3"/>
+ <path d="M83 68q22-37 44 0M92 47q13-16 26 0" fill="none" stroke="#387d68" stroke-width="3"/>
+ <text x="18" y="35" font-family="Arial" font-size="23" font-weight="900" fill="#12695c">5,000</text>
+ <text x="18" y="96" font-family="Arial" font-size="11" font-weight="800" fill="#12695c">RWANDA FRANCS</text>
+</g>
+<g transform="translate(987 420) rotate(2)">
+ <rect width="205" height="116" rx="9" fill="url(#paper2)" stroke="#fff" stroke-width="4"/>
+ <rect x="9" y="9" width="187" height="98" rx="6" fill="none" stroke="#ad7542" stroke-width="2.5" stroke-dasharray="5 4"/>
+ <circle cx="105" cy="57" r="34" fill="#f1d4ae" stroke="#a77746" stroke-width="3"/>
+ <path d="M83 68q22-37 44 0M92 47q13-16 26 0" fill="none" stroke="#94613d" stroke-width="3"/>
+ <text x="18" y="35" font-family="Arial" font-size="23" font-weight="900" fill="#92542d">2,000</text>
+ <text x="18" y="96" font-family="Arial" font-size="11" font-weight="800" fill="#92542d">RWANDA FRANCS</text>
+</g>
+<g transform="translate(1204 402) rotate(-2)">
+ <rect width="205" height="116" rx="9" fill="url(#paper3)" stroke="#fff" stroke-width="4"/>
+ <rect x="9" y="9" width="187" height="98" rx="6" fill="none" stroke="#3379aa" stroke-width="2.5" stroke-dasharray="5 4"/>
+ <circle cx="105" cy="57" r="34" fill="#c4deef" stroke="#3379aa" stroke-width="3"/>
+ <path d="M83 68q22-37 44 0M92 47q13-16 26 0" fill="none" stroke="#28608c" stroke-width="3"/>
+ <text x="18" y="35" font-family="Arial" font-size="23" font-weight="900" fill="#15568a">1,000</text>
+ <text x="18" y="96" font-family="Arial" font-size="11" font-weight="800" fill="#15568a">RWANDA FRANCS</text>
+</g>
+<!-- Stacked Rwandan-franc coins -->
+<g transform="translate(1465 460)">
+ <path d="M-72 36v76c0 13 32 24 72 24s72-11 72-24V36Z" fill="#b87916" stroke="#ffe69a" stroke-width="3"/>
+ <ellipse cy="36" rx="72" ry="20" fill="#ffd65b" stroke="#fff0ad" stroke-width="4"/>
+ <path d="M-62 3v34c0 12 28 21 62 21s62-9 62-21V3Z" fill="#c88c20" stroke="#ffe69a" stroke-width="3"/>
+ <ellipse cy="3" rx="62" ry="18" fill="#ffdf78" stroke="#fff0ad" stroke-width="4"/>
+ <path d="M-51-28v31c0 10 23 18 51 18s51-8 51-18v-31Z" fill="#d99c2b" stroke="#ffe69a" stroke-width="3"/>
+ <ellipse cy="-28" rx="51" ry="16" fill="#ffe28a" stroke="#fff0ad" stroke-width="4"/>
+ <text y="91" text-anchor="middle" font-family="Arial" font-size="18" font-weight="900" fill="#754a0b">FRW</text>
+</g>
+<!-- Clear left-hand headline and call to action -->
+<text x="75" y="91" fill="#c7edff" font-family="Arial" font-size="18" font-weight="700" letter-spacing="2.5">ONE MARKET • MANY OPPORTUNITIES</text>
+<text x="72" y="205" fill="#fff" font-family="Arial" font-size="69" font-weight="900">GLOBAL MARKET</text>
+<text x="72" y="288" fill="#fff" font-family="Arial" font-size="86" font-weight="900">RWANDA</text>
+<text x="80" y="344" fill="#e3f6ff" font-family="Arial" font-size="25" font-weight="700">Your Trusted Online Marketplace</text>
+<rect x="80" y="380" width="440" height="58" rx="29" fill="#f5d02d"/>
+<text x="105" y="418" fill="#082d70" font-family="Arial" font-size="24" font-weight="900">BUY SMART • GROW TOGETHER</text>
+<text x="82" y="481" fill="#d6f0ff" font-family="Arial" font-size="19">Connect • Discover • Trade • Grow</text>
+<text x="82" y="545" fill="#bceaff" font-family="Arial" font-size="15" font-weight="700">RWANDAN PRODUCTS • RWANDAN MARKET • GLOBAL REACH</text>
+</svg>
