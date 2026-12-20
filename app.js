@@ -44,7 +44,8 @@ function layout() {
 }
 
 function showLogin() {
-  layout();
+  document.getElementById("account").innerHTML = "";
+  document.getElementById("content").innerHTML = "";
 
   document.getElementById("account").innerHTML = `
     <div style="background:white;padding:20px;border-radius:12px">
