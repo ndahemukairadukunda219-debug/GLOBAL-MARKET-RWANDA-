@@ -52,7 +52,7 @@ function showLogin() {
       <option value="factory">Uruganda</option>
     </select>
     <button onclick="register()">Iyandikishe</button>
-    <button onclick="signin()">Injira</button>`;
+    <button onclick="alert('Buto irakora'); signin()">Injira</button>
 }
 
 async function register() {
