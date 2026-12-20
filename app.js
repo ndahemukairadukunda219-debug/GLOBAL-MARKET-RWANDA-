@@ -154,7 +154,7 @@ async function loadPublicProducts() {
     .order("created_at", { ascending: false });
 
   if (error) {
-    container.innerHTML = "<p>Umusaruro ntushoboye kugaragara ubu. Reba uburenganzira bwa public SELECT muri Supabase.</p>";
+    container.innerHTML = `<p style="color:#b42318">Umusaruro ntushoboye kugaragara: ${safe(error.message)}</p><p>Ohereza ubu butumwa kugira ngo dukosore ikibazo.</p>`;
     console.error("Public products:", error.message);
     return;
   }
