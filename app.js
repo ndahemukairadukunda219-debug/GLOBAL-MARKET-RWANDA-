@@ -35,17 +35,12 @@ function loadSupabase() {
 }
 
 function layout() {
-  document.body.innerHTML = `
-    <div style="font-family:Arial;background:#f4f7f5;min-height:100vh;color:#18352b">
-      <header style="background:#087b50;color:white;padding:22px;text-align:center">
-        <h1>GLOBAL MARKET RWANDA</h1>
-        <p>Isoko rihuza abahinzi, abacuruzi n'inganda</p>
-      </header>
-      <main style="max-width:1000px;margin:20px auto;padding:15px">
-        <section id="account"></section>
-        <section id="content"></section>
-      </main>
-    </div>`;
+  const account = document.getElementById("account");
+  const content = document.getElementById("content");
+
+  if (!account || !content) {
+    console.error("Account cyangwa content ntibibonetse muri index.html");
+  }
 }
 
 function showLogin() {
