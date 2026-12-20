@@ -151,11 +151,12 @@ function renderPublicProducts() {
 
   const search = (document.getElementById("marketSearch")?.value || "").trim().toLowerCase();
   const location = (document.getElementById("marketLocation")?.value || "").trim().toLowerCase();
+  const category = document.getElementById("marketCategory")?.value || "";
   const sort = document.getElementById("marketSort")?.value || "newest";
 
   let items = publicProducts.filter(item => {
     const searchable = [item.name, item.description, item.location].join(" ").toLowerCase();
-    return searchable.includes(search) && String(item.location || "").toLowerCase().includes(location);
+    return searchable.includes(search) && String(item.location || "").toLowerCase().includes(location) && (!category || (item.category || "Ibindi bicuruzwa") === category);
   });
 
   if (sort === "low") items.sort((a, b) => Number(a.price || 0) - Number(b.price || 0));
@@ -171,6 +172,7 @@ function renderPublicProducts() {
         ? `<img src="${safe(item.image_urls[0])}" alt="${safe(item.name)}" loading="lazy" style="width:100%;height:190px;object-fit:cover;border-radius:10px">`
         : ""}
       <h3>${safe(item.name)}</h3>
+      <p><strong>Icyiciro:</strong> ${safe(item.category || "Ibindi bicuruzwa")}</p>
       <p><strong>Ingano:</strong> ${safe(item.quantity)} ${safe(item.unit)}</p>
       <p><strong>Igiciro:</strong> ${safe(item.price)} RWF</p>
       <p><strong>Aho giherereye:</strong> ${safe(item.location)}</p>
@@ -187,7 +189,7 @@ async function loadPublicProducts() {
   container.innerHTML = "<p>Turimo gushaka umusaruro uri ku isoko...</p>";
 
   const { data, error } = await db.from("products")
-    .select("id,name,quantity,unit,price,location,description,image_urls,created_at")
+    .select("id,name,category,quantity,unit,price,location,description,image_urls,created_at")
     .order("created_at", { ascending: false });
 
   if (error) {
@@ -201,7 +203,7 @@ async function loadPublicProducts() {
 }
 
 document.addEventListener("DOMContentLoaded", () => {
-  ["marketSearch", "marketLocation", "marketSort"].forEach(id => {
+  ["marketSearch", "marketLocation", "marketCategory", "marketSort"].forEach(id => {
     const control = document.getElementById(id);
     if (control) control.addEventListener("input", renderPublicProducts);
     if (control && control.tagName === "SELECT") control.addEventListener("change", renderPublicProducts);
@@ -210,6 +212,7 @@ document.addEventListener("DOMContentLoaded", () => {
   if (clear) clear.addEventListener("click", () => {
     document.getElementById("marketSearch").value = "";
     document.getElementById("marketLocation").value = "";
+    document.getElementById("marketCategory").value = "";
     document.getElementById("marketSort").value = "newest";
     renderPublicProducts();
   });
@@ -264,7 +267,7 @@ async function dashboard() {
   }
 
   const { data, error } = await db.from("products")
-    .select("id,farmer_id,name,quantity,unit,price,location,description,image_urls,created_at")
+    .select("id,farmer_id,name,category,quantity,unit,price,location,description,image_urls,created_at")
     .order("created_at", { ascending: false });
 
   if (error) return alert("Ntibishobotse kubona ibicuruzwa: " + error.message);
@@ -278,6 +281,14 @@ async function dashboard() {
       <div style="background:white;padding:15px;border-radius:12px">
         <h3>Shyiraho umusaruro wawe</h3>
         <input id="crop" placeholder="Izina ry'igihingwa">
+        <select id="category" aria-label="Icyiciro cy'umusaruro">
+          <option value="Ibinyampeke">Ibinyampeke</option>
+          <option value="Imboga">Imboga</option>
+          <option value="Imbuto">Imbuto</option>
+          <option value="Ibishyimbo n'ibinyamisogwe">Ibishyimbo n'ibinyamisogwe</option>
+          <option value="Imbuto zo gutera">Imbuto zo gutera</option>
+          <option value="Ibindi bicuruzwa">Ibindi bicuruzwa</option>
+        </select>
         <input id="quantity" type="number" placeholder="Ingano">
         <input id="unit" placeholder="Urugero: kg, toni">
         <input id="price" type="number" placeholder="Igiciro (RWF)">
@@ -335,6 +346,7 @@ async function uploadProfilePicture() {
 
 async function addProduct() {
   const name = document.getElementById("crop").value.trim();
+  const category = document.getElementById("category").value;
   const quantity = Number(document.getElementById("quantity").value);
   const unit = document.getElementById("unit").value.trim();
   const price = Number(document.getElementById("price").value);
@@ -361,7 +373,7 @@ async function addProduct() {
 
   const { error } = await db.from("products").insert({
     farmer_id: currentUser.id,
-    name, quantity, unit, price, location, description,
+    name, category, quantity, unit, price, location, description,
     image_urls: [imageData.publicUrl]
   });
 
@@ -384,6 +396,7 @@ function listProducts() {
         ? `<img src="${safe(item.image_urls[0])}" style="width:100%;height:200px;object-fit:cover">`
         : "<p>Nta foto ihari</p>"}
       <h3>${safe(item.name)}</h3>
+      <p>Icyiciro: ${safe(item.category || "Ibindi bicuruzwa")}</p>
       <p>Ingano: ${safe(item.quantity)} ${safe(item.unit)}</p>
       <p>Igiciro: ${safe(item.price)} RWF</p>
       <p>Aho giherereye: ${safe(item.location)}</p>
