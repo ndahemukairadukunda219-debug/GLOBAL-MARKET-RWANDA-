@@ -614,7 +614,7 @@ async function userSupport() {
       <div style="padding:10px;margin:8px 0;background:#f1f5f2;border-radius:8px">
         <strong>${m.sender_id === currentUser.id ? "Wowe" : "Admin"}</strong>
         <p>${safe(m.message)}</p>
-        <small>${new Date(m.created_at).toLocaleString()}</small><br><button onclick="deleteSupportMessage('${safe(m.id)}')">Siba ubu butumwa</button>
+        <small>${new Date(m.created_at).toLocaleString()}</small>
       </div>
     `).join("") || "<p>Nta butumwa burimo.</p>";
 }
@@ -778,7 +778,8 @@ ${O.map(o => `
             <div style="background:#f1f5f2;padding:10px;margin:6px 0;border-radius:8px">
               <b>${m.sender_id === uid ? "Umukoresha" : "Admin"}</b>
               <p>${safe(m.message)}</p>
-              <small>${new Date(m.created_at).toLocaleString()}</small>
+              <small>${new Date(m.created_at).toLocaleString()}</small><br>
+              <button onclick="deleteSupportMessage('${safe(m.id)}')">Siba ubu butumwa</button>
             </div>`).join("")}
           <textarea id="reply-${safe(uid)}" placeholder="Subiza uyu mukoresha"></textarea>
           <button onclick="replySupport('${safe(uid)}')">Ohereza igisubizo</button>
