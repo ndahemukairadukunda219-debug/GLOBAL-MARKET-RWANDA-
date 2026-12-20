@@ -392,16 +392,103 @@ async function requestSeed() {
 async function adminDashboard() {
   const c = document.getElementById("content");
 
-  const [users, orders, seeds] = await Promise.all([
-    db.from("profiles").select("id, role"),
+  c.innerHTML = "<p>Turimo gufungura Admin Dashboard...</p>";
+
+  const [users, orders, seeds, productList] = await Promise.all([
+    db.from("profiles").select("id, full_name, role, created_at"),
     db.from("orders").select("id"),
-    db.from("seed_requests").select("id")
+    db.from("seed_requests").select("id, status"),
+    db.from("products").select("id, name, quantity, unit, price, location")
   ]);
 
-  if (users.error || orders.error || seeds.error) {
-    c.innerHTML = "<h2>Admin Dashboard</h2><p>Reba uburenganzira bwa Admin muri Supabase RLS.</p>";
+  if (users.error || orders.error || seeds.error || productList.error) {
+    c.innerHTML = "<h2>Admin Dashboard</h2><p>Ikosa: Reba RLS muri Supabase.</p>";
     return;
   }
+
+  const allUsers = users.data || [];
+  const allOrders = orders.data || [];
+  const allSeeds = seeds.data || [];
+  const allProducts = productList.data || [];
+
+  c.innerHTML = `
+    <div style="padding:15px;background:#f4f7f6;border-radius:12px;">
+
+      <h2 style="color:#126b45;">GLOBAL MARKET RWANDA</h2>
+      <h3>Admin Dashboard</h3>
+
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;">
+
+        <div style="background:white;padding:15px;border-radius:10px;">
+          <h3>${allUsers.length}</h3>
+          <p>Abakoresha bose</p>
+        </div>
+
+        <div style="background:white;padding:15px;border-radius:10px;">
+          <h3>${allUsers.filter(u => u.role === "farmer").length}</h3>
+          <p>Abahinzi</p>
+        </div>
+
+        <div style="background:white;padding:15px;border-radius:10px;">
+          <h3>${allUsers.filter(u => u.role === "trader").length}</h3>
+          <p>Abacuruzi</p>
+        </div>
+
+        <div style="background:white;padding:15px;border-radius:10px;">
+          <h3>${allUsers.filter(u => u.role === "factory").length}</h3>
+          <p>Inganda</p>
+        </div>
+
+        <div style="background:white;padding:15px;border-radius:10px;">
+          <h3>${allProducts.length}</h3>
+          <p>Ibicuruzwa</p>
+        </div>
+
+        <div style="background:white;padding:15px;border-radius:10px;">
+          <h3>${allOrders.length}</h3>
+          <p>Orders</p>
+        </div>
+
+        <div style="background:white;padding:15px;border-radius:10px;">
+          <h3>${allSeeds.length}</h3>
+          <p>Gusaba imbuto</p>
+        </div>
+
+      </div>
+
+      <h3>Abakoresha biyandikishije</h3>
+
+      <div style="overflow-x:auto;background:white;padding:10px;border-radius:10px;">
+        <table style="width:100%;border-collapse:collapse;">
+          <tr>
+            <th>Izina</th>
+            <th>Role</th>
+            <th>Itariki</th>
+          </tr>
+
+          ${allUsers.map(u => `
+            <tr>
+              <td>${safe(u.full_name || "Nta zina")}</td>
+              <td>${safe(u.role)}</td>
+              <td>${u.created_at ? new Date(u.created_at).toLocaleDateString() : "-"}</td>
+            </tr>
+          `).join("")}
+        </table>
+      </div>
+
+      <h3>Ibicuruzwa biri ku isoko</h3>
+
+      ${allProducts.map(p => `
+        <div style="background:white;padding:12px;margin:8px 0;border-radius:8px;">
+          <strong>${safe(p.name)}</strong>
+          <p>${safe(p.quantity)} ${safe(p.unit)} - ${safe(p.price)} RWF</p>
+          <p>${safe(p.location)}</p>
+        </div>
+      `).join("") || "<p>Nta bicuruzwa birimo.</p>"}
+
+    </div>
+  `;
+}
 
   const allUsers = users.data || [];
 
