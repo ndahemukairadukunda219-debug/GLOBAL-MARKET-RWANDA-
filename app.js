@@ -174,7 +174,7 @@ function renderPublicProducts() {
       <h3>${safe(item.name)}</h3>
       <p><strong>Icyiciro:</strong> ${safe(item.category || "Ibindi bicuruzwa")}</p>
       <p><strong>Ingano:</strong> ${safe(item.quantity)} ${safe(item.unit)}</p>
-      <p><strong>Igiciro:</strong> ${safe(item.price)} RWF</p>
+      <p><strong>Igiciro:</strong> ${safe(item.price)} RWF / ${safe(item.price_unit || "kg")}</p>
       <p><strong>Aho giherereye:</strong> ${safe(item.location)}</p>
       <p>${safe(item.description || "")}</p>
       <button type="button" onclick="goToAccount()">Injira kugira ngo utumize</button>
@@ -189,7 +189,7 @@ async function loadPublicProducts() {
   container.innerHTML = "<p>Turimo gushaka umusaruro uri ku isoko...</p>";
 
   const { data, error } = await db.from("products")
-    .select("id,name,category,quantity,unit,price,location,description,image_urls,created_at")
+    .select("id,name,category,quantity,unit,price,price_unit,location,description,image_urls,created_at")
     .order("created_at", { ascending: false });
 
   if (error) {
@@ -267,7 +267,7 @@ async function dashboard() {
   }
 
   const { data, error } = await db.from("products")
-    .select("id,farmer_id,name,category,quantity,unit,price,location,description,image_urls,created_at")
+    .select("id,farmer_id,name,category,quantity,unit,price,price_unit,location,description,image_urls,created_at")
     .order("created_at", { ascending: false });
 
   if (error) return alert("Ntibishobotse kubona ibicuruzwa: " + error.message);
@@ -276,10 +276,10 @@ async function dashboard() {
 
   let html = `<h2>Ibikorwa</h2>`;
 
-  if (currentUser.role === "farmer") {
+  if (["farmer", "trader", "factory"].includes(currentUser.role)) {
     html += `
       <div style="background:white;padding:15px;border-radius:12px">
-        <h3>Shyiraho umusaruro wawe</h3>
+        <h3>Shyiraho igicuruzwa cyawe</h3>
         <input id="crop" placeholder="Izina ry'igihingwa">
         <select id="category" aria-label="Icyiciro cy'umusaruro">
           <option value="Ibinyampeke">Ibinyampeke</option>
@@ -291,7 +291,20 @@ async function dashboard() {
         </select>
         <input id="quantity" type="number" placeholder="Ingano">
         <input id="unit" placeholder="Urugero: kg, toni">
-        <input id="price" type="number" placeholder="Igiciro (RWF)">
+        <label for="price">Igiciro (RWF)</label>
+        <input id="price" type="number" min="1" placeholder="Urugero: 800">
+        <label for="priceUnit">Iki giciro ni icy'igipimo ki?</label>
+        <select id="priceUnit">
+          <option value="kg">Kuri kg (ikiro)</option>
+          <option value="toni">Kuri toni</option>
+          <option value="umufuka">Ku mufuka</option>
+          <option value="litiro">Kuri litiro</option>
+          <option value="garama">Kuri garama</option>
+          <option value="igitebo">Ku gitebo</option>
+          <option value="igice">Ku gice / piece</option>
+          <option value="agasanduku">Ku gasanduku</option>
+          <option value="ibindi">Ikindi gipimo</option>
+        </select>
         <input id="location" placeholder="Aho uherereye">
         <textarea id="description" placeholder="Ibisobanuro"></textarea>
         <input id="productImage" type="file" accept="image/*">
@@ -350,6 +363,7 @@ async function addProduct() {
   const quantity = Number(document.getElementById("quantity").value);
   const unit = document.getElementById("unit").value.trim();
   const price = Number(document.getElementById("price").value);
+  const price_unit = document.getElementById("priceUnit").value;
   const location = document.getElementById("location").value.trim();
   const description = document.getElementById("description").value.trim();
   const file = document.getElementById("productImage").files[0];
@@ -373,7 +387,7 @@ async function addProduct() {
 
   const { error } = await db.from("products").insert({
     farmer_id: currentUser.id,
-    name, category, quantity, unit, price, location, description,
+    name, category, quantity, unit, price, price_unit, location, description,
     image_urls: [imageData.publicUrl]
   });
 
@@ -398,7 +412,7 @@ function listProducts() {
       <h3>${safe(item.name)}</h3>
       <p>Icyiciro: ${safe(item.category || "Ibindi bicuruzwa")}</p>
       <p>Ingano: ${safe(item.quantity)} ${safe(item.unit)}</p>
-      <p>Igiciro: ${safe(item.price)} RWF</p>
+      <p>Igiciro: ${safe(item.price)} RWF / ${safe(item.price_unit || "kg")}</p>
       <p>Aho giherereye: ${safe(item.location)}</p>
       <p>${safe(item.description || "")}</p>
       ${currentUser.role !== "farmer" ? `
@@ -596,7 +610,8 @@ ${P.map(p => `
       `).join("")
       : "<p>Nta foto y'igicuruzwa ihari.</p>"}
     <strong>${safe(p.name)}</strong>
-    <p>${safe(p.quantity)} ${safe(p.unit)} - ${safe(p.price)} RWF</p>
+    <p>Ingano ihari: ${safe(p.quantity)} ${safe(p.unit)}</p>
+    <p>Igiciro: ${safe(p.price)} RWF / ${safe(p.price_unit || "kg")}</p>
     <p>Aho: ${safe(p.location)}</p>
     <button onclick="editProduct('${safe(p.id)}')">Edit</button>
     <button onclick="deleteProduct('${safe(p.id)}')">Delete</button>
@@ -706,6 +721,7 @@ async function editProduct(id) {
   const quantity = Number(prompt("Ingano:", p.quantity));
   const unit = prompt("Unit:", p.unit);
   const price = Number(prompt("Igiciro RWF:", p.price));
+  const price_unit = prompt("Igiciro ni icy'igipimo ki? (kg, toni, umufuka, litiro, igitebo...)", p.price_unit || "kg");
   const location = prompt("Aho giherereye:", p.location);
   const description = prompt("Ibisobanuro:", p.description || "");
 
@@ -714,7 +730,7 @@ async function editProduct(id) {
   }
 
   const { error: updateError } = await db.from("products")
-    .update({ name, quantity, unit, price, location, description })
+    .update({ name, quantity, unit, price, price_unit, location, description })
     .eq("id", id);
 
   if (updateError) return alert(updateError.message);
