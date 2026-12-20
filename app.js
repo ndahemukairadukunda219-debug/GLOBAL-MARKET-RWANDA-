@@ -455,26 +455,37 @@ async function adminDashboard() {
       </table>
     </div>
 
-    <h3>Ibicuruzwa - Products</h3>
-    ${P.map(p => `
-      <div style="background:white;padding:12px;margin:8px 0;border-radius:8px">
-        <strong>${safe(p.name)}</strong>
-        <p>${safe(p.quantity)} ${safe(p.unit)} - ${safe(p.price)} RWF</p>
-        <p>Aho: ${safe(p.location)}</p>
-        <button onclick="editProduct('${safe(p.id)}')">Edit</button>
-        <button onclick="deleteProduct('${safe(p.id)}')">Delete</button>
-      </div>`).join("") || "<p>Nta bicuruzwa.</p>"}
+    
+<h3>Ibicuruzwa - Products</h3>
+${P.map(p => `
+  <div style="background:white;padding:12px;margin:8px 0;border-radius:8px">
+    ${Array.isArray(p.image_urls) && p.image_urls.length
+      ? p.image_urls.map(url => `
+        <img src="${safe(url)}"
+          alt="${safe(p.name)}"
+          style="width:100%;max-width:400px;height:230px;object-fit:cover;border-radius:10px;margin:5px 0">
+      `).join("")
+      : "<p>Nta foto y'igicuruzwa ihari.</p>"}
+    <strong>${safe(p.name)}</strong>
+    <p>${safe(p.quantity)} ${safe(p.unit)} - ${safe(p.price)} RWF</p>
+    <p>Aho: ${safe(p.location)}</p>
+    <button onclick="editProduct('${safe(p.id)}')">Edit</button>
+    <button onclick="deleteProduct('${safe(p.id)}')">Delete</button>
+  </div>
+`).join("") || "<p>Nta bicuruzwa.</p>"}
 
-    <h3>Orders</h3>
-    ${O.map(o => `
-      <div style="background:white;padding:12px;margin:8px 0;border-radius:8px">
-        <p><b>Product:</b> ${safe(productName(o.product_id))}</p>
-        <p><b>Buyer:</b> ${safe(userName(o.buyer_id))}</p>
-        <p><b>Quantity:</b> ${safe(o.quantity)}</p>
-        <p><b>Status:</b> ${safe(o.status)}</p>
-        <button onclick="editOrder('${safe(o.id)}')">Edit Order</button>
-        <button onclick="deleteOrder('${safe(o.id)}')">Delete Order</button>
-      </div>`).join("") || "<p>Nta Orders.</p>"}
+<h3>Orders</h3>
+${O.map(o => `
+  <div style="background:white;padding:12px;margin:8px 0;border-radius:8px">
+    <p><b>Product:</b> ${safe(productName(o.product_id))}</p>
+    <p><b>Buyer:</b> ${safe(userName(o.buyer_id))}</p>
+    <p><b>Quantity:</b> ${safe(o.quantity)}</p>
+    <p><b>Status:</b> ${safe(o.status)}</p>
+    <button onclick="editOrder('${safe(o.id)}')">Edit Order</button>
+    <button onclick="deleteOrder('${safe(o.id)}')">Delete Order</button>
+  </div>
+`).join("") || "<p>Nta Orders.</p>"}
+
 
     <h3>Ubusabe bw'imbuto</h3>
     ${S.map(s => `
