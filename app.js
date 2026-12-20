@@ -157,6 +157,7 @@ document.getElementById("account").innerHTML = `
     return;
   }
 async function uploadProfilePicture() {
+  alert("Button ya Profile irakora!");
   const file = document.getElementById("profileImage").files[0];
 
   if (!file) {
