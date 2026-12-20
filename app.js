@@ -256,10 +256,16 @@ async function dashboard() {
       <p>Role: ${safe(currentUser.role)}</p>
       <p>Telefone: ${safe(currentUser.phone || "Nta nimero irashyirwaho")}</p>
       <p>Email: ${safe(currentUser.email || "")}</p>
+      <div style="margin:12px 0">
+        <button onclick="toggleNotifications()" style="background:#173f67;color:white;padding:10px 18px;border:0;border-radius:10px">🔔 Notifications <span id="notificationCount" style="display:none;background:#dc2626;color:white;border-radius:50%;padding:3px 8px;font-weight:bold"></span></button>
+        <div id="notificationPanel" style="display:none;text-align:left;background:#f8fafc;border:1px solid #d8e2ec;border-radius:10px;padding:10px;margin-top:10px"></div>
+      </div>
       <input type="file" id="profileImage" accept="image/*">
       <button onclick="uploadProfilePicture()">Hindura ifoto</button>
       <button onclick="logout()">Sohoka</button>
     </div>`;
+
+  await loadNotifications();
 
   if (currentUser.role === "admin") {
     await adminDashboard();
@@ -338,6 +344,42 @@ async function dashboard() {
   listProducts();
   await loadMyOrders();
   await userSupport();
+}
+
+function toggleNotifications() {
+  const panel = document.getElementById("notificationPanel");
+  if (!panel) return;
+  panel.style.display = panel.style.display === "none" ? "block" : "none";
+  loadNotifications();
+}
+
+async function loadNotifications() {
+  if (!db || !currentUser) return;
+  const panel = document.getElementById("notificationPanel");
+  const count = document.getElementById("notificationCount");
+  const { data, error } = await db.from("notifications")
+    .select("id,title,body,type,is_read,created_at,reference_id")
+    .eq("recipient_id", currentUser.id)
+    .order("created_at", { ascending: false })
+    .limit(50);
+  if (error) {
+    if (panel) panel.innerHTML = '<p style="color:#b42318">Notification ntizibashije gufunguka: ' + safe(error.message) + '</p>';
+    return;
+  }
+  const items = data || [];
+  const unread = items.filter(n => !n.is_read).length;
+  if (count) { count.textContent = unread; count.style.display = unread ? "inline-block" : "none"; }
+  if (panel) {
+    panel.innerHTML = items.length ? items.map(n =>
+      '<button onclick="openNotification(\'' + safe(n.id) + '\')" style="display:block;width:100%;text-align:left;margin:6px 0;padding:11px;border:1px solid ' + (n.is_read ? "#d8e2ec" : "#dc2626") + ';border-left:5px solid ' + (n.is_read ? "#94a3b8" : "#dc2626") + ';border-radius:8px;background:' + (n.is_read ? "#fff" : "#fee2e2") + ';color:#172b4d"><strong>' + safe(n.title) + '</strong><div>' + safe(n.body || "") + '</div><small>' + new Date(n.created_at).toLocaleString() + " · " + (n.is_read ? "Byasomwe" : "Ntibirakorwa") + '</small></button>'
+    ).join("") : "<p>Nta notification urabona.</p>";
+  }
+}
+
+async function openNotification(id) {
+  const { error } = await db.from("notifications").update({ is_read: true }).eq("id", id).eq("recipient_id", currentUser.id);
+  if (error) return alert("Ntibyashobotse gufungura notification: " + error.message);
+  await loadNotifications();
 }
 
 async function uploadProfilePicture() {
