@@ -54,7 +54,9 @@ function showLogin() {
     <button onclick="register()">Iyandikishe</button>
     <button onclick="alert('Buto irakora'); signin()">Injira</button>
 }
-
+window.signin = signin;
+window.register = register;
+window.showLogin = showLogin;
 async function register() {
   const name = document.getElementById("name").value.trim();
   const email = document.getElementById("email").value.trim().toLowerCase();
