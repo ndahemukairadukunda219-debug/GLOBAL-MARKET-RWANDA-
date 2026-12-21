@@ -399,10 +399,12 @@ async function dashboard() {
       </div>`;
   }
 
+  html += `
+    <h3>Ibihingwa biri ku isoko</h3>
+    <div id="dashboardProducts"></div>`;
+
   if (["trader", "factory"].includes(currentUser.role)) {
     html += `
-      <h3>Ibihingwa biri ku isoko</h3>
-      <div id="dashboardProducts"></div>
       <section style="background:white;padding:15px;margin-top:18px;border-radius:12px">
         <h3>Orders nakoze - Kurikirana ubusabe bwawe</h3>
         <button onclick="loadMyOrders()">Vugurura status</button>
@@ -412,8 +414,8 @@ async function dashboard() {
   html += `<div id="support"></div>`;
 
   document.getElementById("content").innerHTML = html;
+  listProducts();
   if (["trader", "factory"].includes(currentUser.role)) {
-    listProducts();
     await loadMyOrders();
   }
   await userSupport();
