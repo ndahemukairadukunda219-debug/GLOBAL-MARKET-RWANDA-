@@ -401,13 +401,13 @@ async function dashboard() {
 
   if (["trader", "factory"].includes(currentUser.role)) {
     html += `
-    <h3>Ibihingwa biri ku isoko</h3>`
-    <div id="dashboardProducts"></div>
-    <section style="background:white;padding:15px;margin-top:18px;border-radius:12px">
-      <h3>Orders nakoze - Kurikirana ubusabe bwawe</h3>
-      <button onclick="loadMyOrders()">Vugurura status</button>
-      <div id="myOrders">Turimo gushaka orders zawe...</div>
-    </section>`;
+      <h3>Ibihingwa biri ku isoko</h3>
+      <div id="dashboardProducts"></div>
+      <section style="background:white;padding:15px;margin-top:18px;border-radius:12px">
+        <h3>Orders nakoze - Kurikirana ubusabe bwawe</h3>
+        <button onclick="loadMyOrders()">Vugurura status</button>
+        <div id="myOrders">Turimo gushaka orders zawe...</div>
+      </section>`;
   }
   html += `<div id="support"></div>`;
 
