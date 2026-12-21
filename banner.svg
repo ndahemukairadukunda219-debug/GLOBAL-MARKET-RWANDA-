@@ -1,11 +1,22 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1600" height="620" viewBox="0 0 1600 620">
 <defs>
- <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#0876d1"/><stop offset=".58" stop-color="#0754ad"/><stop offset="1" stop-color="#04346e"/></linearGradient>
- <linearGradient id="field" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#56c99b"/><stop offset="1" stop-color="#087b80"/></linearGradient>
+ <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#1b9b4b"/><stop offset=".58" stop-color="#08763c"/><stop offset="1" stop-color="#064b32"/></linearGradient>
+ <linearGradient id="field" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#9be36b"/><stop offset="1" stop-color="#087b42"/></linearGradient>
  <filter id="sh" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="8" stdDeviation="8" flood-color="#00234c" flood-opacity=".25"/></filter>
 </defs>
 <rect width="1600" height="620" rx="28" fill="url(#blue)"/>
-<circle cx="1340" cy="110" r="210" fill="#66c5ff" opacity=".12"/>
+<circle cx="1340" cy="110" r="210" fill="#d5ff9a" opacity=".16"/>
+<!-- rolling green hills, trees and grass -->
+<path d="M760 430Q900 220 1050 340Q1190 170 1350 330Q1460 220 1600 310V620H760Z" fill="#75c94d" opacity=".9"/>
+<path d="M820 475Q980 300 1110 405Q1270 260 1420 390Q1510 330 1600 370V620H820Z" fill="#278b43"/>
+<g fill="#075c38">
+ <path d="M910 375l-48 90h96zM910 320l-40 75h80zM910 280l-32 62h64z"/><rect x="904" y="455" width="12" height="42"/>
+ <path d="M1020 350l-45 85h90zM1020 300l-38 70h76zM1020 260l-28 58h56z"/><rect x="1014" y="435" width="12" height="44"/>
+ <path d="M1480 355l-50 95h100zM1480 300l-40 75h80zM1480 255l-30 60h60z"/><rect x="1474" y="445" width="12" height="48"/>
+</g>
+<g stroke="#b7f27b" stroke-width="5" stroke-linecap="round" opacity=".9" fill="none">
+ <path d="M850 575l-12-35m30 36l7-42m24 39l-4-29m85 27l-8-35m28 34l13-39m18 37l-2-30m350 40l-10-40m28 40l9-34m23 32l-2-27"/>
+</g>
 <path d="M820 620Q840 450 970 390Q1100 330 1210 370Q1360 420 1600 250V620Z" fill="#0b78a2"/>
 <path d="M900 620Q980 450 1090 430Q1220 400 1330 470Q1450 530 1600 400V620Z" fill="url(#field)"/>
 <path d="M0 545Q300 490 610 560T1000 555T1600 545V620H0Z" fill="#062a61" opacity=".5"/>
@@ -13,7 +24,7 @@
 <text x="72" y="220" fill="#fff" font-family="Arial,sans-serif" font-size="82" font-weight="900">GLOBAL MARKET</text>
 <text x="72" y="310" fill="#fff" font-family="Arial,sans-serif" font-size="94" font-weight="900">RWANDA</text>
 <text x="80" y="372" fill="#e5f6ff" font-family="Arial,sans-serif" font-size="29" font-weight="700">Your Trusted Online Marketplace</text>
-<rect x="80" y="410" width="790" height="72" rx="36" fill="#ffd42a" filter="url(#sh)"/>
+<rect x="80" y="410" width="790" height="72" rx="36" fill="#f4c842" filter="url(#sh)"/>
 <path d="M410 426V466" stroke="#083a7b" stroke-width="3" opacity=".55"/><text x="450" y="457" fill="#083a7b" font-family="Arial,sans-serif" font-size="25" font-weight="900">BUY SMART • GROW TOGETHER</text>
 <text x="82" y="535" fill="#d8f1ff" font-family="Arial,sans-serif" font-size="21">Agriculture • Products • Services • Opportunities</text>
 <!-- farmer illustration -->
