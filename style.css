@@ -368,3 +368,12 @@ main > .brand-banner .banner-shop:focus-visible{
     font-size:10px!important;
   }
 }
+
+
+/* Agriculture partner links beside dashboard statistics */
+.agri-partners{display:flex;flex-wrap:wrap;gap:12px;margin:20px 0 24px}
+.agri-partner-btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-width:170px;padding:12px 20px;border-radius:9px;color:#fff!important;font-weight:800;text-decoration:none;box-shadow:0 6px 16px #102b4618;transition:transform .18s,filter .18s}
+.agri-partner-btn:hover{transform:translateY(-2px);filter:brightness(.94)}
+.tubura-btn{background:#198754}
+.rab-btn{background:#1769aa}
+@media(max-width:480px){.agri-partner-btn{flex:1 1 100%;min-width:0}}
