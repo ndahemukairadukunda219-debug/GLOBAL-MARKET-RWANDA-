@@ -377,3 +377,17 @@ main > .brand-banner .banner-shop:focus-visible{
 .tubura-btn{background:#198754}
 .rab-btn{background:#1769aa}
 @media(max-width:480px){.agri-partner-btn{flex:1 1 100%;min-width:0}}
+
+
+/* Private farmer challenge and training report */
+.farmer-challenge-home{width:min(1160px,90%);margin:35px auto;padding:28px;border-radius:16px;background:linear-gradient(120deg,#eaf4fb,#eff8f1);border:1px solid #dce8ef}
+.farmer-challenge-kicker{font-size:11px;font-weight:900;letter-spacing:1px;color:#16834a}
+.farmer-challenge-home h2{margin:8px 0;color:#102b4e}
+.farmer-challenge-home p{max-width:760px;color:#52677b}
+.farmer-challenge-link{display:inline-flex;margin-top:8px;padding:12px 18px;background:#1769aa;color:#fff!important;border-radius:8px}
+.farmer-challenge-form{margin:18px 0;padding:20px;background:#fff;border:1px solid #dce6ee;border-radius:14px;box-shadow:0 8px 25px #102b460b}
+.farmer-challenge-form form{display:grid;gap:9px}
+.farmer-challenge-form label{font-weight:750;color:#29445d}
+.farmer-challenge-form textarea{min-height:100px}
+.farmer-challenge-admin article{margin:10px 0;padding:16px;background:#fff;border:1px solid #dce6ee;border-left:5px solid #1769aa;border-radius:10px;overflow-wrap:anywhere}
+@media(max-width:650px){.farmer-challenge-home{padding:20px}.farmer-challenge-form{padding:14px}}
