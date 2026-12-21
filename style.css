@@ -307,3 +307,36 @@ input,select,textarea{border-color:#d8e2ec;border-radius:7px}
  #dashboard{padding:35px 5%}
  .stats{grid-template-columns:1fr 1fr}
 }
+
+
+/* GREEN LANDSCAPE BANNER — inset from both screen edges */
+main > .brand-banner{
+  width:min(94%, 1480px)!important;
+  max-width:1480px!important;
+  margin:24px auto 30px!important;
+  border-radius:20px!important;
+  overflow:hidden!important;
+  box-shadow:0 16px 38px rgba(8,65,37,.18)!important;
+}
+main > .brand-banner > img{
+  width:100%!important;
+  height:clamp(230px,37vw,500px)!important;
+  aspect-ratio:auto!important;
+  object-fit:cover!important;
+  object-position:center!important;
+  border-radius:20px!important;
+}
+.banner-shop{
+  left:25%!important;
+  top:68%!important;
+  background:#16834a!important;
+  border:2px solid #fff!important;
+  border-radius:9px!important;
+  box-shadow:0 7px 20px rgba(0,40,20,.3)!important;
+}
+.banner-shop:hover,.banner-shop:focus-visible{background:#0c6336!important}
+@media(max-width:650px){
+  main > .brand-banner{width:94%!important;margin:14px auto 22px!important;border-radius:13px!important}
+  main > .brand-banner > img{height:clamp(190px,55vw,285px)!important;border-radius:13px!important}
+  .banner-shop{left:25%!important;top:68%!important;padding:7px 10px!important;min-height:32px!important;font-size:10px!important}
+}
