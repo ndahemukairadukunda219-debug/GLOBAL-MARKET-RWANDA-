@@ -173,3 +173,27 @@ footer a:hover{color:#f0b63f!important}
  #account{padding:32px 5%}
  #account form{padding:20px}
 }
+
+
+/* TRUE FULL-BLEED HOMEPAGE BANNER: escape the centered main container */
+main > .brand-banner{
+  width:100vw!important;
+  max-width:none!important;
+  margin:0 0 32px calc(50% - 50vw)!important;
+  padding:0!important;
+  border-radius:0!important;
+  box-sizing:border-box!important;
+  overflow:hidden;
+}
+main > .brand-banner > img{
+  display:block;
+  width:100%!important;
+  max-width:none!important;
+  height:auto!important;
+  aspect-ratio:1600/620;
+  object-fit:cover!important;
+  border-radius:0!important;
+}
+@media(max-width:650px){
+  main > .brand-banner{margin:0 0 22px calc(50% - 50vw)!important}
+}
