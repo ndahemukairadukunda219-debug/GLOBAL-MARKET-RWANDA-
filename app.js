@@ -352,6 +352,7 @@ async function dashboard() {
         <form id="farmerChallengeForm" onsubmit="submitFarmerChallenge(event)">
           <label>Amazina yose</label><input name="full_name" value="${safe(currentUser.full_name || "")}" required maxlength="150">
           <label>Indangamuntu (NID)</label><input name="national_id" inputmode="numeric" autocomplete="off" minlength="16" maxlength="16" pattern="[0-9]{16}" placeholder="Imibare 16" required>
+          <label>Numero ya telefone</label><input name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="Urugero: 078xxxxxxx" required maxlength="20">
           <label>Akarere</label><input name="district" required maxlength="100">
           <label>Umurenge</label><input name="sector" required maxlength="100">
           <label>Akagari</label><input name="cell" required maxlength="100">
@@ -761,11 +762,13 @@ async function adminDashboard() {
         <article>
           <h4>${safe(f.full_name)} — ${safe(f.farmer_type === "cooperative" ? "Koperative" : "Umuhinzi ku giti cye")}</h4>
           <p><b>Indangamuntu:</b> ${safe(f.national_id)}</p>
+          <p><b>Telefone:</b> ${safe(f.phone || "-")}</p>
           <p><b>Aho atuye:</b> ${safe(f.district)}, Umurenge wa ${safe(f.sector)}, Akagari ka ${safe(f.cell)}, Umudugudu wa ${safe(f.village)}</p>
           ${f.cooperative_name ? `<p><b>Koperative:</b> ${safe(f.cooperative_name)}</p>` : ""}
           <p><b>Imbogamizi:</b> ${safe(f.challenges)}</p>
           <p><b>Amahugurwa:</b> ${f.needs_training ? safe(f.training_topics || "Yego") : "Ntayo akeneye ubu"}</p>
-          <small>${safe(f.created_at)}</small>
+          <small>${new Date(f.created_at).toLocaleString()}</small>
+          <button style="background:#dc2626;color:#fff;border:0;padding:8px 12px;border-radius:7px;margin-top:10px" onclick="deleteFarmerChallenge('${safe(f.id)}')">Siba imbogamizi</button>
         </article>`).join("") || "<p>Nta raporo y'abahinzi iraboneka.</p>"}
     </div>
 
@@ -871,6 +874,15 @@ async function deleteAccount(id) {
   const { error } = await db.rpc("admin_delete_user", { target_user_id: id });
   if (error) return alert("Gusiba konti byanze: " + error.message);
   alert("Konti n'amakuru yayo byasibwe neza.");
+  await adminDashboard();
+}
+
+async function deleteFarmerChallenge(id) {
+  if (currentUser?.role !== "admin") return alert("Admin gusa ni we wemerewe gusiba imbogamizi.");
+  if (!confirm("Urashaka gusiba iyi raporo burundu?")) return;
+  const { error } = await db.from("farmer_challenges").delete().eq("id", id);
+  if (error) return alert("Gusiba imbogamizi byanze: " + error.message);
+  alert("Imbogamizi yasibwe neza.");
   await adminDashboard();
 }
 
@@ -1080,6 +1092,7 @@ async function submitFarmerChallenge(event) {
     farmer_id: currentUser.id,
     full_name: String(values.get("full_name") || "").trim(),
     national_id: String(values.get("national_id") || "").trim(),
+    phone: String(values.get("phone") || "").trim(),
     district: String(values.get("district") || "").trim(),
     sector: String(values.get("sector") || "").trim(),
     cell: String(values.get("cell") || "").trim(),
