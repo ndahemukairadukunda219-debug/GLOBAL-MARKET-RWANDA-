@@ -103,3 +103,73 @@ footer{text-align:center;padding:30px 7%;background:var(--navy);color:white;font
 .market-filters button{white-space:nowrap;padding:13px 16px}
 @media(max-width:850px){.market-filters{grid-template-columns:1fr 1fr}.market-filters button{width:100%}}
 @media(max-width:520px){.market-filters{grid-template-columns:1fr}.market-filters button{width:100%}}
+
+
+/* PROFESSIONAL HOMEPAGE REFINEMENT — layout and visual polish only */
+:root{
+ --navy:#0b2545;
+ --blue:#1261a0;
+ --green:#16834a;
+ --paper:#f4f7fb;
+ --line:#e1e8f0;
+}
+body{background:#f6f8fb;color:#23384d}
+.topbar{background:#09233f;padding:9px 7%;font-size:12px}
+.site-header{background:rgba(255,255,255,.97);backdrop-filter:blur(12px);padding-top:12px;padding-bottom:12px}
+.site-header nav a{font-weight:750}
+.site-header nav .nav-cta{padding:11px 20px;border-radius:999px;background:#1261a0;box-shadow:0 5px 14px #1261a026}
+.brand-banner{margin-top:26px;margin-bottom:28px;border-radius:20px}
+.gmr-slider{width:86%;max-width:1440px;margin:0 auto 42px;border-radius:20px;box-shadow:0 18px 45px #102b461c}
+.gmr-slide img{filter:saturate(1.05)}
+.gmr-caption{padding:65px 34px 30px}
+.gmr-caption h2{font-size:clamp(24px,3vw,38px);font-weight:850;letter-spacing:-.7px}
+.gmr-caption p{font-size:15px;max-width:600px}
+.gmr-arrow{width:44px;height:44px;padding:0;display:grid;place-items:center;border:1px solid #ffffff70;backdrop-filter:blur(8px)}
+.gmr-info,.gmr-contact{max-width:1300px;margin:34px auto;padding:clamp(25px,4vw,48px);border:1px solid #e4ebf2;border-radius:20px;background:#fff;box-shadow:0 12px 35px #102b460a}
+.gmr-info h2,.gmr-contact h2,.intro>h2,#market>h2,#account>h2,#dashboard>h2{font-size:clamp(26px,3vw,36px);font-weight:850;letter-spacing:-.8px}
+.gmr-info h3{margin-top:25px;color:#1261a0;font-size:18px}
+.gmr-info p,.gmr-info li{color:#536779;line-height:1.85}
+.intro{padding-top:44px;padding-bottom:44px}
+.intro>h2,#market>h2{text-align:center}
+.intro>.cards{margin-top:25px}
+.cards article{border:1px solid #e4ebf2;border-radius:17px;box-shadow:0 8px 26px #102b460c;transition:transform .2s,box-shadow .2s}
+.cards article:hover,.product-card:hover{transform:translateY(-3px);box-shadow:0 14px 32px #102b4617}
+.cards article h3{margin:12px 0 8px}
+#market{max-width:1440px;margin:auto;padding-top:48px;padding-bottom:55px}
+#market>.muted,#marketResultCount{text-align:center}
+.market-filters{background:#fff;border:1px solid #e4ebf2;box-shadow:0 8px 25px #102b4608;border-radius:16px;padding:18px}
+.market-filters input,.market-filters select{min-height:48px}
+.market-filters button{min-height:48px;border-radius:9px;background:#1261a0}
+#products{margin-top:20px;gap:18px}
+.product-card{border:1px solid #e4ebf2;box-shadow:0 8px 25px #102b460b!important;transition:transform .2s,box-shadow .2s;overflow:hidden}
+.product-card img{background:#eef3f7}
+.product-card h3{font-size:18px;margin:13px 0 8px;color:#0b2545}
+.product-card p{font-size:13px;color:#536779;margin:7px 0}
+.product-card button{width:100%;border-radius:9px;background:#1261a0}
+.gmr-contact{background:linear-gradient(145deg,#fff,#f3f8fc)}
+.gmr-contact-item{border:1px solid #e7edf3;background:#fff}
+#account{max-width:1300px;margin:0 auto;padding-top:48px;padding-bottom:48px}
+#account>.split{gap:22px;margin-top:22px}
+#account form{border-radius:17px;border:1px solid #e3eaf1;box-shadow:0 10px 30px #102b460c;padding:26px}
+#account form h3{font-size:20px;color:#0b2545;margin:0 0 8px}
+#account form input,#account form select{min-height:48px}
+#account form button{border-radius:9px;background:#1261a0}
+footer{background:#09233f;padding:35px 7%;line-height:1.8}
+footer a:hover{color:#f0b63f!important}
+@media(max-width:850px){
+ .gmr-slider{width:90%}
+ .gmr-info,.gmr-contact{margin:24px 5%}
+}
+@media(max-width:650px){
+ .topbar{padding:8px 5%;gap:5px}
+ .site-header{background:#fff}
+ .gmr-slider{width:94%;margin-bottom:28px;border-radius:14px}
+ .gmr-caption{padding:45px 18px 25px}
+ .gmr-caption h2{font-size:23px}
+ .gmr-caption p{font-size:13px}
+ .gmr-info,.gmr-contact{margin:18px 5%;padding:23px 18px;border-radius:15px}
+ .intro{padding-top:30px;padding-bottom:30px}
+ #market{padding:32px 5%}
+ #account{padding:32px 5%}
+ #account form{padding:20px}
+}
