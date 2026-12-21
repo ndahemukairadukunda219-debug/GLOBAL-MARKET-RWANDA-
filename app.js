@@ -476,7 +476,7 @@ function listProducts() {
       <p>Igiciro: ${safe(item.price)} RWF / ${safe(item.price_unit || "kg")}</p>
       <p>Aho giherereye: ${safe(item.location)}</p>
       <p>${safe(item.description || "")}</p>
-      ${currentUser.role !== "farmer" ? `
+      ${["trader", "factory"].includes(currentUser.role) && item.farmer_id !== currentUser.id ? `
         <div style="margin-top:12px;display:grid;gap:8px">
           <label for="qty-${safe(item.id)}">Ingano ukeneye</label>
           <input type="number" min="0.01" step="any" id="qty-${safe(item.id)}" placeholder="Urugero: 500">
@@ -498,9 +498,19 @@ function listProducts() {
 }
 
 async function order(productId) {
-  const quantity = Number(document.getElementById("qty-" + productId).value);
-  const unit = document.getElementById("unit-" + productId).value;
-  const buyer_details = document.getElementById("details-" + productId).value.trim();
+  if (!currentUser || !["trader", "factory"].includes(currentUser.role)) {
+    return alert("Gutumiza ibicuruzwa byemerewe abacuruzi n'inganda gusa.");
+  }
+
+  const selectedProduct = products.find(item => String(item.id) === String(productId));
+  if (!selectedProduct) return alert("Iki gicuruzwa nticyabonetse. Ongera ufungure konti.");
+  if (selectedProduct.farmer_id === currentUser.id) {
+    return alert("Ntushobora gukora order ku gicuruzwa washyize ku isoko. Ushobora gutumiza ibicuruzwa by'abandi gusa.");
+  }
+
+  const quantity = Number(document.getElementById("qty-" + productId)?.value);
+  const unit = document.getElementById("unit-" + productId)?.value;
+  const buyer_details = document.getElementById("details-" + productId)?.value.trim();
 
   if (!Number.isFinite(quantity) || quantity <= 0) return alert("Andika ingano irenze zeru.");
   if (!unit) return alert("Hitamo igipimo cy'ingano.");
