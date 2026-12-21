@@ -215,8 +215,11 @@ for each row execute function public.gmr_protect_profile_role();
 revoke all on function public.gmr_protect_profile_role() from public, anon, authenticated;
 
 -- 6) Rebuild account deletion as an Admin-only operation.
+-- Drop the previous signature first so its old return type cannot block this migration.
 -- Related records are removed first, then the profile and Auth account.
-create or replace function public.admin_delete_user(target_user_id uuid)
+drop function if exists public.admin_delete_user(uuid);
+
+create function public.admin_delete_user(target_user_id uuid)
 returns void
 language plpgsql
 security definer
