@@ -1,6 +1,9 @@
 -- Publicly expose only the seller category for products, never profile contact details.
-create or replace function public.get_product_owner_roles(product_ids uuid[])
-returns table (product_id uuid, owner_role text)
+drop function if exists public.get_product_owner_roles(bigint[]);
+drop function if exists public.get_product_owner_roles(bigint[]);
+
+create or replace function public.get_product_owner_roles(product_ids bigint[])
+returns table (product_id bigint, owner_role text)
 language sql
 stable
 security definer
