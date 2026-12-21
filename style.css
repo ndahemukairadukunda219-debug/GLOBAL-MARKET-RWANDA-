@@ -490,3 +490,39 @@ footer{border-top:4px solid #16834a}
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}
 }
+
+
+/* MOBILE BANNER FIX: show the complete original banner without cropping */
+@media(max-width:650px){
+  main > .brand-banner{
+    width:94%!important;
+    max-width:1480px!important;
+    height:auto!important;
+    margin:14px auto 22px!important;
+    overflow:visible!important;
+    border-radius:12px!important;
+    background:#08763c!important;
+  }
+  main > .brand-banner > img{
+    display:block!important;
+    width:100%!important;
+    height:auto!important;
+    min-height:0!important;
+    max-height:none!important;
+    aspect-ratio:1600 / 620!important;
+    object-fit:contain!important;
+    object-position:center!important;
+    border-radius:12px!important;
+  }
+  main > .brand-banner .banner-shop{
+    left:61%!important;
+    top:50%!important;
+    transform:translate(-50%,-50%)!important;
+    padding:6px 10px!important;
+    min-height:29px!important;
+    font-size:clamp(9px,2.5vw,12px)!important;
+    gap:5px!important;
+    border-width:1px!important;
+    white-space:nowrap!important;
+  }
+}
