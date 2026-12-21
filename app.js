@@ -85,8 +85,11 @@ async function register() {
   const roleMap = { umuhinzi: "farmer", umucuruzi: "trader", uruganda: "factory" };
   const role = roleMap[String(values.get("role") || "")];
 
-  if (!name || !email || !password || !role) {
-    return alert("Uzuza amazina, email, ijambo ry'ibanga n'ubwoko bwa konti.");
+  if (!name || !phone || !email || !password || !role) {
+    return alert("Uzuza amazina, numero ya telefone, email, ijambo ry'ibanga n'ubwoko bwa konti.");
+  }
+  if (!/^[0-9+()\s-]{9,20}$/.test(phone)) {
+    return alert("Andika numero ya telefone yemewe (nibura imibare 9).");
   }
   if (password.length < 6) {
     return alert("Ijambo ry'ibanga rigomba kugira nibura inyuguti 6.");
@@ -99,13 +102,13 @@ async function register() {
     const { data, error } = await db.auth.signUp({
       email,
       password,
-      options: { data: { full_name: name, phone: phone || '', role } }
+      options: { data: { full_name: name, phone, role } }
     });
     if (error) throw error;
 
     if (data.user && data.session) {
       const { error: profileError } = await db.from("profiles").upsert({
-        id: data.user.id, full_name: name, phone: phone || '', email, role
+        id: data.user.id, full_name: name, phone, email, role
       }, { onConflict: "id" });
       if (profileError) throw profileError;
       alert("Kwiyandikisha byagenze neza. Konti yawe yarafunguwe.");
