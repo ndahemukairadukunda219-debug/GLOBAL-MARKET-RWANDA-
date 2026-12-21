@@ -1,5 +1,7 @@
 -- Publicly expose only the seller category for products, never profile contact details.
-drop function if exists public.get_product_owner_roles(bigint[]);
+-- products.id is BIGINT in this project.
+
+drop function if exists public.get_product_owner_roles(uuid[]);
 drop function if exists public.get_product_owner_roles(bigint[]);
 
 create or replace function public.get_product_owner_roles(product_ids bigint[])
@@ -16,5 +18,5 @@ as $$
     and pr.role in ('farmer', 'trader', 'factory');
 $$;
 
-revoke all on function public.get_product_owner_roles(uuid[]) from public;
-grant execute on function public.get_product_owner_roles(uuid[]) to anon, authenticated;
+revoke all on function public.get_product_owner_roles(bigint[]) from public;
+grant execute on function public.get_product_owner_roles(bigint[]) to anon, authenticated;
