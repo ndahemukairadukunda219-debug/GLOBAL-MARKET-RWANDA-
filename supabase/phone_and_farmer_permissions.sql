@@ -88,4 +88,14 @@ for each row execute function public.gmr_guard_market_mutations();
 
 revoke all on function public.gmr_guard_market_mutations() from public, anon, authenticated;
 
+-- Ensure an explicit Admin-only DELETE policy exists for seed requests.
+alter table public.seed_requests enable row level security;
+grant delete on public.seed_requests to authenticated;
+drop policy if exists "gmr_admin_delete_seed_requests" on public.seed_requests;
+create policy "gmr_admin_delete_seed_requests"
+on public.seed_requests
+for delete
+to authenticated
+using (public.gmr_is_admin());
+
 commit;
