@@ -19,20 +19,72 @@
 <link rel="stylesheet" href="/style.css?v=20261221-new-template-1">
 
 <style>
-/* HOME VIDEO SHOWCASE */
-.gmr-video-section{width:86%;max-width:1440px;margin:20px auto 42px}
-.gmr-video-heading{text-align:center;max-width:760px;margin:0 auto 24px}
-.gmr-video-kicker{font-size:11px;font-weight:900;letter-spacing:1.8px;color:#16834a}
-.gmr-video-heading h2{margin:9px 0;color:#0b2545}
-.gmr-video-heading p{margin:0;color:#647789}
-.gmr-video-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
-.gmr-video-card{min-width:0;padding:14px;border:1px solid #e1e8f0;border-radius:16px;background:#fff;box-shadow:0 12px 32px #102b4610}
-.gmr-video-frame{position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;border-radius:10px;background:#102b45}
-.gmr-video-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
-.gmr-video-card h3{margin:14px 2px 5px;color:#1261a0;font-size:18px}
-.gmr-video-card p{margin:0 2px 4px;color:#647789;font-size:13px;line-height:1.6}
-@media(max-width:850px){.gmr-video-grid{grid-template-columns:1fr 1fr}}
-@media(max-width:600px){.gmr-video-section{width:92%;margin:18px auto 30px}.gmr-video-grid{grid-template-columns:1fr}.gmr-video-heading h2{font-size:25px}}
+/* HOME PHOTO SLIDESHOW */
+.gmr-slider {
+  position: relative;
+  width: 100%;
+  min-height: 390px;
+  overflow: hidden;
+  border-radius: 18px;
+  background: #173c2b;
+  margin-top: 20px;
+}
+.gmr-slide {
+  display: none;
+  position: relative;
+  width: 100%;
+  height: 390px;
+}
+.gmr-slide.active {
+  display: block;
+}
+.gmr-slide img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.gmr-caption {
+  position: absolute;
+  inset: auto 0 0;
+  padding: 35px 22px 25px;
+  color: white;
+  background: linear-gradient(transparent,rgba(0,0,0,.85));
+}
+.gmr-caption h2 {
+  color: white;
+  margin-bottom: 8px;
+}
+.gmr-caption p {
+  color: white;
+}
+.gmr-arrow {
+  position: absolute;
+  top: 45%;
+  border: 0;
+  border-radius: 50%;
+  padding: 12px 17px;
+  color: white;
+  background: rgba(0,0,0,.55);
+  cursor: pointer;
+  font-size: 20px;
+}
+.gmr-prev { left: 12px; }
+.gmr-next { right: 12px; }
+.gmr-dots {
+  position: absolute;
+  bottom: 12px;
+  right: 20px;
+  display: flex;
+  gap: 7px;
+}
+.gmr-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #bbb;
+}
+.gmr-dot.active { background: white; }
+
 .gmr-info {
   padding: 35px 18px;
   margin: 25px 0;
@@ -84,44 +136,68 @@
 <!-- HOME PAGE -->
 <section id="home" class="brand-banner"><img src="/banner.svg?v=20261221-cta-above-title" alt="GLOBAL MARKET RWANDA – Your Trusted Online Marketplace"><a class="banner-shop" href="#market" aria-label="Reba ibicuruzwa biri ku isoko">Reba ku isoko <span aria-hidden="true">→</span></a></section>
 
-<!-- VIDEO SHOWCASE: FARMERS, MARKETS AND INDUSTRY -->
-<section class="gmr-video-section" aria-label="Videwo z'ubuhinzi, amasoko n'inganda">
-  <div class="gmr-video-heading">
-    <span class="gmr-video-kicker">GLOBAL MARKET RWANDA</span>
-    <h2>Ubuhinzi, amasoko n'inganda mu Rwanda</h2>
-    <p>Reba ibikorwa by'abahinzi, abacuruzi n'inganda bituma umusaruro ugera ku isoko.</p>
-  </div>
-  <div class="gmr-video-grid">
-    <article class="gmr-video-card">
-      <div class="gmr-video-frame">
-        <iframe src="https://www.youtube-nocookie.com/embed/BiFxKwF2n_Y?rel=0&modestbranding=1"
-          title="Ubuhinzi mu Rwanda - FAO" loading="lazy"
-          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-          referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+<!-- PHOTO SLIDESHOW -->
+<section aria-label="Amafoto y'u Rwanda">
+  <div class="gmr-slider">
+
+    <div class="gmr-slide active">
+      <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Kigali%20Convention%20Centre.jpg"
+           alt="Kigali Convention Centre">
+      <div class="gmr-caption">
+        <h2>Kigali Convention Centre</h2>
+        <p>U Rwanda, iterambere n'amahirwe y'ubucuruzi.</p>
       </div>
-      <h3>Abahinzi n'ubuhinzi</h3>
-      <p>Abahinzi bakora kugira ngo bongere umusaruro.</p>
-    </article>
-    <article class="gmr-video-card">
-      <div class="gmr-video-frame">
-        <iframe src="https://www.youtube-nocookie.com/embed/Qo25P18aO0I?rel=0&modestbranding=1"
-          title="Isoko rya Kimironko i Kigali" loading="lazy"
-          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-          referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    </div>
+
+    <div class="gmr-slide">
+      <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Cassava%20production%20around%20Kigali-Rwanda.jpg"
+           alt="Ubuhinzi bw'imyumbati mu Rwanda">
+      <div class="gmr-caption">
+        <h2>Ubuhinzi bw'u Rwanda</h2>
+        <p>Dushyigikire abahinzi n'umusaruro wabo.</p>
       </div>
-      <h3>Abantu bari mu isoko</h3>
-      <p>Abacuruzi n'abaguzi bahahirana mu isoko ryo mu Rwanda.</p>
-    </article>
-    <article class="gmr-video-card">
-      <div class="gmr-video-frame">
-        <iframe src="https://www.youtube-nocookie.com/embed/ETxBn8qNhzg?rel=0&modestbranding=1"
-          title="Gutunganya ikawa mu Rwanda" loading="lazy"
-          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-          referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    </div>
+
+    <div class="gmr-slide">
+      <img src="https://images.unsplash.com/photo-1500384308090-c894fdcc538d"
+           alt="Imirima n'ubuhinzi">
+      <div class="gmr-caption">
+        <h2>Ubuhinzi butanga amahirwe</h2>
+        <p>Guhuza abahinzi n'amasoko.</p>
       </div>
-      <h3>Inganda zitunganya umusaruro</h3>
-      <p>Uko ikawa yo mu Rwanda itunganywa mbere yo kugera ku baguzi.</p>
-    </article>
+    </div>
+
+    <div class="gmr-slide">
+      <img src="https://images.unsplash.com/photo-1542838132-92c53300491e"
+           alt="Imboga n'imbuto ku isoko">
+      <div class="gmr-caption">
+        <h2>Umusaruro ku isoko</h2>
+        <p>Kwamamaza no kugurisha umusaruro byoroshye.</p>
+      </div>
+    </div>
+
+    <div class="gmr-slide">
+      <img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8"
+           alt="Ubucuruzi n'iterambere">
+      <div class="gmr-caption">
+        <h2>Ubucuruzi n'iterambere</h2>
+        <p>Duteze imbere ubukungu bw'u Rwanda.</p>
+      </div>
+    </div>
+
+    <div class="gmr-slide">
+      <img src="https://images.unsplash.com/photo-1516937941344-00b4e0337589"
+           alt="Inganda n'ibikorwa by'ubukungu">
+      <div class="gmr-caption">
+        <h2>Inganda n'ubukungu</h2>
+        <p>U Rwanda rwacu, amahirwe yacu.</p>
+      </div>
+    </div>
+
+    <button type="button" class="gmr-arrow gmr-prev" aria-label="Ifoto ibanza">&#10094;</button>
+    <button type="button" class="gmr-arrow gmr-next" aria-label="Ifoto ikurikira">&#10095;</button>
+    <div class="gmr-dots" id="gmrDots"></div>
+
   </div>
 </section>
 
@@ -319,6 +395,84 @@
   <p>Connecting Farmers to Markets. Growing Rwanda's Economy.</p>
   <p><a href="/privacy-policy.html" style="color:#fff;text-decoration:underline">Politiki y'Ibanga (Privacy Policy)</a></p>
 </footer>
+
+<!-- SLIDESHOW SCRIPT -->
+<script>
+(function () {
+  const slides = document.querySelectorAll(".gmr-slide");
+  const dotsBox = document.getElementById("gmrDots");
+  const previous = document.querySelector(".gmr-prev");
+  const next = document.querySelector(".gmr-next");
+
+  if (!slides.length || !dotsBox || !previous || !next) return;
+
+  let current = 0;
+  let timer;
+
+  slides.forEach(function (_, index) {
+    const dot = document.createElement("span");
+    dot.className = "gmr-dot";
+    dot.addEventListener("click", function () {
+      showSlide(index);
+      restartTimer();
+    });
+    dotsBox.appendChild(dot);
+  });
+
+  const dots = dotsBox.querySelectorAll(".gmr-dot");
+
+  function showSlide(index) {
+    slides[current].classList.remove("active");
+    dots[current].classList.remove("active");
+
+    current = (index + slides.length) % slides.length;
+
+    slides[current].classList.add("active");
+    dots[current].classList.add("active");
+  }
+
+  function restartTimer() {
+    clearInterval(timer);
+    timer = setInterval(function () {
+      showSlide(current + 1);
+    }, 5000);
+  }
+
+  previous.addEventListener("click", function () {
+    showSlide(current - 1);
+    restartTimer();
+  });
+
+  next.addEventListener("click", function () {
+    showSlide(current + 1);
+    restartTimer();
+  });
+
+  showSlide(0);
+  restartTimer();
+})();
+</script>
+
+<script>
+(function () {
+  const toggle = document.getElementById("menuToggle");
+  const navigation = document.getElementById("mainNavigation");
+  if (!toggle || !navigation) return;
+  toggle.addEventListener("click", function () {
+    const isOpen = navigation.classList.toggle("menu-open");
+    toggle.setAttribute("aria-expanded", String(isOpen));
+    toggle.setAttribute("aria-label", isOpen ? "Funga menu" : "Fungura menu");
+  });
+  navigation.querySelectorAll("a").forEach(function (link) {
+    link.addEventListener("click", function () {
+      navigation.classList.remove("menu-open");
+      toggle.setAttribute("aria-expanded", "false");
+      toggle.setAttribute("aria-label", "Fungura menu");
+    });
+  });
+})();
+</script>
+<script src="/app.js?v=20261221-separate-auth-1"></script>
 
 </body>
 </html>
