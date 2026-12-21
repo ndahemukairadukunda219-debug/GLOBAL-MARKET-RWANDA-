@@ -61,72 +61,86 @@ function layout() {
 
 function showLogin() {
   layout();
-
-  document.getElementById("account").innerHTML = "";
-  document.getElementById("content").innerHTML = "";
-
-  document.getElementById("account").innerHTML = `
-    <div style="background:white;padding:20px;border-radius:12px">
-      <h2>Iyandikishe cyangwa winjire</h2>
-      <input id="name" placeholder="Amazina yawe">
-      <input id="phone" type="tel" placeholder="Nimero ya telefone">
-      <input id="email" type="email" placeholder="Email">
-      <input id="password" type="password" placeholder="Ijambo ry'ibanga">
-      <select id="role">
-        <option value="farmer">Umuhinzi</option>
-        <option value="trader">Umucuruzi</option>
-        <option value="factory">Uruganda</option>
-      </select>
-      <button onclick="register()">Iyandikishe</button>
-      <button onclick="signin()">Injira</button>
-    </div>`;
+  const account = document.getElementById("account");
+  const content = document.getElementById("content");
+  if (account) account.style.display = "";
+  if (content) content.innerHTML = "";
+  const workspace = document.getElementById("workspace");
+  if (workspace) workspace.classList.add("hidden");
+  const dashboard = document.getElementById("dashboard");
+  if (dashboard) dashboard.style.display = "";
+  document.getElementById("register")?.reset();
+  document.getElementById("login")?.reset();
 }
 
 async function register() {
-  const name = document.getElementById("name").value.trim();
-  const phone = document.getElementById("phone").value.trim();
-  const email = document.getElementById("email").value.trim().toLowerCase();
-  const password = document.getElementById("password").value;
-  const role = document.getElementById("role").value;
+  const form = document.getElementById("register");
+  if (!form) return alert("Form yo kwiyandikisha ntibonetse.");
+  const values = new FormData(form);
+  const name = String(values.get("name") || "").trim();
+  const phone = String(values.get("phone") || "").trim();
+  const email = String(values.get("email") || "").trim().toLowerCase();
+  const password = String(values.get("password") || "");
+  const roleMap = { umuhinzi: "farmer", umucuruzi: "trader", uruganda: "factory" };
+  const role = roleMap[String(values.get("role") || "")];
 
-  if (!name || !phone || !email || !password) {
-    return alert("Uzuza imyanya yose.");
+  if (!name || !phone || !email || !password || !role) {
+    return alert("Uzuza amakuru yose yo kwiyandikisha.");
   }
-
   if (password.length < 6) {
     return alert("Ijambo ry'ibanga rigomba kugira nibura inyuguti 6.");
   }
 
-  if (!["farmer", "trader", "factory"].includes(role)) {
-    return alert("Role wahisemo ntiyemewe.");
-  }
+  const button = form.querySelector('button[type="submit"],button:not([type])');
+  if (button) { button.disabled = true; button.textContent = "Turimo gukora konti..."; }
 
-  const { data, error } = await db.auth.signUp({ email, password });
-
-  if (error) return alert("Kwiyandikisha byanze: " + error.message);
-
-  if (data.user && data.session) {
-    const { error: profileError } = await db.from("profiles").upsert({
-      id: data.user.id,
-      full_name: name,
-      phone,
+  try {
+    const { data, error } = await db.auth.signUp({
       email,
-      role
+      password,
+      options: { data: { full_name: name, phone, role } }
     });
+    if (error) throw error;
 
-    if (profileError) {
-      return alert("Profile yanze kubikwa: " + profileError.message);
+    if (data.user && data.session) {
+      const { error: profileError } = await db.from("profiles").upsert({
+        id: data.user.id, full_name: name, phone, email, role
+      }, { onConflict: "id" });
+      if (profileError) throw profileError;
+      alert("Kwiyandikisha byagenze neza. Konti yawe yarafunguwe.");
+      await loadUser();
+    } else {
+      alert("Konti yakozwe. Reba email yawe wemeze konti, hanyuma ukoreshe form ya Injira.");
+      form.reset();
+      document.getElementById("login")?.querySelector('[name="email"]')?.focus();
     }
-
-    alert("Konti yakozwe neza. Injira.");
-    await db.auth.signOut();
-    showLogin();
-  } else {
-    alert("Konti yakozwe. Banza wemeze email yawe. Nyuma yaho injira.");
-    showLogin();
+  } catch (err) {
+    alert("Kwiyandikisha byanze: " + (err.message || "Gerageza nanone."));
+  } finally {
+    if (button) { button.disabled = false; button.textContent = "Fungura konti"; }
   }
 }
 
+async function signin() {
+  const form = document.getElementById("login");
+  if (!form) return alert("Form yo kwinjira ntibonetse.");
+  const values = new FormData(form);
+  const email = String(values.get("email") || "").trim().toLowerCase();
+  const password = String(values.get("password") || "");
+  if (!email || !password) return alert("Shyiramo email na password.");
+
+  const button = form.querySelector('button[type="submit"],button:not([type])');
+  if (button) { button.disabled = true; button.textContent = "Turimo kukwinjiza..."; }
+  try {
+    const { error } = await db.auth.signInWithPassword({ email, password });
+    if (error) throw error;
+    await loadUser();
+  } catch (err) {
+    alert("Kwinjira byanze: " + (err.message || "Reba email na password."));
+  } finally {
+    if (button) { button.disabled = false; button.textContent = "Injira"; }
+  }
+}
 async function signin() {
   try {
     const email = document.getElementById("email").value.trim().toLowerCase();
@@ -203,6 +217,17 @@ async function loadPublicProducts() {
 }
 
 document.addEventListener("DOMContentLoaded", () => {
+  const registerForm = document.getElementById("register");
+  if (registerForm) registerForm.addEventListener("submit", event => {
+    event.preventDefault();
+    register();
+  });
+  const loginForm = document.getElementById("login");
+  if (loginForm) loginForm.addEventListener("submit", event => {
+    event.preventDefault();
+    signin();
+  });
+
   ["marketSearch", "marketLocation", "marketCategory", "marketSort"].forEach(id => {
     const control = document.getElementById(id);
     if (control) control.addEventListener("input", renderPublicProducts);
