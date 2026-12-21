@@ -170,7 +170,7 @@ function renderPublicProducts() {
         ? `<img src="${safe(item.image_urls[0])}" alt="${safe(item.name)}" loading="lazy" style="width:100%;height:190px;object-fit:cover;border-radius:10px">`
         : ""}
       <h3>${safe(item.name)}</h3>
-      <p><strong>Icyiciro:</strong> ${safe(item.category || "Ibindi bicuruzwa")}</p>
+      <p><strong>Uwashyizeho:</strong> ${safe(({ farmer: "Umuhinzi", trader: "Umucuruzi", factory: "Uruganda" })[item.owner_role] || "Ntibizwi")}</p>\n      <p><strong>Icyiciro:</strong> ${safe(item.category || "Ibindi bicuruzwa")}</p>
       <p><strong>Ingano:</strong> ${safe(item.quantity)} ${safe(item.unit)}</p>
       <p><strong>Igiciro:</strong> ${safe(item.price)} RWF / ${safe(item.price_unit || "kg")}</p>
       <p><strong>Aho giherereye:</strong> ${safe(item.location)}</p>
@@ -187,7 +187,7 @@ async function loadPublicProducts() {
   container.innerHTML = "<p>Turimo gushaka umusaruro uri ku isoko...</p>";
 
   const { data, error } = await db.from("products")
-    .select("id,name,category,quantity,unit,price,price_unit,location,description,image_urls,created_at")
+    .select("id,farmer_id,name,category,quantity,unit,price,price_unit,location,description,image_urls,created_at")
     .order("created_at", { ascending: false });
 
   if (error) {
@@ -197,6 +197,14 @@ async function loadPublicProducts() {
   }
 
   publicProducts = data || [];
+  if (publicProducts.length) {
+    const { data: owners, error: ownerError } = await db.rpc("get_product_owner_roles", {
+      product_ids: publicProducts.map(item => item.id)
+    });
+    if (ownerError) console.error("Product owner roles:", ownerError.message);
+    const roleByProduct = new Map((owners || []).map(row => [String(row.product_id), row.owner_role]));
+    publicProducts = publicProducts.map(item => ({ ...item, owner_role: roleByProduct.get(String(item.id)) || null }));
+  }
   renderPublicProducts();
 }
 
@@ -288,6 +296,14 @@ async function dashboard() {
   if (error) return alert("Ntibishobotse kubona ibicuruzwa: " + error.message);
 
   products = data || [];
+  if (products.length) {
+    const { data: owners, error: ownerError } = await db.rpc("get_product_owner_roles", {
+      product_ids: products.map(item => item.id)
+    });
+    if (ownerError) console.error("Product owner roles:", ownerError.message);
+    const roleByProduct = new Map((owners || []).map(row => [String(row.product_id), row.owner_role]));
+    products = products.map(item => ({ ...item, owner_role: roleByProduct.get(String(item.id)) || null }));
+  }
 
   let html = `<h2>Ibikorwa</h2>`;
 
@@ -471,7 +487,7 @@ function listProducts() {
         ? `<img src="${safe(item.image_urls[0])}" style="width:100%;height:200px;object-fit:cover">`
         : "<p>Nta foto ihari</p>"}
       <h3>${safe(item.name)}</h3>
-      <p>Icyiciro: ${safe(item.category || "Ibindi bicuruzwa")}</p>
+      <p><strong>Uwashyizeho:</strong> ${safe(({ farmer: "Umuhinzi", trader: "Umucuruzi", factory: "Uruganda" })[item.owner_role] || "Ntibizwi")}</p>\n      <p>Icyiciro: ${safe(item.category || "Ibindi bicuruzwa")}</p>
       <p>Ingano: ${safe(item.quantity)} ${safe(item.unit)}</p>
       <p>Igiciro: ${safe(item.price)} RWF / ${safe(item.price_unit || "kg")}</p>
       <p>Aho giherereye: ${safe(item.location)}</p>
