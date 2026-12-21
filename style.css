@@ -197,3 +197,113 @@ main > .brand-banner > img{
 @media(max-width:650px){
   main > .brand-banner{margin:0 0 22px calc(50% - 50vw)!important}
 }
+
+
+/* GLOBAL MARKET RWANDA — NEW HOMEPAGE THEME (visual-only, existing app logic preserved) */
+:root{
+  --navy:#102b4e;
+  --blue:#1769aa;
+  --green:#198754;
+  --gold:#efb83f;
+  --ink:#203449;
+  --muted:#647789;
+  --paper:#f5f8fc;
+  --line:#e2eaf2;
+}
+html{scroll-padding-top:100px}
+body{background:#f5f8fc;color:#203449;font-family:Inter,"Segoe UI",Arial,sans-serif}
+.topbar{min-height:38px;padding:8px clamp(16px,5vw,76px);background:#0c2340;font-size:12px}
+.site-header{min-height:82px;padding:12px clamp(16px,5vw,76px);background:#fff;border-bottom:1px solid #e5edf4;box-shadow:0 6px 22px #102b4610}
+.site-header .brand img{width:min(340px,36vw);max-height:68px}
+.site-header nav{gap:clamp(12px,2vw,27px)}
+.site-header nav a{font-size:13px;color:#29445d}
+.site-header nav a:hover{color:#16834a}
+.site-header nav .nav-cta{padding:12px 21px;background:#1769aa;border-radius:7px}
+main{width:100%;max-width:none;margin:0 auto}
+main>.brand-banner{position:relative;width:100vw!important;max-width:none!important;margin:0 0 0 calc(50% - 50vw)!important;padding:0!important;border-radius:0!important;overflow:hidden;box-shadow:none}
+main>.brand-banner>img{width:100%!important;height:clamp(230px,38vw,510px)!important;max-width:none!important;aspect-ratio:auto!important;object-fit:cover!important;object-position:center!important}
+.banner-shop{left:61%;top:55%;padding:13px 25px;min-height:49px;background:#16834a;border:2px solid #fff;border-radius:7px;font-size:clamp(12px,1.2vw,17px);box-shadow:0 8px 25px #071d3a55}
+.banner-shop:hover,.banner-shop:focus-visible{background:#0d6639}
+main>section[aria-label="Amafoto y'u Rwanda"]{width:100%;margin:0 0 36px}
+.gmr-slider{width:100%;max-width:none;min-height:clamp(280px,37vw,470px);height:clamp(280px,37vw,470px);margin:0;border-radius:0;box-shadow:none;background:#102b4e}
+.gmr-slide{height:100%;min-height:100%}
+.gmr-slide img{height:100%;object-fit:cover}
+.gmr-caption{padding:100px clamp(24px,8vw,125px) 48px;background:linear-gradient(90deg,#071d3ad9 0%,#071d3a70 55%,transparent 100%)}
+.gmr-caption h2{max-width:720px;font-size:clamp(27px,4vw,48px);line-height:1.1;color:#fff}
+.gmr-caption p{max-width:620px;font-size:clamp(14px,1.5vw,18px);color:#fff}
+.gmr-arrow{top:48%;width:46px;height:46px;padding:0;display:grid;place-items:center;background:#0c2340aa;border:1px solid #ffffff70}
+.gmr-prev{left:24px}.gmr-next{right:24px}
+.gmr-dots{right:clamp(22px,7vw,100px);bottom:20px}
+.gmr-dot{width:9px;height:9px}
+.gmr-info,.gmr-contact{width:min(1160px,90%);max-width:1160px;margin:42px auto;padding:clamp(25px,4vw,54px);border:1px solid #e2eaf2;border-radius:15px;background:#fff;box-shadow:0 12px 35px #102b460a}
+.gmr-info h2,.gmr-contact h2,.intro>h2,#market>h2,#account>h2,#dashboard>h2{font-size:clamp(27px,3vw,37px);font-weight:850;letter-spacing:-.8px}
+.gmr-info h3{margin-top:24px;color:#1769aa}
+.gmr-info p,.gmr-info li{color:#52677b;line-height:1.85}
+.intro{padding:55px clamp(18px,7vw,110px);background:#edf4fa}
+.intro>h2,#market>h2{text-align:center}
+.intro>.cards{max-width:1200px;margin:28px auto 0}
+.cards{gap:20px}
+.cards article,.product,.split form{border:1px solid #e2eaf2;border-radius:13px;background:#fff;box-shadow:0 8px 24px #102b460b}
+.cards article{padding:28px;font-size:27px}
+.cards article h3{margin:13px 0 8px;color:#1769aa;font-size:19px}
+.cards article p{font-size:14px;line-height:1.75;color:#617487}
+#market{width:min(1280px,100%);max-width:1280px;margin:0 auto;padding:58px 24px 65px}
+#market>.muted,#marketResultCount{text-align:center}
+.market-filters{grid-template-columns:2fr 1.35fr 1.25fr 1.35fr auto;gap:10px;margin:25px 0 12px;padding:17px;background:#fff;border:1px solid #e2eaf2;border-radius:12px;box-shadow:0 8px 24px #102b4608}
+.market-filters input,.market-filters select{min-height:47px}
+.market-filters button{min-height:47px;border-radius:7px;background:#1769aa}
+#products{margin-top:22px;gap:20px}
+.product-card{overflow:hidden;border:1px solid #e2eaf2;border-radius:13px;background:#fff;box-shadow:0 8px 24px #102b460c!important;transition:transform .2s,box-shadow .2s}
+.product-card:hover{transform:translateY(-4px);box-shadow:0 16px 32px #102b461a!important}
+.product-card img{background:#edf2f7}
+.product-card h3{color:#102b4e;font-size:18px}
+.product-card p{color:#5b7084;font-size:13px}
+.product-card button{width:100%;border-radius:7px;background:#1769aa}
+.gmr-contact{background:#fff}
+.gmr-contact-item{padding:17px 19px;margin:13px 0;border:1px solid #e4ebf2;border-radius:9px;background:#f7fafd}
+.gmr-contact-item a{color:#1769aa}
+#account{width:min(1160px,100%);max-width:1160px;margin:0 auto;padding:55px 24px}
+#account>.split{margin-top:24px;gap:22px}
+#account form{padding:28px;border-radius:13px;border:1px solid #e2eaf2;box-shadow:0 10px 28px #102b460c}
+#account form h3{margin:0 0 8px;color:#102b4e;font-size:21px}
+#account form input,#account form select{min-height:48px}
+#account form button{background:#1769aa;border-radius:7px}
+#dashboard{width:min(1160px,100%);margin:0 auto;padding:45px 24px}
+footer{margin-top:20px;padding:38px 7%;background:#0c2340;color:#fff}
+footer p{color:#c7d6e4}
+button{border-radius:7px}
+input,select,textarea{border-color:#d8e2ec;border-radius:7px}
+:focus-visible{outline:3px solid #efb83f;outline-offset:2px}
+@media(max-width:850px){
+ .site-header{padding:12px 4%}
+ .site-header nav{gap:12px}
+ .market-filters{grid-template-columns:1fr 1fr}
+ .market-filters button{width:100%}
+ .gmr-caption{padding:75px 7% 42px}
+}
+@media(max-width:650px){
+ .topbar{padding:8px 4%;font-size:10px}
+ .site-header{padding:10px 4%}
+ .site-header .brand img{width:min(270px,70vw);max-height:58px}
+ .site-header nav#mainNavigation{background:#fff}
+ main>.brand-banner{margin-bottom:0!important}
+ main>.brand-banner>img{height:clamp(190px,52vw,290px)!important;object-fit:cover!important}
+ .banner-shop{left:61%;top:55%;padding:7px 12px;min-height:33px;border-width:1px;font-size:10px;gap:5px}
+ main>section[aria-label="Amafoto y'u Rwanda"]{margin-bottom:20px}
+ .gmr-slider{height:300px;min-height:300px}
+ .gmr-caption{padding:60px 48px 35px 22px;background:linear-gradient(90deg,#071d3ae6,#071d3a55)}
+ .gmr-caption h2{font-size:25px}
+ .gmr-caption p{font-size:13px}
+ .gmr-arrow{width:35px;height:35px}
+ .gmr-prev{left:10px}.gmr-next{right:10px}
+ .gmr-info,.gmr-contact{width:90%;margin:22px auto;padding:23px 18px}
+ .intro{padding:35px 5%}
+ .cards{grid-template-columns:1fr}
+ #market{padding:38px 5%}
+ .market-filters{grid-template-columns:1fr;padding:13px}
+ #account{padding:38px 5%}
+ #account>.split,.split{grid-template-columns:1fr}
+ #account form{padding:20px}
+ #dashboard{padding:35px 5%}
+ .stats{grid-template-columns:1fr 1fr}
+}
