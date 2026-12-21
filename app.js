@@ -348,41 +348,31 @@ async function dashboard() {
     html += `
       <section class="farmer-challenge-form">
         <h3>Raporo y'imbogamizi n'ibikenewe mu mahugurwa</h3>
-        <p>Amakuru wohereje asomwa n'ubuyobozi (Admin) gusa. Tanga amakuru nyayo kandi ntushyiremo amakuru y'ibanga atari ngombwa.</p>
+        <p>Amakuru wohereje asomwa n'ubuyobozi (Admin) gusa.</p>
         <form id="farmerChallengeForm" onsubmit="submitFarmerChallenge(event)">
-          <label>Amazina yose</label>
-          <input name="full_name" value="${safe(currentUser.full_name || "")}" required maxlength="150">
-          <label>Indangamuntu (NID)</label>
-          <input name="national_id" inputmode="numeric" autocomplete="off" minlength="16" maxlength="16" pattern="[0-9]{16}" placeholder="Imibare 16" required>
+          <label>Amazina yose</label><input name="full_name" value="${safe(currentUser.full_name || "")}" required maxlength="150">
+          <label>Indangamuntu (NID)</label><input name="national_id" inputmode="numeric" autocomplete="off" minlength="16" maxlength="16" pattern="[0-9]{16}" placeholder="Imibare 16" required>
           <label>Akarere</label><input name="district" required maxlength="100">
           <label>Umurenge</label><input name="sector" required maxlength="100">
           <label>Akagari</label><input name="cell" required maxlength="100">
           <label>Umudugudu</label><input name="village" required maxlength="100">
           <label>Uri umuhinzi ku giti cyawe cyangwa muri koperative?</label>
-          <select name="farmer_type" required>
-            <option value="">Hitamo</option>
-            <option value="individual">Ndi umuhinzi ku giti cyanjye</option>
-            <option value="cooperative">Ndi muri koperative</option>
+          <select name="farmer_type" required onchange="toggleFarmerChallengeFields()">
+            <option value="">Hitamo</option><option value="individual">Ndi umuhinzi ku giti cyanjye</option><option value="cooperative">Ndi muri koperative</option>
           </select>
-          <div id="cooperativeNameWrap" hidden>
-            <label>Izina rya koperative</label><input name="cooperative_name" maxlength="180">
-          </div>
-          <label>Imbogamizi uhura na zo mu buhinzi</label>
-          <textarea name="challenges" required minlength="10" maxlength="5000" placeholder="Sobanura ibibazo uhura na byo..."></textarea>
+          <div id="cooperativeNameWrap" hidden><label>Izina rya koperative</label><input name="cooperative_name" maxlength="180"></div>
+          <label>Imbogamizi uhura na zo mu buhinzi</label><textarea name="challenges" required minlength="10" maxlength="5000" placeholder="Sobanura ibibazo uhura na byo..."></textarea>
           <label>Ukeneye amahugurwa?</label>
-          <select name="needs_training" required>
+          <select name="needs_training" required onchange="toggleFarmerChallengeFields()">
             <option value="">Hitamo</option><option value="true">Yego</option><option value="false">Oya</option>
           </select>
-          <div id="trainingTopicsWrap" hidden>
-            <label>Amahugurwa ukeneye</label><textarea name="training_topics" maxlength="3000" placeholder="Urugero: kuhira, kurwanya indwara, kubika umusaruro..."></textarea>
-          </div>
+          <div id="trainingTopicsWrap" hidden><label>Amahugurwa ukeneye</label><textarea name="training_topics" maxlength="3000" placeholder="Urugero: kuhira, kurwanya indwara, kubika umusaruro..."></textarea></div>
           <button type="submit">Ohereza amakuru ku buyobozi</button>
           <p id="farmerChallengeMessage" class="msg" aria-live="polite"></p>
         </form>
       </section>
       <div style="background:white;padding:15px;margin-top:15px;border-radius:12px">
-        <h3>Saba imbuto (Abahinzi gusa)</h3>`);
-
+        <h3>Saba imbuto (Abahinzi gusa)</h3>
         <input id="seed" placeholder="Imbuto ukeneye">
         <input id="seedquantity" placeholder="Ingano ukeneye">
         <input id="seedlocation" placeholder="Aho uherereye">
@@ -1064,6 +1054,18 @@ async function logout() {
 loadSupabase();
 
 
+
+
+function toggleFarmerChallengeFields() {
+  const form = document.getElementById("farmerChallengeForm");
+  if (!form) return;
+  const type = form.elements.farmer_type.value;
+  const training = form.elements.needs_training.value;
+  const coop = document.getElementById("cooperativeNameWrap");
+  const topics = document.getElementById("trainingTopicsWrap");
+  if (coop) coop.hidden = type !== "cooperative";
+  if (topics) topics.hidden = training !== "true";
+}
 
 async function submitFarmerChallenge(event) {
   event.preventDefault();
