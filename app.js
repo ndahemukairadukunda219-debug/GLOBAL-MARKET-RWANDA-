@@ -782,7 +782,9 @@ async function adminDashboard() {
           ${f.cooperative_name ? `<p><b>Koperative:</b> ${safe(f.cooperative_name)}</p>` : ""}
           <p><b>Imbogamizi:</b> ${safe(f.challenges)}</p>
           <p><b>Amahugurwa:</b> ${f.needs_training ? safe(f.training_topics || "Yego") : "Ntayo akeneye ubu"}</p>
-          <small>${new Date(f.created_at).toLocaleString()}</small>
+          <small>Raporo yakiriwe: ${new Date(f.created_at).toLocaleString()}</small>
+          <p><b>Kwemera Politiki y'Ibanga:</b> ${f.privacy_consent ? "Yego" : "Ntabwo byanditswe"} </p>
+          <small>Itariki yo kwemera: ${f.privacy_consent_at ? new Date(f.privacy_consent_at).toLocaleString() : "-" } · Verisiyo: ${safe(f.privacy_policy_version || "-")}</small>
           <button style="background:#dc2626;color:#fff;border:0;padding:8px 12px;border-radius:7px;margin-top:10px" onclick="deleteFarmerChallenge('${safe(f.id)}')">Siba imbogamizi</button>
         </article>`).join("") || "<p>Nta raporo y'abahinzi iraboneka.</p>"}
     </div>
