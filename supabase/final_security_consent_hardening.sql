@@ -51,6 +51,8 @@ create trigger gmr_record_farmer_consent
 before insert on public.farmer_challenges
 for each row execute function public.gmr_record_farmer_consent();
 
+revoke all on function public.gmr_record_farmer_consent() from public, anon, authenticated;
+
 -- Re-assert strict farmer challenge access: farmers submit their own only;
 -- only admins can read, update or delete the sensitive reports.
 alter table public.farmer_challenges enable row level security;
@@ -64,6 +66,8 @@ on public.farmer_challenges for insert to authenticated
 with check (
   farmer_id = auth.uid()
   and privacy_consent = true
+  and privacy_consent_at is not null
+  and nullif(trim(privacy_policy_version), '') is not null
   and exists (
     select 1 from public.profiles p
     where p.id = auth.uid() and p.role = 'farmer'
