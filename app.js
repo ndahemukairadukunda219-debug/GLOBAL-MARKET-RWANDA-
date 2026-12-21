@@ -703,7 +703,7 @@ async function adminDashboard() {
             <td>${safe(u.phone || "-")}</td>
             <td>${safe(u.email || "-")}</td>
             <td>${safe(u.role)}</td>
-            <td><button onclick="editUser('${safe(u.id)}')">Edit</button> <button onclick="deleteAccount('${safe(u.id)}')">Siba konti</button></td>
+            <td><button style="background:#dc2626;color:#fff;border:0;padding:8px 12px;border-radius:7px" onclick="editUser('${safe(u.id)}')">Edit</button> <button onclick="deleteAccount('${safe(u.id)}')">Siba konti</button></td>
           </tr>`).join("")}
       </table>
     </div>
@@ -724,7 +724,7 @@ ${P.map(p => `
     <p>Igiciro: ${safe(p.price)} RWF / ${safe(p.price_unit || "kg")}</p>
     <p>Aho: ${safe(p.location)}</p>
     <button onclick="editProduct('${safe(p.id)}')">Edit</button>
-    <button onclick="deleteProduct('${safe(p.id)}')">Delete</button>
+    <button style="background:#dc2626;color:#fff;border:0;padding:8px 12px;border-radius:7px" onclick="deleteProduct('${safe(p.id)}')">Delete</button>
   </div>
 `).join("") || "<p>Nta bicuruzwa.</p>"}
 
@@ -747,7 +747,7 @@ ${O.map(o => `
     </select>
     <button onclick="setOrderStatus('${safe(o.id)}',document.getElementById('order-status-${safe(o.id)}').value)">Bika status</button>
     <button onclick="editOrder('${safe(o.id)}')">Hindura ingano</button>
-    <button onclick="deleteOrder('${safe(o.id)}')">Delete Order</button>
+    <button style="background:#dc2626;color:#fff;border:0;padding:8px 12px;border-radius:7px" onclick="deleteOrder('${safe(o.id)}')">Delete Order</button>
   </div>
 `).join("") || "<p>Nta Orders.</p>"}
 
@@ -779,7 +779,7 @@ ${O.map(o => `
               <b>${m.sender_id === uid ? "Umukoresha" : "Admin"}</b>
               <p>${safe(m.message)}</p>
               <small>${new Date(m.created_at).toLocaleString()}</small><br>
-              <button onclick="deleteSupportMessage('${safe(m.id)}')">Siba ubu butumwa</button>
+              <button style="background:#dc2626;color:#fff;border:0;padding:8px 12px;border-radius:7px" onclick="deleteSupportMessage('${safe(m.id)}')">Siba ubu butumwa</button>
             </div>`).join("")}
           <textarea id="reply-${safe(uid)}" placeholder="Subiza uyu mukoresha"></textarea>
           <button onclick="replySupport('${safe(uid)}')">Ohereza igisubizo</button>
