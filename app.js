@@ -5,6 +5,7 @@ const SUPABASE_KEY = "sb_publishable_4-AtXVLFryTjT6rAn1X4tw_F8jocL4w";
 let db;
 let currentUser = null;
 let products = [];
+let notificationRefreshTimer = null;
 
 function safe(value) {
   return String(value ?? "").replace(/[&<>"']/g, c => ({
@@ -283,6 +284,16 @@ async function dashboard() {
     </div>`;
 
   await loadNotifications();
+
+  if (currentUser.role === "admin" && !notificationRefreshTimer) {
+    notificationRefreshTimer = setInterval(() => {
+      if (currentUser?.role === "admin") loadNotifications();
+      else {
+        clearInterval(notificationRefreshTimer);
+        notificationRefreshTimer = null;
+      }
+    }, 15000);
+  }
 
   if (currentUser.role === "admin") {
     await adminDashboard();
