@@ -363,6 +363,8 @@ async function dashboard() {
         <form id="farmerChallengeForm" onsubmit="submitFarmerChallenge(event)">
           <label>Amazina yose</label><input name="full_name" value="${safe(currentUser.full_name || "")}" required maxlength="150">
           <label>Indangamuntu (NID)</label><input name="national_id" inputmode="numeric" autocomplete="off" minlength="16" maxlength="16" pattern="[0-9]{16}" placeholder="Imibare 16" required>
+          <label class="privacy-consent"><input type="checkbox" name="privacy_consent" required> Nemeye ko aya makuru akoreshwa mu gusuzuma imbogamizi n'ibikenewe mu buhinzi. Nasomye Politiki y'Ibanga.</label>
+          <p><a href="/privacy-policy.html" target="_blank" rel="noopener">Soma Politiki y'Ibanga</a></p>
           <label>Numero ya telefone</label><input name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="Urugero: 078xxxxxxx" required maxlength="20">
           <label>Akarere</label><input name="district" required maxlength="100">
           <label>Umurenge</label><input name="sector" required maxlength="100">
@@ -575,7 +577,6 @@ async function order(productId) {
     quantity,
     unit,
     buyer_details,
-    service_fee: 500,
     status: "pending"
   });
 
@@ -722,10 +723,13 @@ async function adminDashboard() {
     db.from("farmer_challenges").select("*").order("created_at", { ascending: false })
   ]);
 
-  const failed = [users, orders, seeds, productList, messages].find(x => x.error);
+  const failedEntry = [
+    ["Abakoresha", users], ["Orders", orders], ["Ubusabe bw'imbuto", seeds],
+    ["Ibicuruzwa", productList], ["Ubutumwa", messages], ["Imbogamizi z'abahinzi", farmerChallenges]
+  ].find(([, result]) => result.error);
 
-  if (failed) {
-    c.innerHTML = "<h2>Admin Dashboard</h2><p>Ikosa: " + safe(failed.error.message) + "</p>";
+  if (failedEntry) {
+    c.innerHTML = "<h2>Admin Dashboard</h2><p>Ntibishobotse gufungura igice cya " + safe(failedEntry[0]) + ": " + safe(failedEntry[1].error.message) + "</p><p>Andi makuru ntiyahinduwe. Ongera ugerageze nyuma yo kugenzura uburenganzira bwa Supabase.</p>";
     return;
   }
 
@@ -825,8 +829,7 @@ ${O.map(o => `
     <p><b>Buyer:</b> ${safe(userName(o.buyer_id))}</p>
     <p><b>Ingano:</b> ${safe(o.quantity)} ${safe(o.unit || "kg")}</p>
     <p><b>Ibisobanuro by'ibyo akeneye:</b> ${safe(o.buyer_details || "Nta bisobanuro yatanze.")}</p>
-    <p><b>Amafaranga ya serivisi:</b> ${safe(o.service_fee ?? 500)} RWF (ntarishyurwa hano)</p>
-    <p><b>Status:</b> ${safe(orderStatusLabel(o.status))}</p>
+     <p><b>Status:</b> ${safe(orderStatusLabel(o.status))}</p>
     <label for="order-status-${safe(o.id)}"><b>Hindura status:</b></label>
     <select id="order-status-${safe(o.id)}">
       <option value="pending" ${o.status === "pending" ? "selected" : ""}>Pending</option>
@@ -1069,9 +1072,21 @@ async function replySupport(userId) {
 }
 
 async function logout() {
-  await db.auth.signOut();
-  currentUser = null;
-  showLogin();
+  if (!db) return;
+  try {
+    const { error } = await db.auth.signOut();
+    if (error) throw error;
+    if (notificationRefreshTimer) {
+      clearInterval(notificationRefreshTimer);
+      notificationRefreshTimer = null;
+    }
+    currentUser = null;
+    products = [];
+    showLogin();
+    document.getElementById("account")?.scrollIntoView({ behavior: "smooth", block: "start" });
+  } catch (error) {
+    alert("Gusohoka byanze: " + (error.message || "Ongera ugerageze."));
+  }
 }
 
 loadSupabase();
@@ -1114,6 +1129,7 @@ async function submitFarmerChallenge(event) {
     needs_training: needsTraining === "true",
     training_topics: needsTraining === "true" ? String(values.get("training_topics") || "").trim() : null
   };
+  if (!form.elements.privacy_consent?.checked) return alert("Banza wemere uburyo amakuru yawe akoreshwa.");
   if (!/^[0-9]{16}$/.test(payload.national_id)) return alert("Indangamuntu igomba kuba igizwe n'imibare 16.");
   if (farmerType === "cooperative" && !payload.cooperative_name) return alert("Andika izina rya koperative.");
   if (needsTraining === "true" && !payload.training_topics) return alert("Sobanura amahugurwa ukeneye.");
