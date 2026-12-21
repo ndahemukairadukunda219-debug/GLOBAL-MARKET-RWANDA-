@@ -141,22 +141,6 @@ async function signin() {
     if (button) { button.disabled = false; button.textContent = "Injira"; }
   }
 }
-async function signin() {
-  try {
-    const email = document.getElementById("email").value.trim().toLowerCase();
-    const password = document.getElementById("password").value;
-
-    if (!email || !password) return alert("Shyiramo email na password.");
-
-    const { error } = await db.auth.signInWithPassword({ email, password });
-    if (error) return alert("Login error: " + error.message);
-
-    await loadUser();
-  } catch (err) {
-    alert("Ikibazo: " + err.message);
-  }
-}
-
 let publicProducts = [];
 
 function renderPublicProducts() {
