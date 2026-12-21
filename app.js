@@ -366,7 +366,7 @@ async function dashboard() {
         <form id="farmerChallengeForm" onsubmit="submitFarmerChallenge(event)">
           <label>Amazina yose</label><input name="full_name" value="${safe(currentUser.full_name || "")}" required maxlength="150">
           <label>Indangamuntu (NID)</label><input name="national_id" inputmode="numeric" autocomplete="off" minlength="16" maxlength="16" pattern="[0-9]{16}" placeholder="Imibare 16" required>
-          <label class="privacy-consent"><input type="checkbox" name="privacy_consent" required> Nemeye ko aya makuru akoreshwa mu gusuzuma imbogamizi n'ibikenewe mu buhinzi. Nasomye Politiki y'Ibanga.</label>
+          <label class="privacy-consent"><input type="checkbox" name="privacy_consent" required> Nemeye ko aya makuru akoreshwa mu gusuzuma imbogamizi n'ibikenewe mu buhinzi.</label>
           <p><a href="/privacy-policy.html" target="_blank" rel="noopener">Soma Politiki y'Ibanga</a></p>
           <label>Numero ya telefone</label><input name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="Urugero: 078xxxxxxx" required maxlength="20">
           <label>Akarere</label><input name="district" required maxlength="100">
@@ -393,23 +393,29 @@ async function dashboard() {
         <input id="seed" placeholder="Imbuto ukeneye">
         <input id="seedquantity" placeholder="Ingano ukeneye">
         <input id="seedlocation" placeholder="Aho uherereye">
+        <label for="seedphone">Numero ya telefone</label>
+        <input id="seedphone" type="tel" inputmode="tel" autocomplete="tel" placeholder="Urugero: 078xxxxxxx" value="${safe(currentUser.phone || "")}" required>
         <button onclick="requestSeed()">Saba imbuto</button>
       </div>`;
   }
 
-  html += `
-    <h3>Ibihingwa biri ku isoko</h3>
+  if (["trader", "factory"].includes(currentUser.role)) {
+    html += `
+    <h3>Ibihingwa biri ku isoko</h3>`
     <div id="dashboardProducts"></div>
     <section style="background:white;padding:15px;margin-top:18px;border-radius:12px">
       <h3>Orders nakoze - Kurikirana ubusabe bwawe</h3>
       <button onclick="loadMyOrders()">Vugurura status</button>
       <div id="myOrders">Turimo gushaka orders zawe...</div>
-    </section>
-    <div id="support"></div>`;
+    </section>`;
+  }
+  html += `<div id="support"></div>`;
 
   document.getElementById("content").innerHTML = html;
-  listProducts();
-  await loadMyOrders();
+  if (["trader", "factory"].includes(currentUser.role)) {
+    listProducts();
+    await loadMyOrders();
+  }
   await userSupport();
 }
 
@@ -548,6 +554,8 @@ function listProducts() {
             <option value="igitebo">Ibitebo</option>
             <option value="ibindi">Ibindi</option>
           </select>
+          <label for="phone-${safe(item.id)}">Numero ya telefone</label>
+          <input type="tel" inputmode="tel" id="phone-${safe(item.id)}" placeholder="Urugero: 078xxxxxxx" value="${safe(currentUser.phone || "")}" required>
           <textarea id="details-${safe(item.id)}" placeholder="Sobanura ibyo ukeneye: ubwiza, aho bigomba kugezwa, igihe, n'ibindi..."></textarea>
           <button onclick="order('${safe(item.id)}')">Ohereza ubusabe</button>
         </div>` : ""}
@@ -569,7 +577,9 @@ async function order(productId) {
   const quantity = Number(document.getElementById("qty-" + productId)?.value);
   const unit = document.getElementById("unit-" + productId)?.value;
   const buyer_details = document.getElementById("details-" + productId)?.value.trim();
+  const buyer_phone = document.getElementById("phone-" + productId)?.value.trim();
 
+  if (!buyer_phone || !/^[0-9+()\\s-]{9,20}$/.test(buyer_phone)) return alert("Andika numero ya telefone yemewe.");
   if (!Number.isFinite(quantity) || quantity <= 0) return alert("Andika ingano irenze zeru.");
   if (!unit) return alert("Hitamo igipimo cy'ingano.");
   if (!buyer_details) return alert("Sobanura ibyo ukeneye mbere yo kohereza ubusabe.");
@@ -580,6 +590,7 @@ async function order(productId) {
     quantity,
     unit,
     buyer_details,
+    buyer_phone,
     status: "pending"
   });
 
@@ -650,12 +661,14 @@ async function requestSeed() {
   const seed_name = document.getElementById("seed").value.trim();
   const quantity = document.getElementById("seedquantity").value.trim();
   const location = document.getElementById("seedlocation").value.trim();
+  const phone = document.getElementById("seedphone").value.trim();
 
-  if (!seed_name || !quantity || !location) return alert("Uzuza imyanya yose.");
+  if (!seed_name || !quantity || !location || !phone) return alert("Uzuza imyanya yose harimo na numero ya telefone.");
+  if (!/^[0-9+()\\s-]{9,20}$/.test(phone)) return alert("Andika numero ya telefone yemewe.");
 
   const { error } = await db.from("seed_requests").insert({
     farmer_id: currentUser.id,
-    seed_name, quantity, location, status: "pending"
+    seed_name, quantity, location, phone, status: "pending"
   });
 
   if (error) return alert(error.message);
@@ -856,8 +869,10 @@ ${O.map(o => `
         <b>${safe(s.seed_name)}</b>
         <p>Umuhinzi: ${safe(userName(s.farmer_id))}</p>
         <p>Ingano: ${safe(s.quantity)} | Aho: ${safe(s.location)}</p>
+        <p>Telefone: ${safe(s.phone || "-")}</p>
         <p>Status: ${safe(s.status)}</p>
         <button onclick="editSeed('${safe(s.id)}')">Edit</button>
+        <button style="background:#dc2626;color:white" onclick="deleteSeedRequest('${safe(s.id)}')">Siba ubusabe</button>
         <button onclick="updateSeedStatus('${safe(s.id)}','approved')">Emeza</button>
         <button onclick="updateSeedStatus('${safe(s.id)}','rejected')">Anga</button>
       </div>`).join("") || "<p>Nta busabe.</p>"}
@@ -1028,7 +1043,17 @@ async function deleteOrder(id) {
   await adminDashboard();
 }
 
+async function deleteSeedRequest(id) {
+  if (currentUser?.role !== "admin") return alert("Admin gusa ni we wemerewe gusiba ubusabe bw'imbuto.");
+  if (!confirm("Urashaka gusiba ubu busabe bw'imbuto burundu?")) return;
+  const { error } = await db.from("seed_requests").delete().eq("id", id);
+  if (error) return alert("Gusiba ubusabe byanze: " + error.message);
+  alert("Ubusabe bw'imbuto busibwe neza.");
+  await adminDashboard();
+}
+
 async function editSeed(id) {
+  if (currentUser?.role !== "admin") return alert("Admin gusa ni we wemerewe guhindura ubusabe bw'imbuto.");
   const { data: s, error } = await db.from("seed_requests")
     .select("*").eq("id", id).single();
 
@@ -1053,6 +1078,7 @@ async function editSeed(id) {
 }
 
 async function updateSeedStatus(id, status) {
+  if (currentUser?.role !== "admin") return alert("Admin gusa ni we wemerewe guhindura status y'ubusabe.");
   const { error } = await db.from("seed_requests")
     .update({ status }).eq("id", id);
 
