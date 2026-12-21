@@ -85,8 +85,8 @@ async function register() {
   const roleMap = { umuhinzi: "farmer", umucuruzi: "trader", uruganda: "factory" };
   const role = roleMap[String(values.get("role") || "")];
 
-  if (!name || !phone || !email || !password || !role) {
-    return alert("Uzuza amakuru yose yo kwiyandikisha.");
+  if (!name || !email || !password || !role) {
+    return alert("Uzuza amazina, email, ijambo ry'ibanga n'ubwoko bwa konti.");
   }
   if (password.length < 6) {
     return alert("Ijambo ry'ibanga rigomba kugira nibura inyuguti 6.");
@@ -99,13 +99,13 @@ async function register() {
     const { data, error } = await db.auth.signUp({
       email,
       password,
-      options: { data: { full_name: name, phone, role } }
+      options: { data: { full_name: name, phone: phone || null, role } }
     });
     if (error) throw error;
 
     if (data.user && data.session) {
       const { error: profileError } = await db.from("profiles").upsert({
-        id: data.user.id, full_name: name, phone, email, role
+        id: data.user.id, full_name: name, phone: phone || null, email, role
       }, { onConflict: "id" });
       if (profileError) throw profileError;
       alert("Kwiyandikisha byagenze neza. Konti yawe yarafunguwe.");
@@ -909,6 +909,7 @@ async function deleteSupportMessage(id) {
   await adminDashboard();
 }
 async function editUser(id) {
+  if (currentUser?.role !== "admin") return alert("Admin gusa ni we wemerewe guhindura abakoresha.");
   if (id === currentUser.id) {
     return alert("Ntuhindure role ya Admin uri gukoresha.");
   }
@@ -980,6 +981,7 @@ async function editProduct(id) {
 }
 
 async function deleteProduct(id) {
+  if (currentUser?.role !== "admin") return alert("Admin gusa ni we wemerewe gusiba ibicuruzwa.");
   if (!confirm("Urashaka gusiba iki gicuruzwa?")) return;
 
   const { error } = await db.from("products").delete().eq("id", id);
@@ -991,6 +993,7 @@ async function deleteProduct(id) {
 }
 
 async function editOrder(id) {
+  if (currentUser?.role !== "admin") return alert("Admin gusa ni we wemerewe guhindura order.");
   const { data: o, error } = await db.from("orders")
     .select("*").eq("id", id).single();
 
@@ -1009,6 +1012,7 @@ async function editOrder(id) {
 }
 
 async function deleteOrder(id) {
+  if (currentUser?.role !== "admin") return alert("Admin gusa ni we wemerewe gusiba order.");
   if (!confirm("Urashaka gusiba iyi Order?")) return;
 
   const { error } = await db.from("orders").delete().eq("id", id);
@@ -1119,6 +1123,9 @@ async function submitFarmerChallenge(event) {
     full_name: String(values.get("full_name") || "").trim(),
     national_id: String(values.get("national_id") || "").trim(),
     phone: String(values.get("phone") || "").trim(),
+    privacy_consent: true,
+    privacy_consent_at: new Date().toISOString(),
+    privacy_policy_version: "2026-12-22",
     district: String(values.get("district") || "").trim(),
     sector: String(values.get("sector") || "").trim(),
     cell: String(values.get("cell") || "").trim(),
@@ -1130,6 +1137,9 @@ async function submitFarmerChallenge(event) {
     training_topics: needsTraining === "true" ? String(values.get("training_topics") || "").trim() : null
   };
   if (!form.elements.privacy_consent?.checked) return alert("Banza wemere uburyo amakuru yawe akoreshwa.");
+  payload.privacy_consent = true;
+  payload.privacy_consent_at = new Date().toISOString();
+  payload.privacy_policy_version = "2026-12-22";
   if (!/^[0-9]{16}$/.test(payload.national_id)) return alert("Indangamuntu igomba kuba igizwe n'imibare 16.");
   if (farmerType === "cooperative" && !payload.cooperative_name) return alert("Andika izina rya koperative.");
   if (needsTraining === "true" && !payload.training_topics) return alert("Sobanura amahugurwa ukeneye.");
