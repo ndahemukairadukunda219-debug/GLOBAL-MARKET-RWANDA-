@@ -845,6 +845,7 @@ ${O.map(o => `
   <div style="background:white;padding:12px;margin:8px 0;border-radius:8px">
     <p><b>Product:</b> ${safe(productName(o.product_id))}</p>
     <p><b>Buyer:</b> ${safe(userName(o.buyer_id))}</p>
+    <p><b>Telefone:</b> ${safe(o.buyer_phone || "-")}</p>
     <p><b>Ingano:</b> ${safe(o.quantity)} ${safe(o.unit || "kg")}</p>
     <p><b>Ibisobanuro by'ibyo akeneye:</b> ${safe(o.buyer_details || "Nta bisobanuro yatanze.")}</p>
      <p><b>Status:</b> ${safe(orderStatusLabel(o.status))}</p>
