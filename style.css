@@ -423,3 +423,70 @@ main > .brand-banner .banner-shop:focus-visible{
   background: #1fb85a;
   transform: translateY(-2px);
 }
+
+
+/* GLOBAL MARKET RWANDA — refined international marketplace finish */
+:root{
+  --gmr-deep:#092746;
+  --gmr-blue:#1769aa;
+  --gmr-green:#16834a;
+  --gmr-surface:#ffffff;
+  --gmr-border:#e3ebf2;
+  --gmr-shadow:0 12px 32px rgba(9,39,70,.08);
+}
+body{background:#f4f7fb;color:#203449}
+.topbar{align-items:center;min-height:38px}
+.site-header{z-index:30}
+.site-header nav a{transition:color .18s ease,background .18s ease}
+.site-header nav a:not(.nav-cta){padding:9px 2px}
+.site-header nav .nav-cta{box-shadow:0 6px 16px rgba(23,105,170,.18)}
+main>section:not(.brand-banner):not([aria-label="Amafoto y'u Rwanda"]){scroll-margin-top:100px}
+.gmr-slider{isolation:isolate}
+.gmr-caption{z-index:1}
+.gmr-arrow{z-index:2}
+.gmr-info,.gmr-contact,.gmr-location{box-shadow:var(--gmr-shadow)}
+.intro{position:relative}
+.intro .cards article{min-height:190px;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start}
+.intro .cards article p{margin-bottom:0}
+#market{background:transparent}
+#products{display:grid;grid-template-columns:repeat(auto-fill,minmax(235px,1fr));align-items:stretch}
+#products .product-card{display:flex;flex-direction:column;min-width:0}
+#products .product-card img{width:100%;aspect-ratio:4/3;height:auto;object-fit:cover}
+#products .product-card h3{line-height:1.35}
+#products .product-card button{margin-top:auto;min-height:44px}
+.market-filters{align-items:stretch}
+.market-filters input,.market-filters select{min-width:0}
+#account form{background:#fff}
+#account form button{min-height:46px}
+#workspace{width:min(1160px,100%);margin:0 auto;padding:35px 24px}
+#workspace .split{align-items:start}
+#dashboard .stats{gap:14px}
+#dashboard .stat{border-radius:13px;box-shadow:0 7px 22px rgba(9,39,70,.05)}
+button,.btn,.agri-partner-btn,.gmr-map-link,.gmr-whatsapp-button{transition:transform .18s ease,box-shadow .18s ease,background .18s ease}
+button:active,.btn:active{transform:translateY(1px)}
+input,select,textarea{min-height:46px}
+textarea{min-height:105px}
+.gmr-contact-item{overflow-wrap:anywhere}
+.gmr-location{margin-top:24px}
+footer{border-top:4px solid #16834a}
+@media(min-width:1200px){
+  .gmr-info,.gmr-contact{width:min(1160px,88%)}
+  #account,#dashboard,#workspace{width:min(1160px,100%)}
+}
+@media(max-width:850px){
+  #products{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #workspace{padding:30px 5%}
+}
+@media(max-width:650px){
+  .topbar{justify-content:center;text-align:center}
+  .topbar>div{width:100%}
+  .site-header{position:sticky;top:0}
+  #products{grid-template-columns:1fr}
+  #products .product-card img{aspect-ratio:16/10}
+  #workspace{padding:26px 5%}
+  #dashboard .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .intro .cards article{min-height:0}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}
+}
