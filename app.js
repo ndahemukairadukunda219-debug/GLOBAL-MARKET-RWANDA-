@@ -346,8 +346,43 @@ async function dashboard() {
 
   if (currentUser.role === "farmer") {
     html += `
+      <section class="farmer-challenge-form">
+        <h3>Raporo y'imbogamizi n'ibikenewe mu mahugurwa</h3>
+        <p>Amakuru wohereje asomwa n'ubuyobozi (Admin) gusa. Tanga amakuru nyayo kandi ntushyiremo amakuru y'ibanga atari ngombwa.</p>
+        <form id="farmerChallengeForm" onsubmit="submitFarmerChallenge(event)">
+          <label>Amazina yose</label>
+          <input name="full_name" value="${safe(currentUser.full_name || "")}" required maxlength="150">
+          <label>Indangamuntu (NID)</label>
+          <input name="national_id" inputmode="numeric" autocomplete="off" minlength="16" maxlength="16" pattern="[0-9]{16}" placeholder="Imibare 16" required>
+          <label>Akarere</label><input name="district" required maxlength="100">
+          <label>Umurenge</label><input name="sector" required maxlength="100">
+          <label>Akagari</label><input name="cell" required maxlength="100">
+          <label>Umudugudu</label><input name="village" required maxlength="100">
+          <label>Uri umuhinzi ku giti cyawe cyangwa muri koperative?</label>
+          <select name="farmer_type" required>
+            <option value="">Hitamo</option>
+            <option value="individual">Ndi umuhinzi ku giti cyanjye</option>
+            <option value="cooperative">Ndi muri koperative</option>
+          </select>
+          <div id="cooperativeNameWrap" hidden>
+            <label>Izina rya koperative</label><input name="cooperative_name" maxlength="180">
+          </div>
+          <label>Imbogamizi uhura na zo mu buhinzi</label>
+          <textarea name="challenges" required minlength="10" maxlength="5000" placeholder="Sobanura ibibazo uhura na byo..."></textarea>
+          <label>Ukeneye amahugurwa?</label>
+          <select name="needs_training" required>
+            <option value="">Hitamo</option><option value="true">Yego</option><option value="false">Oya</option>
+          </select>
+          <div id="trainingTopicsWrap" hidden>
+            <label>Amahugurwa ukeneye</label><textarea name="training_topics" maxlength="3000" placeholder="Urugero: kuhira, kurwanya indwara, kubika umusaruro..."></textarea>
+          </div>
+          <button type="submit">Ohereza amakuru ku buyobozi</button>
+          <p id="farmerChallengeMessage" class="msg" aria-live="polite"></p>
+        </form>
+      </section>
       <div style="background:white;padding:15px;margin-top:15px;border-radius:12px">
-        <h3>Saba imbuto (Abahinzi gusa)</h3>
+        <h3>Saba imbuto (Abahinzi gusa)</h3>`);
+
         <input id="seed" placeholder="Imbuto ukeneye">
         <input id="seedquantity" placeholder="Ingano ukeneye">
         <input id="seedlocation" placeholder="Aho uherereye">
@@ -676,12 +711,13 @@ async function adminDashboard() {
   const c = document.getElementById("content");
   c.innerHTML = "<p>Turimo gufungura Admin Dashboard...</p>";
 
-  const [users, orders, seeds, productList, messages] = await Promise.all([
+  const [users, orders, seeds, productList, messages, farmerChallenges] = await Promise.all([
     db.from("profiles").select("*").order("created_at", { ascending: false }),
     db.from("orders").select("*").order("created_at", { ascending: false }),
     db.from("seed_requests").select("*").order("created_at", { ascending: false }),
     db.from("products").select("*").order("created_at", { ascending: false }),
-    db.from("support_messages").select("*").order("created_at", { ascending: true })
+    db.from("support_messages").select("*").order("created_at", { ascending: true }),
+    db.from("farmer_challenges").select("*").order("created_at", { ascending: false })
   ]);
 
   const failed = [users, orders, seeds, productList, messages].find(x => x.error);
@@ -696,6 +732,7 @@ async function adminDashboard() {
   const S = seeds.data || [];
   const P = productList.data || [];
   const M = messages.data || [];
+  const FC = farmerChallenges.data || [];
 
   const userName = id => {
     const u = U.find(x => x.id === id);
@@ -726,6 +763,20 @@ async function adminDashboard() {
         <div style="background:white;padding:12px;border-radius:10px;text-align:center">
           <h2>${number}</h2>${label}
         </div>`).join("")}
+    </div>
+
+    <h3>Imbogamizi n'amahugurwa by'abahinzi (Admin gusa)</h3>
+    <div class="farmer-challenge-admin">
+      ${FC.map(f => `
+        <article>
+          <h4>${safe(f.full_name)} — ${safe(f.farmer_type === "cooperative" ? "Koperative" : "Umuhinzi ku giti cye")}</h4>
+          <p><b>Indangamuntu:</b> ${safe(f.national_id)}</p>
+          <p><b>Aho atuye:</b> ${safe(f.district)}, Umurenge wa ${safe(f.sector)}, Akagari ka ${safe(f.cell)}, Umudugudu wa ${safe(f.village)}</p>
+          ${f.cooperative_name ? `<p><b>Koperative:</b> ${safe(f.cooperative_name)}</p>` : ""}
+          <p><b>Imbogamizi:</b> ${safe(f.challenges)}</p>
+          <p><b>Amahugurwa:</b> ${f.needs_training ? safe(f.training_topics || "Yego") : "Ntayo akeneye ubu"}</p>
+          <small>${safe(f.created_at)}</small>
+        </article>`).join("") || "<p>Nta raporo y'abahinzi iraboneka.</p>"}
     </div>
 
     <h3>Abakoresha - Users</h3>
@@ -1012,3 +1063,44 @@ async function logout() {
 
 loadSupabase();
 
+
+
+async function submitFarmerChallenge(event) {
+  event.preventDefault();
+  if (!currentUser || currentUser.role !== "farmer") return alert("Iyi serivisi igenewe konti z'abahinzi gusa.");
+  const form = document.getElementById("farmerChallengeForm");
+  const message = document.getElementById("farmerChallengeMessage");
+  if (!form) return;
+  const values = new FormData(form);
+  const farmerType = String(values.get("farmer_type") || "");
+  const needsTraining = String(values.get("needs_training") || "");
+  const payload = {
+    farmer_id: currentUser.id,
+    full_name: String(values.get("full_name") || "").trim(),
+    national_id: String(values.get("national_id") || "").trim(),
+    district: String(values.get("district") || "").trim(),
+    sector: String(values.get("sector") || "").trim(),
+    cell: String(values.get("cell") || "").trim(),
+    village: String(values.get("village") || "").trim(),
+    farmer_type: farmerType,
+    cooperative_name: farmerType === "cooperative" ? String(values.get("cooperative_name") || "").trim() : null,
+    challenges: String(values.get("challenges") || "").trim(),
+    needs_training: needsTraining === "true",
+    training_topics: needsTraining === "true" ? String(values.get("training_topics") || "").trim() : null
+  };
+  if (!/^[0-9]{16}$/.test(payload.national_id)) return alert("Indangamuntu igomba kuba igizwe n'imibare 16.");
+  if (farmerType === "cooperative" && !payload.cooperative_name) return alert("Andika izina rya koperative.");
+  if (needsTraining === "true" && !payload.training_topics) return alert("Sobanura amahugurwa ukeneye.");
+  const button = form.querySelector('button[type="submit"]');
+  button.disabled = true; button.textContent = "Turimo kohereza...";
+  try {
+    const { error } = await db.from("farmer_challenges").insert(payload);
+    if (error) throw error;
+    form.reset();
+    message.textContent = "Amakuru yawe yoherejwe neza ku buyobozi. Asomwa na Admin gusa.";
+  } catch (error) {
+    message.textContent = "Kohereza byanze: " + (error.message || "Gerageza nyuma.");
+  } finally {
+    button.disabled = false; button.textContent = "Ohereza amakuru ku buyobozi";
+  }
+}
