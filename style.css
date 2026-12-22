@@ -646,7 +646,7 @@ footer{border-top:4px solid #16834a}
 
 
 
-/* Account icon placed immediately after the hamburger menu */
-.site-header .header-account{width:44px;height:42px;min-width:44px;padding:8px;margin-left:10px;margin-right:0;border-radius:8px;display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box}
-.site-header .header-account svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-@media(max-width:650px){.site-header .menu-toggle{margin-left:auto;flex:0 0 44px}.site-header .header-account{margin-left:8px;margin-right:0;flex:0 0 44px}}
+/* Compact account icon beside the hamburger menu */
+.site-header .header-account{width:34px;height:34px;min-width:34px;padding:6px;margin-left:8px;margin-right:0;border-radius:7px;display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box}
+.site-header .header-account svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+@media(max-width:650px){.site-header .menu-toggle{margin-left:auto;flex:0 0 44px}.site-header .header-account{width:34px;height:34px;min-width:34px;margin-left:7px;margin-right:0;flex:0 0 34px}}
