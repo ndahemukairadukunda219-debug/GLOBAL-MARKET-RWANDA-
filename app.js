@@ -9,6 +9,30 @@ let notificationRefreshTimer = null;
 // Preserve the original public login/register forms before the account panel is replaced by the dashboard.
 let initialAccountMarkup = document.getElementById("account")?.innerHTML || "";
 
+// Record anonymous page visits without collecting names, emails, or phone numbers.
+function recordWebsiteVisit() {
+  try {
+    let visitorKey = localStorage.getItem('gmr_visitor_key');
+    if (!visitorKey) {
+      visitorKey = window.crypto?.randomUUID ? window.crypto.randomUUID() : 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, c => { const r = Math.random() * 16 | 0; return (c === 'x' ? r : (r & 3 | 8)).toString(16); });
+      localStorage.setItem('gmr_visitor_key', visitorKey);
+    }
+    db.from('gmr_website_visits').insert({ visitor_key: visitorKey, page_path: location.pathname || '/' }).then(({ error }) => { if (error) console.warn('Website analytics:', error.message); });
+  } catch (error) { console.warn('Website analytics unavailable:', error.message); }
+}
+
+async function getWebsiteAnalytics() {
+  const { data, error } = await db.from('gmr_website_visits').select('visitor_key,visited_at');
+  if (error) return { error };
+  const visits = data || [];
+  const now = new Date();
+  const key = d => [d.getFullYear(), String(d.getMonth()+1).padStart(2,'0'), String(d.getDate()).padStart(2,'0')].join('-');
+  const unique = rows => new Set(rows.map(row => row.visitor_key)).size;
+  const todayKey = key(now);
+  const todayVisitors = unique(visits.filter(row => key(new Date(row.visited_at)) === todayKey));
+  const daily = Array.from({length:7}, (_,i) => { const d = new Date(now); d.setDate(now.getDate()-(6-i)); const rows = visits.filter(row => key(new Date(row.visited_at)) === key(d)); return {label:d.toLocaleDateString('rw-RW',{weekday:'short'}),count:unique(rows)}; });
+  return {totalVisitors:unique(visits),todayVisitors,pageViews:visits.length,daily};
+}
 function safe(value) {
   return String(value ?? "").replace(/[&<>"']/g, c => ({
     "&": "&amp;", "<": "&lt;", ">": "&gt;",
@@ -23,6 +47,7 @@ function loadSupabase() {
   script.onload = async () => {
     try {
       db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+      recordWebsiteVisit();
       await loadPublicProducts();
       const { data, error } = await db.auth.getSession();
       if (error) throw error;
@@ -756,6 +781,7 @@ async function adminDashboard() {
     return;
   }
 
+  const analytics = await getWebsiteAnalytics();
   const U = users.data || [];
   const O = orders.data || [];
   const S = seeds.data || [];
@@ -777,6 +803,22 @@ async function adminDashboard() {
 
   c.innerHTML = `
     <h2>GLOBAL MARKET RWANDA - ADMIN</h2>
+
+    <section style="background:#f1f7fc;border:1px solid #cbddec;border-radius:12px;padding:14px;margin:12px 0">
+      <h3 style="margin:0 0 10px;color:#173f67">Abasuye urubuga (Website Analytics)</h3>
+      ${analytics.error ? `<p style="margin:0;color:#9a3412">Imibare ntiraboneka. Reba niba SQL ya Website Analytics yarashyizwe muri Supabase.</p>` : `
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:10px">
+          <div style="background:white;padding:12px;border-radius:10px;text-align:center"><h2>${analytics.totalVisitors}</h2>Abasuye bose</div>
+          <div style="background:white;padding:12px;border-radius:10px;text-align:center"><h2>${analytics.todayVisitors}</h2>Abasuye uyu munsi</div>
+          <div style="background:white;padding:12px;border-radius:10px;text-align:center"><h2>${analytics.pageViews}</h2>Page views</div>
+        </div>
+        <p style="font-weight:600;margin:14px 0 6px">Abasuye mu minsi 7 ishize</p>
+        <div style="display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;align-items:end">
+          ${analytics.daily.map(day => `<div style="text-align:center;font-size:11px"><div style="background:#1769aa;border-radius:5px 5px 0 0;height:${Math.max(5, Math.min(90, day.count * 8))}px;margin:0 auto 4px;width:70%"></div><b>${day.count}</b><br>${safe(day.label)}</div>`).join("")}
+        </div>
+      `}
+      <p style="font-size:11px;color:#536273;margin:10px 0 0">Imibare ivugururwa iyo Admin yongeye gufungura dashboard. Umuntu umwe ugarutse abarwa nk’umushyitsi umwe, ariko page views zikiyongera.</p>
+    </section>
 
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:10px">
       ${[
