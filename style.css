@@ -585,3 +585,32 @@ footer{border-top:4px solid #16834a}
   background: #e7f1fa;
   color: #145b91;
 }
+
+
+/* TOP NAVIGATION: all main menu links use consistent blue buttons */
+.site-header nav#mainNavigation > a{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  padding:10px 16px;
+  border-radius:8px;
+  background:#1769aa;
+  color:#fff!important;
+  font-weight:800;
+  text-decoration:none;
+  box-shadow:0 5px 13px rgba(23,105,170,.16);
+  transition:background .18s ease,transform .18s ease;
+}
+.site-header nav#mainNavigation > a:hover,
+.site-header nav#mainNavigation > a:focus-visible{
+  background:#0d4f87;
+  color:#fff!important;
+  transform:translateY(-1px);
+}
+@media(max-width:650px){
+  .site-header nav#mainNavigation > a{
+    width:100%;
+    padding:11px 14px;
+    text-align:center;
+  }
+}
