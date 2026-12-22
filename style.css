@@ -635,3 +635,38 @@ footer{border-top:4px solid #16834a}
 @media(min-width:651px){
   .site-header nav#mainNavigation > a:last-child{margin-left:4px;}
 }
+
+
+/* Put Konti yawe beside the logo, with breathing room before the main menu */
+.site-header .header-account{
+  display:inline-flex;
+  flex:0 0 auto;
+  align-items:center;
+  justify-content:center;
+  margin-left:18px;
+  margin-right:auto;
+  padding:11px 20px;
+  border:2px solid #f0b83f;
+  border-radius:8px;
+  background:#0b3f78;
+  color:#fff!important;
+  font-weight:900;
+  text-decoration:none;
+  white-space:nowrap;
+  box-shadow:0 6px 16px rgba(9,39,70,.18);
+}
+.site-header .header-account:hover,
+.site-header .header-account:focus-visible{background:#082f5b!important;color:#fff!important}
+.site-header nav#mainNavigation{margin-left:auto}
+.site-header nav#mainNavigation > a:last-child{
+  margin-left:0;
+  border:0;
+  padding:10px 16px;
+  background:#1769aa!important;
+  box-shadow:0 5px 13px rgba(23,105,170,.16);
+}
+@media(max-width:650px){
+  .site-header .header-account{margin-left:12px;margin-right:0;padding:9px 12px;font-size:12px}
+  .site-header .menu-toggle{margin-left:auto;flex:0 0 44px}
+  .site-header nav#mainNavigation{margin-left:0}
+}
