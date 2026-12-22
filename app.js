@@ -218,15 +218,15 @@ async function loadPublicProducts() {
 }
 
 document.addEventListener("DOMContentLoaded", () => {
-  const registerForm = document.getElementById("register");
-  if (registerForm) registerForm.addEventListener("submit", event => {
-    event.preventDefault();
-    register();
-  });
-  const loginForm = document.getElementById("login");
-  if (loginForm) loginForm.addEventListener("submit", event => {
-    event.preventDefault();
-    signin();
+  // Delegated handler keeps login/register working even after showLogin() restores their HTML.
+  document.addEventListener("submit", event => {
+    if (event.target?.id === "register") {
+      event.preventDefault();
+      register();
+    } else if (event.target?.id === "login") {
+      event.preventDefault();
+      signin();
+    }
   });
 
   ["marketSearch", "marketLocation", "marketCategory", "marketSort"].forEach(id => {
