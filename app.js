@@ -6,6 +6,8 @@ let db;
 let currentUser = null;
 let products = [];
 let notificationRefreshTimer = null;
+// Preserve the original public login/register forms before the account panel is replaced by the dashboard.
+let initialAccountMarkup = document.getElementById("account")?.innerHTML || "";
 
 function safe(value) {
   return String(value ?? "").replace(/[&<>"']/g, c => ({
@@ -64,7 +66,10 @@ function showLogin() {
   layout();
   const account = document.getElementById("account");
   const content = document.getElementById("content");
-  if (account) account.style.display = "";
+  if (account) {
+    account.style.display = "";
+    if (initialAccountMarkup) account.innerHTML = initialAccountMarkup;
+  }
   if (content) content.innerHTML = "";
   const workspace = document.getElementById("workspace");
   if (workspace) workspace.classList.add("hidden");
@@ -1121,7 +1126,10 @@ async function logout() {
     currentUser = null;
     products = [];
     showLogin();
-    document.getElementById("account")?.scrollIntoView({ behavior: "smooth", block: "start" });
+    if (window.history && window.history.replaceState) {
+      window.history.replaceState(null, "", window.location.pathname + window.location.search + "#home");
+    }
+    document.getElementById("home")?.scrollIntoView({ behavior: "smooth", block: "start" });
   } catch (error) {
     alert("Gusohoka byanze: " + (error.message || "Ongera ugerageze."));
   }
