@@ -22,9 +22,17 @@ function recordWebsiteVisit() {
 }
 
 async function getWebsiteAnalytics() {
-  const { data, error } = await db.from('gmr_website_visits').select('visitor_key,visited_at');
-  if (error) return { error };
-  const visits = data || [];
+  const visits = [];
+  let from = 0;
+  while (true) {
+    const { data, error } = await db.from('gmr_website_visits')
+      .select('visitor_key,visited_at')
+      .range(from, from + 999);
+    if (error) return { error };
+    visits.push(...(data || []));
+    if (!data || data.length < 1000) break;
+    from += 1000;
+  }
   const now = new Date();
   const key = d => [d.getFullYear(), String(d.getMonth()+1).padStart(2,'0'), String(d.getDate()).padStart(2,'0')].join('-');
   const unique = rows => new Set(rows.map(row => row.visitor_key)).size;
