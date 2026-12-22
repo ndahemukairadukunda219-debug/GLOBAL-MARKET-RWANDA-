@@ -113,6 +113,7 @@ function showLogin() {
 }
 
 async function register() {
+  if (!db?.auth) return alert("Serivisi yo kwinjira iracyafunguka. Tegereza akanya wongere ugerageze.");
   const form = document.getElementById("register");
   if (!form) return alert("Form yo kwiyandikisha ntibonetse.");
   const values = new FormData(form);
@@ -164,6 +165,7 @@ async function register() {
 }
 
 async function signin() {
+  if (!db?.auth) return alert("Serivisi yo kwinjira iracyafunguka. Tegereza akanya wongere ugerageze.");
   const form = document.getElementById("login");
   if (!form) return alert("Form yo kwinjira ntibonetse.");
   const values = new FormData(form);
