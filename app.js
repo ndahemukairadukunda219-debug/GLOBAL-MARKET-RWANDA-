@@ -278,7 +278,7 @@ async function dashboard() {
     <div style="text-align:center;background:white;padding:15px;border-radius:12px">
       <img src="${safe(currentUser.avatar_url || "https://placehold.co/120x120?text=Profile")}"
         style="width:110px;height:110px;border-radius:50%;object-fit:cover">
-      ${currentUser.role !== "admin" ? `<h2>Murakaza neza, ${safe(currentUser.full_name)}</h2>` : ""}
+      ${currentUser.role === "admin" ? `<h2>GLOBAL MARKET RWANDA ADMIN</h2>` : `<h2>Murakaza neza, ${safe(currentUser.full_name)}</h2>`}
       <p>Role: ${safe(currentUser.role)}</p>
       <p>Telefone: ${safe(currentUser.phone || "Nta nimero irashyirwaho")}</p>
       <p>Email: ${safe(currentUser.email || "")}</p>
