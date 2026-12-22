@@ -614,3 +614,24 @@ footer{border-top:4px solid #16834a}
     text-align:center;
   }
 }
+
+
+/* Make the Konti yawe navigation button stand out clearly */
+.site-header nav#mainNavigation > a:last-child{
+  background:#0b3f78!important;
+  color:#fff!important;
+  border:2px solid #f0b83f;
+  padding:11px 20px;
+  font-weight:900;
+  box-shadow:0 0 0 3px rgba(23,105,170,.14),0 7px 18px rgba(9,39,70,.24);
+  position:relative;
+  z-index:2;
+}
+.site-header nav#mainNavigation > a:last-child:hover,
+.site-header nav#mainNavigation > a:last-child:focus-visible{
+  background:#082f5b!important;
+  transform:translateY(-2px);
+}
+@media(min-width:651px){
+  .site-header nav#mainNavigation > a:last-child{margin-left:4px;}
+}
