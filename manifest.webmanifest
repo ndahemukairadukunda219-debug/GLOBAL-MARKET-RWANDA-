@@ -1,0 +1,21 @@
+{
+  "id": "/",
+  "name": "GLOBAL MARKET RWANDA",
+  "short_name": "GLOBAL MARKET",
+  "description": "Isoko rihuza abahinzi, abacuruzi n'inganda mu Rwanda.",
+  "lang": "rw",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#ffffff",
+  "theme_color": "#082f72",
+  "icons": [
+    {
+      "src": "/app-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
