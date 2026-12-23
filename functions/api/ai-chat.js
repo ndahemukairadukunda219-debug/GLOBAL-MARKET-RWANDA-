@@ -60,11 +60,23 @@ export async function onRequestPost({ request, env }) {
   try {
     const result = await env.AI.run("@cf/zai-org/glm-4.7-flash", {
       messages,
-      max_tokens: 700,
+      max_completion_tokens: 700,
       temperature: 0.45
     });
-    const reply = typeof result?.response === "string" ? result.response.trim() : "";
-    if (!reply) throw new Error("AI returned an empty response");
+    // Workers AI models can return either the legacy { response } shape
+    // or an OpenAI-compatible { choices: [{ message: { content } }] } shape.
+    const choiceContent = result?.choices?.[0]?.message?.content
+      ?? result?.result?.choices?.[0]?.message?.content;
+    const rawReply = result?.response ?? choiceContent;
+    const reply = typeof rawReply === "string"
+      ? rawReply.trim()
+      : Array.isArray(rawReply)
+        ? rawReply.map(part => typeof part === "string" ? part : part?.text || "").join("").trim()
+        : "";
+    if (!reply) {
+      console.error("GLOBAL MARKET AI returned an unexpected response shape:", JSON.stringify(result).slice(0, 1500));
+      throw new Error("AI returned an empty or unrecognized response");
+    }
     return new Response(JSON.stringify({ reply }), { status: 200, headers });
   } catch (error) {
     console.error("GLOBAL MARKET AI error:", error?.message || error);
