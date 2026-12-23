@@ -48,7 +48,7 @@ export async function onRequestPost({ request, env }) {
     { role: "user", content: message }
   ];
   try {
-    const result = await env.AI.run("@cf/meta/llama-3.1-8b-instruct", {
+    const result = await env.AI.run("@cf/meta/llama-3.1-8b-instruct-fast", {
       messages,
       max_tokens: 420,
       temperature: 0.25
