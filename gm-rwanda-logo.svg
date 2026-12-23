@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 520" role="img" aria-labelledby="title desc">
+  <title id="title">GM Rwanda</title>
+  <desc id="desc">Logo ya GM Rwanda, isoko ry'ibikomoka ku buhinzi.</desc>
+  <defs>
+    <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#0B4DA2"/><stop offset="1" stop-color="#082F72"/></linearGradient>
+    <linearGradient id="green" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#168A45"/><stop offset="1" stop-color="#57B947"/></linearGradient>
+  </defs>
+  <circle cx="360" cy="230" r="205" fill="#fff" stroke="url(#blue)" stroke-width="18"/>
+  <path d="M120 250 Q205 130 330 190 Q430 238 570 135" fill="none" stroke="url(#green)" stroke-width="24" stroke-linecap="round"/>
+  <path d="M138 282 Q230 185 330 226 Q450 274 570 174" fill="none" stroke="#F4C542" stroke-width="8" stroke-linecap="round"/>
+  <path d="M450 95c45-38 95-18 103 27-44 19-87 9-103-27Z" fill="#168A45"/>
+  <path d="M474 118l55-47" fill="none" stroke="#F4C542" stroke-width="6" stroke-linecap="round"/>
+  <text x="360" y="330" text-anchor="middle" font-family="Arial,sans-serif" font-size="116" font-weight="800" fill="#082F72">GM</text>
+  <text x="360" y="392" text-anchor="middle" font-family="Arial,sans-serif" font-size="48" font-weight="800" fill="#082F72">GM Rwanda</text>
+  <rect x="120" y="415" width="480" height="52" rx="26" fill="#168A45"/>
+  <text x="360" y="450" text-anchor="middle" font-family="Arial,sans-serif" font-size="24" font-weight="700" fill="#fff">Isoko ry'ibikomoka ku buhinzi</text>
+</svg>
