@@ -4,6 +4,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#082f72">
 <title>GLOBAL MARKET RWANDA | Isoko ry'Abahinzi n'Abacuruzi mu Rwanda</title>
 <meta name="description" content="GLOBAL MARKET RWANDA ni urubuga ruhuza abahinzi, abacuruzi n'inganda mu Rwanda. Reba umusaruro uri ku isoko, shaka abaguzi kandi uteze imbere ubucuruzi bw'ubuhinzi.">
 <meta name="robots" content="index, follow">
@@ -508,5 +510,14 @@
 <script src="/app.js?v=20261222-auth-ready-2"></script>
 <script src="/global-market-ai.js?v=20261222-1" defer></script>
 
+<script id="gmr-pwa-sw">
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", function () {
+    navigator.serviceWorker.register("/sw.js").catch(function (error) {
+      console.warn("GLOBAL MARKET RWANDA offline support:", error);
+    });
+  });
+}
+</script>
 </body>
 </html>
