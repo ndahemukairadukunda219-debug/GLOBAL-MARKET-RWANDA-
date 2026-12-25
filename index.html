@@ -117,11 +117,13 @@
 }
 
 /* CHRISTMAS GREETING — visible on web and the GM Rwanda WebView app */
-.gmr-christmas-greeting{position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;gap:14px;padding:16px 7%;color:#fff;text-align:center;background:linear-gradient(110deg,#075b38 0%,#087b49 48%,#a51e32 100%);border-bottom:3px solid #f2c94c}
-.gmr-christmas-greeting .gmr-christmas-icon{font-size:30px;line-height:1}
-.gmr-christmas-greeting strong{display:block;font-size:17px;line-height:1.35}
-.gmr-christmas-greeting p{margin:3px 0 0;color:#fff;font-size:13px}
-@media(max-width:600px){.gmr-christmas-greeting{gap:9px;padding:13px 12px}.gmr-christmas-greeting .gmr-christmas-icon{font-size:25px}.gmr-christmas-greeting strong{font-size:14px}.gmr-christmas-greeting p{font-size:11px}}
+.gmr-christmas-greeting{position:relative;isolation:isolate;overflow:hidden;display:flex;align-items:center;justify-content:center;gap:18px;padding:19px 7%;color:#fff;text-align:center;background:radial-gradient(ellipse at center,#c51d36 0%,#a50827 55%,#680018 100%);border-top:2px solid #ffd85a;border-bottom:4px solid #f5c542;box-shadow:inset 0 0 28px #4d001c88}
+.gmr-christmas-greeting:before{content:"✦  ✧  ★  ✨  ✦  ★  ✧  ✨  ★  ✦  ✧  ★";position:absolute;z-index:-1;inset:4px 0 auto;width:100%;color:#ffe88a;font-size:17px;letter-spacing:clamp(5px,2vw,24px);white-space:nowrap;opacity:.95;text-shadow:0 0 8px #fff3a6}
+.gmr-christmas-greeting:after{content:"★  ✧  ✨  ✦  ★  ✧  ★  ✨  ✦  ✧  ★";position:absolute;z-index:-1;inset:auto 0 4px;width:100%;color:#fff1a8;font-size:15px;letter-spacing:clamp(5px,2vw,22px);white-space:nowrap;opacity:.9}
+.gmr-christmas-greeting .gmr-christmas-icon{font-size:clamp(36px,5vw,54px);line-height:1;filter:drop-shadow(0 3px 5px #430014)}
+.gmr-christmas-greeting strong{display:block;font-size:clamp(16px,2vw,20px);line-height:1.4;color:#fff8d7;text-shadow:0 2px 5px #570014}
+.gmr-christmas-greeting p{margin:4px 0 0;color:#fff;font-size:13px;text-shadow:0 1px 3px #510018}
+@media(max-width:600px){.gmr-christmas-greeting{gap:9px;padding:19px 8px}.gmr-christmas-greeting:before,.gmr-christmas-greeting:after{font-size:12px;letter-spacing:5px}.gmr-christmas-greeting .gmr-christmas-icon{font-size:35px}.gmr-christmas-greeting strong{font-size:14px}.gmr-christmas-greeting p{font-size:11px}}
 
 </style>
 </head>
@@ -132,8 +134,10 @@
 <div class="gmr-christmas-greeting" id="gmrChristmasGreeting" role="status" aria-label="Ubutumwa bwa Noheli">
   <span class="gmr-christmas-icon" aria-hidden="true">🎄</span>
   <div>
-    <strong>GLOBAL MARKET RWANDA yifurije abakoresha bayo bose Merry Christmas! 🎅</strong>
-    <p>Tubifurije Noheli nziza yuzuye ibyishimo, amahoro n'imigisha. Murakoze kuba muri kumwe natwe! ✨</p>
+    <div aria-hidden="true" style="color:#ffe88a;letter-spacing:5px;font-size:17px">✦ ★ ✧ ✨ ★ ✦ ★ ✧</div>
+    <strong>🎄 GLOBAL MARKET RWANDA yifurije abakoresha bayo bose MERRY CHRISTMAS! 🎅</strong>
+    <p>✨ Tubifurije Noheli nziza yuzuye ibyishimo, amahoro n'imigisha. Murakoze kuba muri kumwe natwe! ✨</p>
+    <div aria-hidden="true" style="color:#ffe88a;letter-spacing:5px;font-size:17px">★ ✧ ✦ ★ ✨ ✧ ★ ✦</div>
   </div>
   <span class="gmr-christmas-icon" aria-hidden="true">🎁</span>
 </div>
