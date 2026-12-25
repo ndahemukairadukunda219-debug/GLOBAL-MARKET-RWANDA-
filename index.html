@@ -115,12 +115,28 @@
   header { flex-wrap: wrap; }
   nav { display: flex; flex-wrap: wrap; gap: 10px; }
 }
+
+/* CHRISTMAS GREETING — visible on web and the GM Rwanda WebView app */
+.gmr-christmas-greeting{position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;gap:14px;padding:16px 7%;color:#fff;text-align:center;background:linear-gradient(110deg,#075b38 0%,#087b49 48%,#a51e32 100%);border-bottom:3px solid #f2c94c}
+.gmr-christmas-greeting .gmr-christmas-icon{font-size:30px;line-height:1}
+.gmr-christmas-greeting strong{display:block;font-size:17px;line-height:1.35}
+.gmr-christmas-greeting p{margin:3px 0 0;color:#fff;font-size:13px}
+@media(max-width:600px){.gmr-christmas-greeting{gap:9px;padding:13px 12px}.gmr-christmas-greeting .gmr-christmas-icon{font-size:25px}.gmr-christmas-greeting strong{font-size:14px}.gmr-christmas-greeting p{font-size:11px}}
+
 </style>
 </head>
 
 <body>
 
 <div class="topbar"><div>🌍 Isoko ry'u Rwanda rihuza abahinzi n'abaguzi</div><div><a href="tel:0786046859">☎ 0786046859</a><span> | </span><a href="mailto:ndahemukairadukunda219@gmail.com">✉ Twandikire</a></div></div>
+<div class="gmr-christmas-greeting" id="gmrChristmasGreeting" role="status" aria-label="Ubutumwa bwa Noheli">
+  <span class="gmr-christmas-icon" aria-hidden="true">🎄</span>
+  <div>
+    <strong>GLOBAL MARKET RWANDA yifurije abakoresha bayo bose Merry Christmas! 🎅</strong>
+    <p>Tubifurije Noheli nziza yuzuye ibyishimo, amahoro n'imigisha. Murakoze kuba muri kumwe natwe! ✨</p>
+  </div>
+  <span class="gmr-christmas-icon" aria-hidden="true">🎁</span>
+</div>
 <header class="site-header">
   <a class="brand" href="#home" aria-label="GLOBAL MARKET RWANDA Ahabanza"><img src="/logo.svg" alt="GLOBAL MARKET RWANDA logo"></a>
   <button type="button" class="menu-toggle" id="menuToggle" aria-label="Fungura menu" aria-controls="mainNavigation" aria-expanded="false"><span></span><span></span><span></span></button>
@@ -510,6 +526,14 @@
 <script src="/app.js?v=20261222-auth-ready-2"></script>
 <script src="/global-market-ai.js?v=20261223-2" defer></script>
 
+<script id="gmr-christmas-expiry">
+(function () {
+  // Seven days from 25 December 2026, Rwanda time (UTC+2).
+  const expiresAt = new Date("2027-01-01T08:25:00Z").getTime();
+  const greeting = document.getElementById("gmrChristmasGreeting");
+  if (greeting && Date.now() >= expiresAt) greeting.remove();
+})();
+</script>
 <script id="gmr-pwa-sw">
 if ("serviceWorker" in navigator) {
   window.addEventListener("load", function () {
