@@ -296,23 +296,45 @@ async function loadUser(authUser = null) {
     user = authData.user;
   }
 
-  const { data, error } = await db.from("profiles")
-    .select("id,full_name,role,avatar_url,phone,email")
-    .eq("id", user.id)
-    .single();
-
-  if (error || !data) {
-    alert("Umwirondoro ntubonetse: " + (error?.message || ""));
-    return;
-  }
-
-  // Normalize older/localized role values so factory accounts retain ordering access.
   const normalizedRoles = {
     umuhinzi: "farmer",
     umucuruzi: "trader",
     uruganda: "factory",
     umuguzi: "buyer"
   };
+  const metadata = user.user_metadata || {};
+  const metadataRole = normalizedRoles[String(metadata.role || "").toLowerCase()] || String(metadata.role || "").toLowerCase();
+
+  let { data, error } = await db.from("profiles")
+    .select("id,full_name,role,avatar_url,phone,email")
+    .eq("id", user.id)
+    .maybeSingle();
+
+  // Some older factory accounts were created in Auth but never got a profiles row
+  // (for example, when email confirmation was enabled during registration).
+  // Rebuild that row from the account metadata so the user can still enter.
+  if (!error && !data && ["farmer", "trader", "factory", "buyer"].includes(metadataRole)) {
+    const restoredProfile = {
+      id: user.id,
+      full_name: metadata.full_name || user.email?.split("@")[0] || "Umukoresha",
+      phone: metadata.phone || "",
+      email: user.email || "",
+      role: metadataRole
+    };
+    const restored = await db.from("profiles")
+      .upsert(restoredProfile, { onConflict: "id" })
+      .select("id,full_name,role,avatar_url,phone,email")
+      .single();
+    data = restored.data;
+    error = restored.error;
+  }
+
+  if (error || !data) {
+    console.error("Profile loading failed:", error);
+    alert("Konti yafunguye ariko umwirondoro ntushoboye kuboneka. " + (error?.message || "Reba uburenganzira bwa konti muri Supabase."));
+    return;
+  }
+
   data.role = normalizedRoles[String(data.role || "").toLowerCase()] || String(data.role || "").toLowerCase();
   currentUser = data;
   await dashboard();
