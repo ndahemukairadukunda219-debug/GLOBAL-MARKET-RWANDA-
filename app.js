@@ -873,8 +873,8 @@ async function adminDashboard() {
             <td>${safe(u.full_name)}</td>
             <td>${safe(u.phone || "-")}</td>
             <td>${safe(u.email || "-")}</td>
-            <td>${safe(u.role)}</td>
-            <td><button style="background:#dc2626;color:#fff;border:0;padding:8px 12px;border-radius:7px" onclick="editUser('${safe(u.id)}')">Edit</button> <button onclick="deleteAccount('${safe(u.id)}')">Siba konti</button></td>
+            <td>${safe(({ farmer: "Umuhinzi", trader: "Umucuruzi", factory: "Uruganda", buyer: "Umuguzi", admin: "Admin" })[u.role] || u.role)}</td>
+            <td><button onclick="viewUserAccount('${safe(u.id)}')">Reba konti</button> <button style="background:#dc2626;color:#fff;border:0;padding:8px 12px;border-radius:7px" onclick="editUser('${safe(u.id)}')">Edit</button> <button onclick="deleteAccount('${safe(u.id)}')">Siba konti</button></td>
           </tr>`).join("")}
       </table>
     </div>
@@ -987,6 +987,17 @@ async function deleteSupportMessage(id) {
   if (error) return alert("Gusiba ubutumwa byanze: " + error.message);
   alert("Ubutumwa busibwe neza.");
   await adminDashboard();
+}
+async function viewUserAccount(id) {
+  if (currentUser?.role !== 'admin') return alert('Admin gusa ni we wemerewe kureba konti.');
+  const c = document.getElementById('content'); c.innerHTML = '<p>Turimo gufungura konti...</p>';
+  const results = await Promise.all([db.from('profiles').select('*').eq('id',id).single(),db.from('products').select('*').eq('farmer_id',id).order('created_at',{ascending:false}),db.from('orders').select('*').eq('buyer_id',id).order('created_at',{ascending:false})]);
+  const failed=results.find(x=>x.error); if(failed){c.innerHTML='<p>Ntibyashobotse kubona amakuru: '+safe(failed.error.message)+'</p><button onclick="adminDashboard()">Subira kuri Admin</button>';return;}
+  const u=results[0].data, ps=results[1].data||[], os=results[2].data||[];
+  const roles={farmer:'Umuhinzi',trader:'Umucuruzi',factory:'Uruganda',buyer:'Umuguzi',admin:'Admin'};
+  const productHtml=ps.map(p=>'<article style="background:white;padding:12px;margin:10px 0;border-radius:10px">'+(Array.isArray(p.image_urls)&&p.image_urls.length?p.image_urls.map(url=>'<img src="'+safe(url)+'" alt="'+safe(p.name)+'" loading="lazy" style="width:100%;max-width:280px;height:180px;object-fit:cover;border-radius:8px;margin:4px">').join(''):'<p>Nta foto y’igicuruzwa.</p>')+'<h4>'+safe(p.name)+'</h4><p>'+safe(p.category||'-')+' · '+safe(p.quantity)+' '+safe(p.unit||'')+'</p><p>Igiciro: '+safe(p.price)+' RWF / '+safe(p.price_unit||'kg')+'</p><p>Aho giherereye: '+safe(p.location||'-')+'</p><p>'+safe(p.description||'')+'</p></article>').join('')||'<p>Nta bicuruzwa yashyize ku isoko.</p>';
+  const orderHtml=os.map(o=>'<article style="background:white;padding:12px;margin:10px 0;border-radius:10px"><p><b>Product ID:</b> '+safe(o.product_id)+'</p><p><b>Ingano:</b> '+safe(o.quantity)+' '+safe(o.unit||'')+'</p><p><b>Telefone:</b> '+safe(o.buyer_phone||'-')+'</p><p><b>Ibisobanuro:</b> '+safe(o.buyer_details||'-')+'</p><p><b>Status:</b> '+safe(orderStatusLabel(o.status))+'</p></article>').join('')||'<p>Nta order yakoze.</p>';
+  c.innerHTML='<button onclick="adminDashboard()">← Subira kuri Admin Dashboard</button><h2>Konti y’umukoresha</h2><section style="background:white;padding:18px;border-radius:12px;margin:12px 0">'+(u.avatar_url?'<img src="'+safe(u.avatar_url)+'" alt="Ifoto ya konti" style="width:140px;height:140px;object-fit:cover;border-radius:50%">':'<p>Nta foto ya konti yashyizwemo.</p>')+'<p><b>Amazina:</b> '+safe(u.full_name||'-')+'</p><p><b>Email:</b> '+safe(u.email||'-')+'</p><p><b>Telefone:</b> '+safe(u.phone||'-')+'</p><p><b>Ubwoko bwa konti:</b> '+safe(roles[u.role]||u.role||'-')+'</p><p><b>Konti yafunguwe:</b> '+(u.created_at?new Date(u.created_at).toLocaleString():'-')+'</p></section><h3>Ibicuruzwa yashyize ku isoko ('+ps.length+')</h3>'+productHtml+'<h3>Orders yakoze ('+os.length+')</h3>'+orderHtml;
 }
 async function editUser(id) {
   if (currentUser?.role !== "admin") return alert("Admin gusa ni we wemerewe guhindura abakoresha.");
