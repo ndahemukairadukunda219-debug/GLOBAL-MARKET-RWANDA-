@@ -299,6 +299,14 @@ async function loadUser() {
     return;
   }
 
+  // Normalize older/localized role values so factory accounts retain ordering access.
+  const normalizedRoles = {
+    umuhinzi: "farmer",
+    umucuruzi: "trader",
+    uruganda: "factory",
+    umuguzi: "buyer"
+  };
+  data.role = normalizedRoles[String(data.role || "").toLowerCase()] || String(data.role || "").toLowerCase();
   currentUser = data;
   await dashboard();
 }
