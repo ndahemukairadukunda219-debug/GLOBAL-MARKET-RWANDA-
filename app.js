@@ -168,22 +168,29 @@ async function register() {
 }
 
 async function signin() {
-  if (!db?.auth) return alert("Serivisi yo kwinjira iracyafunguka. Tegereza akanya wongere ugerageze.");
   const form = document.getElementById("login");
-  if (!form) return alert("Form yo kwinjira ntibonetse.");
+  const msg = document.getElementById("loginmsg");
+  const say = value => { if (msg) msg.textContent = value; };
+  if (!db?.auth) {
+    say("Serivisi yo kwinjira ntirafunguka. Ongera ufungure urubuga nyuma y'akanya.");
+    return;
+  }
+  if (!form) { say("Form yo kwinjira ntibonetse."); return; }
   const values = new FormData(form);
   const email = String(values.get("email") || "").trim().toLowerCase();
   const password = String(values.get("password") || "");
-  if (!email || !password) return alert("Shyiramo email na password.");
-
-  const button = form.querySelector('button[type="submit"],button:not([type])');
+  if (!email || !password) { say("Shyiramo email na password."); return; }
+  const button = form.querySelector("button");
   if (button) { button.disabled = true; button.textContent = "Turimo kukwinjiza..."; }
+  say("Turimo kugenzura email na password...");
   try {
     const { data, error } = await db.auth.signInWithPassword({ email, password });
     if (error) throw error;
+    say("Kwinjira byemewe. Turimo gufungura konti yawe...");
     await loadUser(data?.user || data?.session?.user || null);
   } catch (err) {
-    alert("Kwinjira byanze: " + (err.message || "Reba email na password."));
+    console.error("GLOBAL MARKET RWANDA sign-in failed:", err);
+    say("Kwinjira byanze: " + (err?.message || "Hari ikibazo kitazwi. Ongera ugerageze."));
   } finally {
     if (button) { button.disabled = false; button.textContent = "Injira"; }
   }
