@@ -56,12 +56,15 @@ function loadSupabase() {
     try {
       db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
       recordWebsiteVisit();
-      await loadPublicProducts();
+      // Restore authentication immediately; public market loading must not delay login.
       const { data, error } = await db.auth.getSession();
       if (error) throw error;
-
-      if (data.session) await loadUser();
+      if (data.session?.user) await loadUser(data.session.user);
       else showLogin();
+      // Load public products in the background so a slow products query cannot block sign-in.
+      loadPublicProducts().catch(err => {
+        console.error("Public products loading failed:", err);
+      });
     } catch (err) {
       alert("Ikosa rya Supabase: " + err.message);
     }
@@ -176,9 +179,9 @@ async function signin() {
   const button = form.querySelector('button[type="submit"],button:not([type])');
   if (button) { button.disabled = true; button.textContent = "Turimo kukwinjiza..."; }
   try {
-    const { error } = await db.auth.signInWithPassword({ email, password });
+    const { data, error } = await db.auth.signInWithPassword({ email, password });
     if (error) throw error;
-    await loadUser();
+    await loadUser(data?.user || data?.session?.user || null);
   } catch (err) {
     alert("Kwinjira byanze: " + (err.message || "Reba email na password."));
   } finally {
@@ -284,14 +287,18 @@ function goToAccount() {
   if (account) account.scrollIntoView({ behavior: "smooth", block: "start" });
 }
 
-async function loadUser() {
-  const { data: authData, error: authError } = await db.auth.getUser();
-
-  if (authError || !authData.user) return showLogin();
+async function loadUser(authUser = null) {
+  // Reuse the authenticated user returned by sign-in/session to avoid an extra auth request.
+  let user = authUser;
+  if (!user) {
+    const { data: authData, error: authError } = await db.auth.getUser();
+    if (authError || !authData.user) return showLogin();
+    user = authData.user;
+  }
 
   const { data, error } = await db.from("profiles")
     .select("id,full_name,role,avatar_url,phone,email")
-    .eq("id", authData.user.id)
+    .eq("id", user.id)
     .single();
 
   if (error || !data) {
@@ -334,7 +341,8 @@ async function dashboard() {
       <button onclick="logout()">Sohoka</button>
     </div>`;
 
-  await loadNotifications();
+  // Notifications should refresh in parallel, not hold the dashboard rendering path.
+  loadNotifications().catch(err => console.warn("Notifications unavailable:", err));
 
   if (currentUser.role === "admin" && !notificationRefreshTimer) {
     notificationRefreshTimer = setInterval(() => {
@@ -634,19 +642,28 @@ async function order(productId) {
   if (!unit) return alert("Hitamo igipimo cy'ingano.");
   if (!buyer_details) return alert("Sobanura ibyo ukeneye mbere yo kohereza ubusabe.");
 
-  const { error } = await db.from("orders").insert({
-    product_id: productId,
-    buyer_id: currentUser.id,
-    quantity,
-    unit,
-    buyer_details,
-    buyer_phone,
-    status: "pending"
-  });
-
-  if (error) return alert("Gutumiza byanze: " + error.message);
-  alert("Ubusabe bwawe bwoherejwe neza.");
-  await dashboard();
+  const orderButton = document.querySelector('button[onclick="order(\\'' + productId + '\\')"]');
+  if (orderButton) { orderButton.disabled = true; orderButton.textContent = "Turimo kohereza order..."; }
+  try {
+    const { error } = await db.from("orders").insert({
+      product_id: productId,
+      buyer_id: currentUser.id,
+      quantity,
+      unit,
+      buyer_details,
+      buyer_phone,
+      status: "pending"
+    });
+    if (error) throw error;
+    alert("Ubusabe bwawe bwoherejwe neza.");
+    await dashboard();
+  } catch (err) {
+    console.error("Order submission failed:", err);
+    const message = err?.message || String(err) || "Reba internet wongere ugerageze.";
+    alert("Order ntiyoherejwe: " + message + (message.toLowerCase().includes("fetch") ? "\\nReba internet yawe. Niba internet ikora, hashobora kuba hari ikibazo cy'itumanaho rya Supabase." : ""));
+  } finally {
+    if (orderButton) { orderButton.disabled = false; orderButton.textContent = "Ohereza ubusabe"; }
+  }
 }
 
 function orderStatusLabel(status) {
