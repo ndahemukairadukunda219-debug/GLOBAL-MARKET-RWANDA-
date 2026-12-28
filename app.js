@@ -834,7 +834,8 @@ async function adminDashboard() {
       ${[
         ["Abakoresha", U.length],
         ["Abahinzi", U.filter(x => x.role === "farmer").length],
-        ["Abacuruzi", U.filter(x => x.role === "trader").length],\n        ["Abaguzi", U.filter(x => x.role === "buyer").length],
+        ["Abacuruzi", U.filter(x => x.role === "trader").length],
+        ["Abaguzi", U.filter(x => x.role === "buyer").length],
         ["Inganda", U.filter(x => x.role === "factory").length],
         ["Ibicuruzwa", P.length],
         ["Orders", O.length],
