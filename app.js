@@ -121,7 +121,7 @@ async function register() {
   const phone = String(values.get("phone") || "").trim();
   const email = String(values.get("email") || "").trim().toLowerCase();
   const password = String(values.get("password") || "");
-  const roleMap = { umuhinzi: "farmer", umucuruzi: "trader", uruganda: "factory" };
+  const roleMap = { umuhinzi: "farmer", umucuruzi: "trader", uruganda: "factory", umuguzi: "buyer" };
   const role = roleMap[String(values.get("role") || "")];
 
   if (!name || !phone || !email || !password || !role) {
@@ -443,7 +443,7 @@ async function dashboard() {
     <h3>Ibihingwa biri ku isoko</h3>
     <div id="dashboardProducts"></div>`;
 
-  if (["trader", "factory"].includes(currentUser.role)) {
+  if (["trader", "factory", "buyer"].includes(currentUser.role)) {
     html += `
       <section style="background:white;padding:15px;margin-top:18px;border-radius:12px">
         <h3>Orders nakoze - Kurikirana ubusabe bwawe</h3>
@@ -455,7 +455,7 @@ async function dashboard() {
 
   document.getElementById("content").innerHTML = html;
   listProducts();
-  if (["trader", "factory"].includes(currentUser.role)) {
+  if (["trader", "factory", "buyer"].includes(currentUser.role)) {
     await loadMyOrders();
   }
   await userSupport();
@@ -582,7 +582,7 @@ function listProducts() {
       <p>Igiciro: ${safe(item.price)} RWF / ${safe(item.price_unit || "kg")}</p>
       <p>Aho giherereye: ${safe(item.location)}</p>
       <p>${safe(item.description || "")}</p>
-      ${["trader", "factory"].includes(currentUser.role) && item.farmer_id !== currentUser.id ? `
+      ${["trader", "factory", "buyer"].includes(currentUser.role) && item.farmer_id !== currentUser.id ? `
         <div style="margin-top:12px;display:grid;gap:8px">
           <label for="qty-${safe(item.id)}">Ingano ukeneye</label>
           <input type="number" min="0.01" step="any" id="qty-${safe(item.id)}" placeholder="Urugero: 500">
@@ -606,7 +606,7 @@ function listProducts() {
 }
 
 async function order(productId) {
-  if (!currentUser || !["trader", "factory"].includes(currentUser.role)) {
+  if (!currentUser || !["trader", "factory", "buyer"].includes(currentUser.role)) {
     return alert("Gutumiza ibicuruzwa byemerewe abacuruzi n'inganda gusa.");
   }
 
@@ -834,7 +834,7 @@ async function adminDashboard() {
       ${[
         ["Abakoresha", U.length],
         ["Abahinzi", U.filter(x => x.role === "farmer").length],
-        ["Abacuruzi", U.filter(x => x.role === "trader").length],
+        ["Abacuruzi", U.filter(x => x.role === "trader").length],\n        ["Abaguzi", U.filter(x => x.role === "buyer").length],
         ["Inganda", U.filter(x => x.role === "factory").length],
         ["Ibicuruzwa", P.length],
         ["Orders", O.length],
@@ -1008,10 +1008,10 @@ async function editUser(id) {
   const email = prompt("Email:", u.email || "");
   if (email === null) return;
 
-  const role = prompt("Role: farmer, trader, factory, admin", u.role);
+  const role = prompt("Role: farmer, trader, factory, buyer, admin", u.role);
   if (role === null) return;
 
-  if (!["farmer", "trader", "factory", "admin"].includes(role)) {
+  if (!["farmer", "trader", "factory", "buyer", "admin"].includes(role)) {
     return alert("Role ntiyemewe.");
   }
 
