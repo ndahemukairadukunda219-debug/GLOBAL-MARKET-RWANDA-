@@ -313,7 +313,7 @@ async function loadUser(authUser = null) {
   // Some older factory accounts were created in Auth but never got a profiles row
   // (for example, when email confirmation was enabled during registration).
   // Rebuild that row from the account metadata so the user can still enter.
-  if (!error && !data && ["farmer", "trader", "factory", "buyer"].includes(metadataRole)) {
+  if (!error && !data && ["farmer", "trader", "factory", "buyer", "admin"].includes(metadataRole)) {
     const restoredProfile = {
       id: user.id,
       full_name: metadata.full_name || user.email?.split("@")[0] || "Umukoresha",
