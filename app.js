@@ -671,7 +671,7 @@ async function order(productId) {
   if (!unit) return alert("Hitamo igipimo cy'ingano.");
   if (!buyer_details) return alert("Sobanura ibyo ukeneye mbere yo kohereza ubusabe.");
 
-  const orderButton = document.querySelector('button[onclick="order(\\'' + productId + '\\')"]');
+  const orderButton = Array.from(document.querySelectorAll("button")).find(button => button.getAttribute("onclick") === "order('" + productId + "')");
   if (orderButton) { orderButton.disabled = true; orderButton.textContent = "Turimo kohereza order..."; }
   try {
     const { error } = await db.from("orders").insert({
